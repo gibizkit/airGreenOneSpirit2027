@@ -99,8 +99,10 @@ function virtualRun(vr) {
   ].map(([l, v, e, c]) => `<div class="card kpi ${c || ''}"><small>${l}</small><b>${v}</b><em>${e}</em></div>`).join('');
 
   const mx = Math.max(1, ...T.map(t => t.total));
-  $('bars').innerHTML = T.map(t => `<div class="row ${t.key === 'air' ? 'me' : ''}">
-    <span>${esc(t.label)}</span>
+  const ranked = [...T].sort((a, b) => b.total - a.total);
+  const rank = t => 1 + T.filter(o => o.total > t.total).length;   // เสมอกันได้อันดับเดียวกัน
+  $('bars').innerHTML = ranked.map(t => `<div class="row ${t.key === 'air' ? 'me' : ''}">
+    <span class="lbl"><i class="rk">${rank(t)}</i><span>${esc(t.label)}${t.key === 'air' ? `<em class="rank-badge">${rank(t) === 1 ? '🏆 ' : ''}อันดับ ${rank(t)}</em>` : ''}</span></span>
     <div class="track" title="อนุมัติ ${fmt(t.approved)} · รอ ${fmt(t.pending)} km">
       <div class="fill" style="width:${t.approved / mx * 100}%;background:${TEAM_COLOR[t.key]}"></div>
       <div class="fill pend" style="width:${t.pending / mx * 100}%;background:${TEAM_COLOR[t.key]}"></div></div>
