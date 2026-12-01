@@ -54,6 +54,8 @@ h2::before{content:"";width:6px;height:28px;border-radius:3px;background:var(--a
 .btn:hover{filter:brightness(1.05)}
 .btn-ghost{display:inline-block;margin:-12px 0 20px;font-size:14px;font-weight:400;color:var(--strong);border:1px solid var(--accent);background:#fff;padding:5px 16px;border-radius:99px;text-decoration:none}
 .btn-ghost:hover{background:var(--accent-soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 20px}
+.links .btn-ghost{margin:0}
 .url{display:block;margin-top:10px;font-size:13px;color:var(--muted);word-break:break-all}
 
 /* virtual run */
