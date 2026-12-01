@@ -34,6 +34,12 @@ SPORTS = {
 }
 
 
+# ชื่อเล่นที่หาจากไฟล์ไม่เจอ (key = ชื่อภาษาอังกฤษตัวเล็ก)
+NICK_OVERRIDES = {
+    "pornsumar assavapokee": "ก้อย",
+}
+
+
 def num(v):
     try:
         return float(v or 0)
@@ -116,15 +122,21 @@ def parade(wb, sheet, look):
     rows = list(wb[sheet].iter_rows(values_only=True))
     head = [str(h or "").strip().lower() for h in rows[0]]
     ci = lambda n: head.index(n) if n in head else None
+    first = lambda *ns: next((ci(n) for n in ns if ci(n) is not None), None)
     i_mail, i_name = ci("email"), ci("name")
+    i_nick, i_g = first("ชื่อเล่น", "nickname", "nick"), first("เพศ", "gender", "sex")
+    cell = lambda r, i: str(r[i] or "").strip() if i is not None and i < len(r) else ""
     people = []
     for r in rows[1:]:
-        name = str(r[i_name] or "").strip() if i_name is not None else ""
-        mail = str(r[i_mail] or "").strip().lower() if i_mail is not None else ""
+        name, mail = cell(r, i_name), cell(r, i_mail).lower()
         if not name and not mail:
             continue
         nick, g, en = look.get(mail, ["", "", ""])
-        people.append({"name": name or en, "nick": nick, "g": g})
+        name = name or en
+        # ค่าในชีต Parade มาก่อน > ชื่อเล่นที่แก้มือ > ที่หาเจอจากชีตอื่น
+        nick = cell(r, i_nick) or NICK_OVERRIDES.get(name.lower(), "") or nick
+        g = cell(r, i_g).upper()[:1] or g
+        people.append({"name": name, "nick": nick, "g": g if g in ("M", "F") else ""})
     return people
 
 
