@@ -1,0 +1,159 @@
+// ===== ตั้งค่าหลัก (แก้ตรงนี้ได้) =====
+const JOIN_URL = 'https://linktr.ee/GreenCyclone26';
+const EVENT_START = new Date('2027-01-16T12:00:00+07:00');
+const VR_START = new Date('2026-12-01T00:00:00+07:00');
+const VR_END = new Date('2027-01-12T23:59:59+07:00');
+
+const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
+
+// ตารางวันแข่ง · key ตรงกับ athletes ใน data.json
+const SCHEDULE = [
+  { t: '12:00–12:30', n: 'พิธีเปิด + ขบวนพาเหรด', th: 'Parade', need: 25, key: 'parade', line: 'https://line.me/ti/g/WcKdjXJDdD',
+    rules: ['ถือธง 1', 'ป้ายสี 2', 'ขบวน 22', 'นักกีฬาร่วมเดินได้'] },
+  { br: '12:30–12:40 · Warm Up' },
+  { t: '12:40–14:00', n: 'GIANT VOLLEYBALL', th: 'วอลเลย์บอลลูกยักษ์', need: 32, key: 'volleyball', line: 'https://line.me/R/ti/g/VxQPxhteaS',
+    rules: ['16 คน × 2 แมตช์', '15 แต้ม (ต้องนำ 2)', 'ตีข้ามไม่เกิน 3 ครั้ง', 'ห้ามแตะตาข่าย ห้ามล้ำแดน', 'หมดเวลาเสมอ = Golden Point'] },
+  { br: '14:00–14:20 · พักเบรก' },
+  { t: '14:20–14:35', n: 'LIGHT MISSION CHALLENGE', th: 'ไฟเขียว ไฟแดง ไฟส้ม', need: 20, sub: 3, key: 'light', line: 'https://line.me/ti/g/JJ4LaShFJ5',
+    rules: ['🟢 เดิน ห้ามวิ่ง', '🔴 หยุดนิ่ง', '🟠 ทำ Mission ใน 10 วิ', 'เข้าเส้นชัยครบ 10 คนก่อนชนะ'] },
+  { t: '14:35–14:55', n: 'TEAM TUG OF WAR', th: 'ชักเย่อ', need: 24, sub: 3, key: 'tug', line: 'https://line.me/R/ti/g/nNDWa_6Z_H',
+    rules: ['แมตช์ละ 12 คน ชาย 6 หญิง 6', 'ชนะ 2 ใน 3 ยก', 'ห้ามพันเชือกรอบตัว/ข้อมือ', 'ห้ามนั่งหรือนอนดึง'] },
+  { t: '14:55–15:25', n: '5 SPIRITS', th: 'ผลัด 5 ฐาน', need: 50, sub: 3, key: 'spirits', group: true, line: 'https://line.me/ti/g/e25hhKR45F',
+    rules: ['5 ฐาน × 10 คน', 'ผูกข้อเท้า · ย้ายบ้าน · ส่งฮูลาฮูป', 'แก้วหัวส่งบอล · หนีบบอลห้ามร่วง', 'ครบ 5 ฐานเร็วสุดชนะ'] },
+  { t: '15:25–16:05', n: 'HYSPIRIT TEAM RELAY', th: 'ผลัดฟิตเนส', need: 13, key: 'hyspirit', group: true, line: 'https://line.me/R/ti/g/7SbuwAtXrv',
+    rules: ['วิ่ง 500 ม.', 'Sandbag Lunge → Burpee Broad Jump → Kettlebell Carry', 'วิ่งปิด 500 ม.', 'คนแรกและคนสุดท้ายใส่ชุดเป่าลม', 'ใช้เวลาน้อยสุดชนะ'] },
+  { br: '16:05–16:10 · พิธีปิด' },
+  { t: 'ตัวสำรอง', n: 'พร้อมลงทุกกีฬา', th: 'เล่นอะไรก็ได้ · ใช้เติมกีฬาที่ยังขาด', key: 'any', pool: true, rules: [] },
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// ตัวอักษรแรกของชื่อเล่น ข้ามสระหน้าภาษาไทย
+const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '?').toUpperCase();
+
+function countdown() {
+  const d = Math.max(0, EVENT_START - new Date());
+  const u = [[Math.floor(d / 864e5), 'วัน'], [Math.floor(d / 36e5) % 24, 'ชม.'], [Math.floor(d / 6e4) % 60, 'นาที']];
+  $('count').innerHTML = u.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('');
+}
+
+function join() {
+  $('joinBtn').href = JOIN_URL;
+  $('joinUrl').textContent = JOIN_URL.replace(/^https?:\/\//, '');
+  if (window.QRCode) {
+    new QRCode($('qr'), { text: JOIN_URL, width: 160, height: 160, colorDark: '#1f5c3b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    $('qr').style.display = 'none';
+  }
+}
+
+function virtualRun(vr) {
+  const T = vr.teams, me = T.find(t => t.key === 'air');
+  $('vrUpdated').textContent = vr.updated ? `ข้อมูลจาก thai.fit ณ ${vr.updated}` : '';
+  $('kpis').innerHTML = [
+    ['สมาชิกทีมเขียว', me.members, 'คน'],
+    ['Link Strava แล้ว', me.strava, `${Math.round(me.strava / me.members * 100)}%`],
+    ['ส่งผลแล้ว', me.submitted, 'คน'],
+    ['ระยะรวม', fmt(me.total), `อนุมัติ ${fmt(me.approved)} · รอ ${fmt(me.pending)} km`, 'hl'],
+  ].map(([l, v, e, c]) => `<div class="card kpi ${c || ''}"><small>${l}</small><b>${v}</b><em>${e}</em></div>`).join('');
+
+  const mx = Math.max(1, ...T.map(t => t.total));
+  $('bars').innerHTML = T.map(t => `<div class="row ${t.key === 'air' ? 'me' : ''}">
+    <span>${esc(t.label)}</span>
+    <div class="track" title="อนุมัติ ${fmt(t.approved)} · รอ ${fmt(t.pending)} km">
+      <div class="fill" style="width:${t.approved / mx * 100}%;background:${TEAM_COLOR[t.key]}"></div>
+      <div class="fill pend" style="width:${t.pending / mx * 100}%;background:${TEAM_COLOR[t.key]}"></div></div>
+    <span class="num">${fmt(t.total)}</span></div>`).join('');
+
+  $('vrt').innerHTML = T.map(t => `<tr class="${t.key === 'air' ? 'me' : ''}"><td>${esc(t.label)}</td><td>${t.members}</td>
+    <td class="hide-m">${t.strava}</td><td>${t.submitted}</td><td class="hide-m">${fmt(t.approved)}</td><td class="hide-m">${fmt(t.pending)}</td><td>${fmt(t.total)}</td></tr>`).join('');
+  const sum = k => T.reduce((a, t) => a + t[k], 0);
+  $('vrf').innerHTML = `<tr><td>รวม</td><td>${sum('members')}</td><td class="hide-m">${sum('strava')}</td><td>${sum('submitted')}</td>
+    <td class="hide-m">${fmt(sum('approved'))}</td><td class="hide-m">${fmt(sum('pending'))}</td><td>${fmt(sum('total'))}</td></tr>`;
+
+  const top = vr.top || [];
+  $('top').innerHTML = top.length ? top.map((p, i) => `<li class="r${i + 1}"><span class="rank">${i + 1}</span>
+    <div><b>${esc(p.nick || p.name)}</b><small>${p.nick ? esc(p.name) : ''}</small></div>
+    <span class="km">${fmt(p.km)} <small>km</small>${p.pending > 0 ? '<span class="wait">รอ</span>' : ''}</span></li>`).join('')
+    : '<li class="empty">ยังไม่มีคนส่งผล</li>';
+
+  const tot = Math.round((VR_END - VR_START) / 864e5);
+  const day = Math.min(tot, Math.max(0, Math.floor((new Date() - VR_START) / 864e5) + 1));
+  $('vrday').textContent = new Date() < VR_START ? 'ยังไม่เริ่ม' : day >= tot && new Date() > VR_END ? 'จบกิจกรรมแล้ว' : `วันที่ ${day} / ${tot}`;
+  $('vrprog').style.width = (day / tot * 100) + '%';
+}
+
+const person = p => `<div class="p"><div class="av ${esc(p.g)}">${esc(initial(p.nick || p.name))}</div>
+  <div><b>${esc(p.nick || '-')}</b><small>${esc(p.name)}</small>${p.role ? `<div class="tag">${esc(p.role)}</div>` : ''}</div></div>`;
+
+function roster(e, all, el, f) {
+  const L = all.filter(p => f === 'all' || p.g === f);
+  let html;
+  if (!all.length) html = '<p class="empty">ยังไม่มีรายชื่อ</p>';
+  else if (!L.length) html = '<p class="empty">ไม่มีรายชื่อในกลุ่มนี้</p>';
+  else if (e.group && f === 'all') {
+    const g = {};
+    L.forEach(p => (g[p.role || 'ยังไม่เลือกฐาน/ช่วง (จะสุ่มให้)'] ??= []).push(p));
+    const keys = Object.keys(g).sort((a, b) => a.startsWith('ยังไม่') - b.startsWith('ยังไม่') || a.localeCompare(b));
+    html = keys.map(k => `<div class="group-title">${esc(k)} · ${g[k].length} คน</div><div class="ppl">${g[k].map(p => person({ ...p, role: null })).join('')}</div>`).join('');
+  } else html = `<div class="ppl">${L.map(person).join('')}</div>`;
+  const slots = !e.pool && f === 'all' ? Math.max(0, e.need - all.length) : 0;
+  if (slots) html += `<div class="ppl" style="margin-top:8px"><div class="p slot">+ ยังว่างอีก ${slots} ที่ · สนใจ${e.line ? `<a href="${esc(e.line)}" target="_blank" rel="noopener">เข้ากลุ่ม LINE</a>` : '<a href="#join">เข้ากลุ่ม</a>'}</div></div>`;
+  el.innerHTML = html;
+}
+
+function games(A) {
+  $('tl').innerHTML = SCHEDULE.map((e, i) => {
+    if (e.br) return `<div class="ev break">${esc(e.br)}</div>`;
+    const L = A[e.key] || [], have = L.length;
+    const needHtml = e.pool
+      ? `<b>${have}</b> คน`
+      : `<b>${have}</b> / ${e.need} คน${e.sub ? ` +สำรอง ${e.sub}` : ''}<div class="prog"><i style="width:${Math.min(100, have / e.need * 100)}%"></i></div>`;
+    return `<div class="ev"><details class="card" data-i="${i}"><summary>
+      <span class="time">${esc(e.t)}</span>
+      <span class="nm"><b>${esc(e.n)}</b><small>${esc(e.th)}${e.line ? ' · <span class="line-mini">LINE</span>' : ''}</small></span>
+      <span class="need">${needHtml}</span>
+      <span class="chev" aria-hidden="true">›</span></summary>
+      <div class="body">
+        ${e.line ? `<div class="line-box">
+          <div class="line-qr" data-url="${esc(e.line)}"></div>
+          <div class="line-txt"><span class="line-badge">LINE</span>
+            <b>กลุ่ม ${esc(e.n)}</b>
+            <small>ติดตามข่าวสาร · นัดหมายทีม · เชียร์กันให้สุด!</small>
+            <a class="line-btn" href="${esc(e.line)}" target="_blank" rel="noopener">เข้ากลุ่ม LINE</a></div>
+        </div>` : ''}
+        ${e.rules.length ? `<div class="chips">${e.rules.map(r => `<span>${esc(r)}</span>`).join('')}</div>` : '<div style="height:14px"></div>'}
+        ${have ? `<div class="gsum">ชาย ${L.filter(p => p.g === 'M').length} · หญิง ${L.filter(p => p.g === 'F').length}</div>
+        <div class="filter">${[['all', 'ทั้งหมด'], ['M', 'ชาย'], ['F', 'หญิง']].map(([k, l]) => `<button type="button" data-f="${k}" class="${k === 'all' ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+        <div class="list"></div></div></details></div>`;
+  }).join('');
+
+  document.querySelectorAll('#tl details').forEach(d => {
+    const e = SCHEDULE[d.dataset.i], all = A[e.key] || [], list = d.querySelector('.list');
+    roster(e, all, list, 'all');
+    const qr = d.querySelector('.line-qr');
+    if (qr && window.QRCode) new QRCode(qr, { text: qr.dataset.url, width: 112, height: 112, colorDark: '#1f5c3b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    else if (qr) qr.remove();
+    d.querySelectorAll('.filter button').forEach(b => b.addEventListener('click', () => {
+      d.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b));
+      roster(e, all, list, b.dataset.f);
+    }));
+  });
+}
+
+countdown();
+setInterval(countdown, 30000);
+join();
+fetch('data.json', { cache: 'no-cache' })
+  .then(r => r.json())
+  .then(d => {
+    virtualRun(d.virtualRun);
+    games(d.athletes);
+    const g = new Date(d.generated.replace(' ', 'T') + ':00+07:00');
+    const txt = isNaN(g) ? d.generated
+      : g.toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) + ' น.';
+    $('siteUpdated').textContent = `🕒 อัปเดตล่าสุด ${txt}`;
+    $('gen').textContent = `อัปเดตข้อมูลล่าสุด ${txt}`;
+  })
+  .catch(() => { $('tl').innerHTML = '<p class="empty">โหลดข้อมูลไม่ได้ (ต้องเปิดผ่าน web server)</p>'; });

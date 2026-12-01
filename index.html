@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIR Green Cyclone · One Spirit Games</title>
+<meta name="description" content="ทีมสีเขียว AIR – Green Cyclone · Virtual Run และตารางแข่ง One Spirit Games 16 ม.ค. 2570">
+<meta property="og:title" content="AIR Green Cyclone · ทีมสีเขียว">
+<meta property="og:image" content="assets/air-logo.jpg">
+<meta name="theme-color" content="#f3faf5">
+<link rel="icon" href="assets/air-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <b>🌪️ AIR · GREEN CYCLONE</b>
+  <a href="#vr">Virtual Run</a><a href="#games">วันแข่ง</a><a href="#rules">กติกากลาง</a>
+  <a class="join" href="#join">เข้ากลุ่ม</a>
+</div></nav>
+
+<header class="hero">
+  <img class="logo" src="assets/air-logo.jpg" alt="โลโก้ AIR Green Cyclone">
+  <div class="updated" id="siteUpdated"></div>
+  <h1>ONE SPIRIT GAMES<br><span>ทีมสีเขียว AIR</span></h1>
+  <p>WE ARE THE WIND · BREATHE AS ONE</p>
+  <div class="count" id="count" aria-label="นับถอยหลังถึงวันแข่ง"></div>
+  <div class="pill">เสาร์ที่ 16 มกราคม 2570 · เริ่ม 12:00 น.</div>
+</header>
+
+<section id="join" class="wrap">
+  <div class="card join-card">
+    <div class="qr" id="qr" aria-label="QR code เข้ากลุ่มทีมสีเขียว"></div>
+    <div>
+      <h3>ทีมสีเขียว <span>รวมพลด่วน!</span></h3>
+      <p>สแกน QR หรือกดปุ่มเพื่อเข้ากลุ่ม และดูลิงก์ทั้งหมดของทีม</p>
+      <a class="btn" id="joinBtn" target="_blank" rel="noopener">เข้ากลุ่มทีมสีเขียว →</a>
+      <span class="url" id="joinUrl"></span>
+    </div>
+  </div>
+</section>
+
+<section id="vr" class="wrap">
+  <h2>Virtual Run 2027</h2>
+  <p class="sub">1 ธ.ค. 2569 – 12 ม.ค. 2570 · <span id="vrUpdated"></span></p>
+  <a class="btn-ghost" href="https://thai.fit/c/AIVR27/dashboard?category=GONLMko6y5aCTYVYJL00S" target="_blank" rel="noopener">ดูข้อมูลทางการบน thai.fit ↗</a>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <b>ระยะรวม เทียบทุกสี</b><small style="color:var(--muted)">km</small>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i></i>อนุมัติแล้ว</span><span><i class="pend"></i>รออนุมัติ</span></div>
+    <div class="meta"><span>ระยะเวลากิจกรรม</span><span id="vrday"></span></div>
+    <div class="prog"><i id="vrprog"></i></div>
+    <div class="tbl"><table>
+      <thead><tr><th>สี</th><th>สมาชิก</th><th class="hide-m">Link Strava</th><th>ส่งผล</th><th class="hide-m">อนุมัติแล้ว</th><th class="hide-m">รออนุมัติ</th><th>ระยะรวม (km)</th></tr></thead>
+      <tbody id="vrt"></tbody><tfoot id="vrf"></tfoot>
+    </table></div>
+  </div>
+  <div class="card top">
+    <div class="card-title"><b>🔥 นักวิ่งตัวตึง ทีมเขียว</b><small>Top 10 ตามระยะรวม</small></div>
+    <ol id="top"></ol>
+  </div>
+</section>
+
+<section id="games" class="wrap">
+  <h2>วันแข่ง · 16 ม.ค. 2570</h2>
+  <p class="sub">กดที่การ์ดกีฬาเพื่อดูรายชื่อนักกีฬา · ต้องการนักกีฬารวม 139 คน</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="rules" class="wrap">
+  <h2>กติกากลาง</h2>
+  <div class="card chips" style="margin:0">
+    <span>👤 พนักงาน Arise / Infinitas / Clicx เท่านั้น</span>
+    <span>📋 ส่งรายชื่อล่วงหน้า 3 วัน</span>
+    <span>⏱️ รายงานตัวก่อนแข่ง 15 นาที</span>
+    <span>👟 ใส่รองเท้ากีฬา ห้ามเครื่องประดับ</span>
+    <span>✊ คะแนนเสมอ → เป่ายิงฉุบ 2 ใน 3</span>
+  </div>
+</section>
+
+<footer>
+  AIR – GREEN CYCLONE · ทีมสีเขียว มาร่วมเป็นพายุเขียวกัน! 🌪️
+  <small id="gen"></small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
