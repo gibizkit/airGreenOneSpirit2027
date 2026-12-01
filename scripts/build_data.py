@@ -29,7 +29,7 @@ SPORTS = {
     "light": ("LIGHT MISSION CHALLENGE", 2),
     "tug": ("ชักเย่อ", 2),
     "spirits": ("5 SPIRITS", 4),
-    "parade": ("Parade", 2),
+    "parade": ("Parade", None),  # หัวตารางแถว 1: #, Email, Name, ... (ห้ามดึงเบอร์โทร/รหัสพนักงาน)
     "any": ("เล่นอะไรก็ได้", 1),
 }
 
@@ -90,12 +90,54 @@ def top_runners(wb, n=10):
     return out[:n]
 
 
+def people_lookup(wb):
+    """email -> (ชื่อเล่น, เพศ, ชื่ออังกฤษ) จากชีตกีฬาอื่น + ชีต ThaiFit ใช้เติมข้อมูลให้ Parade"""
+    look = {}
+    try:
+        vr = openpyxl.load_workbook(VR_FILE, data_only=True)["ThaiFit"]
+        for r in vr.iter_rows(min_row=2, values_only=True):
+            if r[12]:
+                look[str(r[12]).strip().lower()] = [str(r[9] or "").strip(), "", str(r[7] or "").strip()]
+    except (KeyError, FileNotFoundError):
+        pass
+    for key, (sheet, hdr) in SPORTS.items():
+        if hdr is None or sheet not in wb.sheetnames:
+            continue
+        for r in list(wb[sheet].iter_rows(values_only=True))[hdr:]:
+            if r and len(r) > 3 and r[2] and "@" in str(r[2]):
+                e = look.setdefault(str(r[2]).strip().lower(), ["", "", ""])
+                e[0] = e[0] or str(r[1] or "").strip()
+                e[1] = e[1] or str(r[3] or "").strip().upper()
+                e[2] = e[2] or str(r[0] or "").strip()
+    return look
+
+
+def parade(wb, sheet, look):
+    rows = list(wb[sheet].iter_rows(values_only=True))
+    head = [str(h or "").strip().lower() for h in rows[0]]
+    ci = lambda n: head.index(n) if n in head else None
+    i_mail, i_name = ci("email"), ci("name")
+    people = []
+    for r in rows[1:]:
+        name = str(r[i_name] or "").strip() if i_name is not None else ""
+        mail = str(r[i_mail] or "").strip().lower() if i_mail is not None else ""
+        if not name and not mail:
+            continue
+        nick, g, en = look.get(mail, ["", "", ""])
+        people.append({"name": name or en, "nick": nick, "g": g})
+    return people
+
+
 def athletes():
     wb = openpyxl.load_workbook(ATH_FILE, data_only=True)
+    look = people_lookup(wb)
     out = {}
     for key, (sheet, hdr) in SPORTS.items():
         if sheet not in wb.sheetnames:
             out[key] = []
+            continue
+        if hdr is None:
+            out[key] = parade(wb, sheet, look)
             continue
         rows = list(wb[sheet].iter_rows(values_only=True))
         head = rows[hdr - 1]
