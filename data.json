@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-01 21:55",
+ "generated": "2026-12-01 22:13",
  "virtualRun": {
-  "updated": "1 ธ.ค. 2026 21:55 น.",
+  "updated": "1 ธ.ค. 2026 22:13 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -10,43 +10,43 @@
     "members": 148,
     "strava": 145,
     "submitted": 55,
-    "pending": 37.18,
-    "approved": 217.63,
-    "finished": 43,
+    "pending": 0.0,
+    "approved": 254.81,
+    "finished": 46,
     "total": 254.81
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 136,
-    "strava": 121,
-    "submitted": 52,
-    "pending": 59.87,
-    "approved": 253.74,
-    "finished": 43,
-    "total": 313.61
+    "members": 137,
+    "strava": 123,
+    "submitted": 53,
+    "pending": 0.0,
+    "approved": 319.62,
+    "finished": 49,
+    "total": 319.62
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 196,
     "strava": 167,
-    "submitted": 76,
-    "pending": 28.26,
-    "approved": 340.94,
-    "finished": 60,
-    "total": 369.2
+    "submitted": 78,
+    "pending": 11.4,
+    "approved": 372.54,
+    "finished": 64,
+    "total": 383.94
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 139,
-    "strava": 127,
-    "submitted": 56,
-    "pending": 58.83,
-    "approved": 172.41,
-    "finished": 37,
-    "total": 231.24
+    "members": 140,
+    "strava": 128,
+    "submitted": 59,
+    "pending": 0.0,
+    "approved": 251.95,
+    "finished": 52,
+    "total": 251.95
    }
   ],
   "noStrava": [
@@ -75,8 +75,8 @@
     "nick": "กิ่ง",
     "name": "Tha* Mat*",
     "km": 13.87,
-    "approved": 5.87,
-    "pending": 8.0
+    "approved": 13.87,
+    "pending": 0.0
    },
    {
     "nick": "อิ๋ม",
@@ -89,8 +89,8 @@
     "nick": "ตุล",
     "name": "Nic* Kar*",
     "km": 10.89,
-    "approved": 8.31,
-    "pending": 2.58
+    "approved": 10.89,
+    "pending": 0.0
    },
    {
     "nick": "นัท",
@@ -131,8 +131,8 @@
     "nick": "นุ๊ก",
     "name": "Pat* Tun*",
     "km": 7.23,
-    "approved": 6.92,
-    "pending": 0.31
+    "approved": 7.23,
+    "pending": 0.0
    }
   ]
  },
