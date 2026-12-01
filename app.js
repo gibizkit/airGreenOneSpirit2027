@@ -115,11 +115,13 @@ function virtualRun(vr) {
       <div class="fill pend" style="width:${t.pending / mx * 100}%;background:${TEAM_COLOR[t.key]}"></div></div>
     <span class="num">${fmt(t.total)}</span></div>`).join('');
 
+  // ระยะเฉลี่ยต่อคนที่ส่งผลแล้ว
+  const avg = (km, n) => n ? fmt(km / n) : '–';
   $('vrt').innerHTML = ranked.map(t => `<tr class="${t.key === 'air' ? 'me' : ''}"><td>${esc(t.label)}</td><td>${t.members}</td>
-    <td class="hide-m">${t.members - t.strava}</td><td>${t.submitted}</td><td class="hide-m">${fmt(t.approved)}</td><td class="hide-m">${fmt(t.pending)}</td><td>${fmt(t.total)}</td></tr>`).join('');
+    <td class="hide-m">${t.members - t.strava}</td><td>${t.submitted}</td><td class="hide-m">${fmt(t.approved)}</td><td class="hide-m">${fmt(t.pending)}</td><td>${fmt(t.total)}</td><td>${avg(t.total, t.submitted)}</td></tr>`).join('');
   const sum = k => T.reduce((a, t) => a + t[k], 0);
   $('vrf').innerHTML = `<tr><td>รวม</td><td>${sum('members')}</td><td class="hide-m">${sum('members') - sum('strava')}</td><td>${sum('submitted')}</td>
-    <td class="hide-m">${fmt(sum('approved'))}</td><td class="hide-m">${fmt(sum('pending'))}</td><td>${fmt(sum('total'))}</td></tr>`;
+    <td class="hide-m">${fmt(sum('approved'))}</td><td class="hide-m">${fmt(sum('pending'))}</td><td>${fmt(sum('total'))}</td><td>${avg(sum('total'), sum('submitted'))}</td></tr>`;
 
   const top = vr.top || [];
   $('top').innerHTML = top.length ? top.map((p, i) => `<li class="r${i + 1}"><span class="rank">${i + 1}</span>

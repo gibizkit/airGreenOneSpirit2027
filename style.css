@@ -192,6 +192,8 @@ footer small{display:block;margin-top:6px;font-size:12px}
 @media(max-width:720px){
   .kpis{grid-template-columns:repeat(2,1fr)}
   .kpi b{font-size:28px}
+  table{font-size:13px}
+  th,td{padding:8px 4px}
   summary{grid-template-columns:1fr 24px;padding:14px 16px}
   .time{grid-column:1;grid-row:1}
   .chev{grid-column:2;grid-row:1;justify-self:end}
