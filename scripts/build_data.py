@@ -188,12 +188,31 @@ def athletes():
     return out
 
 
+def mask(name):
+    """ปิดชื่อจริง: 3 ตัวแรกของชื่อ + * และ 3 ตัวแรกของนามสกุล + *  เช่น "Paitoon Kurusa" -> "Pai* Kur*" """
+    w = str(name or "").split()
+    m = lambda x: x[:3] + "*"
+    return f"{m(w[0])} {m(w[-1])}" if len(w) > 1 else (m(w[0]) if w else "")
+
+
+def mask_all(obj):
+    """แทนค่า "name" ทุกจุดด้วยชื่อที่ปิดแล้ว ก่อนเขียนลง data.json (เว็บสาธารณะ)"""
+    if isinstance(obj, dict):
+        return {k: (mask(v) if k == "name" else mask_all(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [mask_all(v) for v in obj]
+    return obj
+
+
 def main():
     data = {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "virtualRun": virtual_run(),
         "athletes": athletes(),
     }
+    vr_out = data["virtualRun"]
+    vr_out["noStrava"], vr_out["top"] = mask_all(vr_out["noStrava"]), mask_all(vr_out["top"])
+    data["athletes"] = mask_all(data["athletes"])
     dest = SITE / "data.json"
     dest.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     vr = data["virtualRun"]["teams"][0]

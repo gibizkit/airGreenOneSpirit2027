@@ -44,6 +44,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => Number(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // ตัวอักษรแรกของชื่อเล่น ข้ามสระหน้าภาษาไทย
+// ปิดชื่อจริง: 3 ตัวแรกของชื่อ + * และ 3 ตัวแรกของนามสกุล + *  เช่น "Paitoon Kurusa" -> "Pai* Kur*"
+const mask = s => { const w = String(s || '').trim().split(/\s+/).filter(Boolean);
+  const m = x => [...x].slice(0, 3).join('') + '*';
+  return w.length > 1 ? `${m(w[0])} ${m(w[w.length - 1])}` : w.length ? m(w[0]) : ''; };
 const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '?').toUpperCase();
 
 function upcoming() {
@@ -93,7 +97,7 @@ function virtualRun(vr) {
   $('vrUpdated').textContent = vr.updated ? `ข้อมูลจาก thai.fit ณ ${vr.updated}` : '';
   const total = vr.airTotal || me.members, ns = vr.noStrava || [];
   const nsList = ns.length
-    ? `<details class="ns-box"><summary>ดูรายชื่อ</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || p.name)}${p.nick ? ` <span>${esc(p.name)}</span>` : ''}</li>`).join('')}</ul></details>`
+    ? `<details class="ns-box"><summary>ดูรายชื่อ</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || mask(p.name))}${p.nick ? ` <span>: ${esc(mask(p.name))}</span>` : ''}</li>`).join('')}</ul></details>`
     : '<em>ครบทุกคนแล้ว 🎉</em>';
   $('kpis').innerHTML = [
     ['สมาชิกสีเขียวทั้งหมด', total, '<em>คน</em>'],
@@ -120,7 +124,7 @@ function virtualRun(vr) {
 
   const top = vr.top || [];
   $('top').innerHTML = top.length ? top.map((p, i) => `<li class="r${i + 1}"><span class="rank">${i + 1}</span>
-    <div><b>${esc(p.nick || p.name)}</b><small>${p.nick ? esc(p.name) : ''}</small></div>
+    <div><b>${esc(p.nick || mask(p.name))}</b><small>${p.nick ? esc(mask(p.name)) : ''}</small></div>
     <span class="km">${fmt(p.km)} <small>km</small>${p.pending > 0 ? '<span class="wait">รอ</span>' : ''}</span></li>`).join('')
     : '<li class="empty">ยังไม่มีคนส่งผล</li>';
 
@@ -131,7 +135,7 @@ function virtualRun(vr) {
 }
 
 const person = p => `<div class="p"><div class="av ${esc(p.g)}">${esc(initial(p.nick || p.name))}</div>
-  <div><b>${esc(p.nick || '-')}</b><small>${esc(p.name)}</small>${p.role ? `<div class="tag">${esc(p.role)}</div>` : ''}</div></div>`;
+  <div><b>${esc(p.nick || '-')}</b><small>${esc(mask(p.name))}</small>${p.role ? `<div class="tag">${esc(p.role)}</div>` : ''}</div></div>`;
 
 function roster(e, all, el, f) {
   const L = all.filter(p => f === 'all' || p.g === f);

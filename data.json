@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 11:58",
+ "generated": "2026-12-01 13:47",
  "virtualRun": {
   "updated": "1 ธ.ค. 2026 11:53 น.",
   "airTotal": 360,
@@ -52,88 +52,88 @@
   "noStrava": [
    {
     "nick": "ชาคริต",
-    "name": "Chakrit Noiduangsri"
+    "name": "Cha* Noi*"
    },
    {
     "nick": "ป่าน",
-    "name": "Parichat Kamkoon"
+    "name": "Par* Kam*"
    },
    {
     "nick": "โก้",
-    "name": "Parinthorn Pansawat"
+    "name": "Par* Pan*"
    },
    {
     "nick": "ภูมิ",
-    "name": "Pichaya Aeksiri"
+    "name": "Pic* Aek*"
    }
   ],
   "top": [
    {
     "nick": "โจ",
-    "name": "Samart Utakit",
+    "name": "Sam* Uta*",
     "km": 15.05,
     "approved": 15.05,
     "pending": 0.0
    },
    {
     "nick": "นัท",
-    "name": "Piyanat Simlee",
+    "name": "Piy* Sim*",
     "km": 10.16,
     "approved": 10.16,
     "pending": 0.0
    },
    {
     "nick": "แม็ค",
-    "name": "Koraaek Sukkasem",
+    "name": "Kor* Suk*",
     "km": 6.02,
     "approved": 6.02,
     "pending": 0.0
    },
    {
     "nick": "กิ๊บ",
-    "name": "Pailin Kurasirikul",
+    "name": "Pai* Kur*",
     "km": 5.04,
     "approved": 5.04,
     "pending": 0.0
    },
    {
     "nick": "กิ่ง",
-    "name": "Thanyaporn Mathasuk",
+    "name": "Tha* Mat*",
     "km": 5.01,
     "approved": 5.01,
     "pending": 0.0
    },
    {
     "nick": "ยุ",
-    "name": "Yuwadee Thuwakum",
+    "name": "Yuw* Thu*",
     "km": 3.83,
     "approved": 3.83,
     "pending": 0.0
    },
    {
     "nick": "อาร์ต",
-    "name": "Treeya Wongtraitip",
+    "name": "Tre* Won*",
     "km": 2.2,
     "approved": 2.2,
     "pending": 0.0
    },
    {
     "nick": "กุ้ง",
-    "name": "Kanjana Mukdara",
+    "name": "Kan* Muk*",
     "km": 1.62,
     "approved": 1.62,
     "pending": 0.0
    },
    {
     "nick": "โจ",
-    "name": "Worapong Kittikongnapa",
+    "name": "Wor* Kit*",
     "km": 1.53,
     "approved": 1.53,
     "pending": 0.0
    },
    {
     "nick": "เอก",
-    "name": "Akarapol Tantipornanun",
+    "name": "Aka* Tan*",
     "km": 1.15,
     "approved": 1.15,
     "pending": 0.0
@@ -143,655 +143,655 @@
  "athletes": {
   "volleyball": [
    {
-    "name": "Chatchawan Tabtim",
+    "name": "Cha* Tab*",
     "nick": "อ๊อฟ",
     "g": "M"
    },
    {
-    "name": "Chanchai Chotwiriya",
+    "name": "Cha* Cho*",
     "nick": "ชาญ",
     "g": "M"
    },
    {
-    "name": "Nutchaphut Suebbuk",
+    "name": "Nut* Sue*",
     "nick": "กาย",
     "g": "M"
    },
    {
-    "name": "Potcharapol Songradtanagoon",
+    "name": "Pot* Son*",
     "nick": "คิน",
     "g": "M"
    },
    {
-    "name": "Thanadol Wiwatvongkaseam",
+    "name": "Tha* Wiw*",
     "nick": "เพชร",
     "g": "M"
    },
    {
-    "name": "Pattraraporn Kaerduong",
+    "name": "Pat* Kae*",
     "nick": "มิ้น",
     "g": "F"
    },
    {
-    "name": "Supakorn Thakerngmahachoke",
+    "name": "Sup* Tha*",
     "nick": "ซัณ",
     "g": "M"
    },
    {
-    "name": "Phimonphan Wongchantula",
+    "name": "Phi* Won*",
     "nick": "กิ๊ฟท์",
     "g": "F"
    }
   ],
   "hyspirit": [
    {
-    "name": "Jeeranan Janyawoot",
+    "name": "Jee* Jan*",
     "nick": "น้อย",
     "g": "F"
    },
    {
-    "name": "Chattip Soontaku",
+    "name": "Cha* Soo*",
     "nick": "จี้",
     "g": "F"
    },
    {
-    "name": "Utsa Ratdilokparnij",
+    "name": "Uts* Rat*",
     "nick": "ป้อ",
     "g": "F"
    },
    {
-    "name": "Jitpisut Ngansatin",
+    "name": "Jit* Nga*",
     "nick": "บัว",
     "g": "F"
    },
    {
-    "name": "Waiphop Jantharatwong",
+    "name": "Wai* Jan*",
     "nick": "ทู",
     "g": "M"
    },
    {
-    "name": "Chayut Mathong",
+    "name": "Cha* Mat*",
     "nick": "หลุยส์",
     "g": "M"
    },
    {
-    "name": "Koraaek Sukkasem",
+    "name": "Kor* Suk*",
     "nick": "แม็ค",
     "g": "M"
    }
   ],
   "light": [
    {
-    "name": "Pinanta Leekitvatana",
+    "name": "Pin* Lee*",
     "nick": "เกด",
     "g": "F"
    },
    {
-    "name": "Supitchaya Charoensawan",
+    "name": "Sup* Cha*",
     "nick": "ใบเตย",
     "g": "F"
    },
    {
-    "name": "Junsiri Kumvanich",
+    "name": "Jun* Kum*",
     "nick": "ฟ้า",
     "g": "F"
    },
    {
-    "name": "Nichaporn Karnsomlarp",
+    "name": "Nic* Kar*",
     "nick": "ตุล",
     "g": "F"
    },
    {
-    "name": "Chanunphat Jirasermpat",
+    "name": "Cha* Jir*",
     "nick": "มุกกี้",
     "g": "F"
    },
    {
-    "name": "Pakorn Mingmetangkul",
+    "name": "Pak* Min*",
     "nick": "ต้น",
     "g": "M"
    },
    {
-    "name": "Tamonwan Seangpairoh",
+    "name": "Tam* Sea*",
     "nick": "นิว",
     "g": "F"
    },
    {
-    "name": "Supawan Laopanna",
+    "name": "Sup* Lao*",
     "nick": "แป้งหอม",
     "g": "F"
    },
    {
-    "name": "Suthanya Jantaha",
+    "name": "Sut* Jan*",
     "nick": "พะแพง",
     "g": "F"
    },
    {
-    "name": "Kanjana Mukdara",
+    "name": "Kan* Muk*",
     "nick": "กุ้ง",
     "g": "F"
    },
    {
-    "name": "Yuwadee Thuwakum",
+    "name": "Yuw* Thu*",
     "nick": "ยุ",
     "g": "F"
    },
    {
-    "name": "Patcharaporn Rattachat",
+    "name": "Pat* Rat*",
     "nick": "ดรีม",
     "g": "F"
    },
    {
-    "name": "Akarapol Tantipornanun",
+    "name": "Aka* Tan*",
     "nick": "เอก",
     "g": "M"
    },
    {
-    "name": "Thanee Dulyarat",
+    "name": "Tha* Dul*",
     "nick": "แป้ง",
     "g": "F"
    },
    {
-    "name": "Nattachai Nuplak",
+    "name": "Nat* Nup*",
     "nick": "มอส",
     "g": "M"
    }
   ],
   "tug": [
    {
-    "name": "Patsakorn Janthawong",
+    "name": "Pat* Jan*",
     "nick": "มาร์ค",
     "g": "M"
    },
    {
-    "name": "Jarit Charoensakwiroj",
+    "name": "Jar* Cha*",
     "nick": "ป๊อป",
     "g": "M"
    },
    {
-    "name": "Ratchakrid Somboonsuk",
+    "name": "Rat* Som*",
     "nick": "เมฆ",
     "g": "M"
    },
    {
-    "name": "Sutthiprapa Thawornsatit",
+    "name": "Sut* Tha*",
     "nick": "บลิ้ง",
     "g": "F"
    },
    {
-    "name": "Kittisak Sombatmee",
+    "name": "Kit* Som*",
     "nick": "",
     "g": "NA"
    },
    {
-    "name": "Yordkhwan Prasitthikorn",
+    "name": "Yor* Pra*",
     "nick": "ยอด",
     "g": "F"
    },
    {
-    "name": "Patcharaporn Suroj",
+    "name": "Pat* Sur*",
     "nick": "แคท",
     "g": "F"
    },
    {
-    "name": "Kasamsak Paphusaro",
+    "name": "Kas* Pap*",
     "nick": "เษม",
     "g": "M"
    },
    {
-    "name": "Vorachat Boonyaphon",
+    "name": "Vor* Boo*",
     "nick": "Win",
     "g": "M"
    },
    {
-    "name": "Nattapat Wichotmongkollert",
+    "name": "Nat* Wic*",
     "nick": "เซิน",
     "g": "M"
    },
    {
-    "name": "Chanon Wasusopon",
+    "name": "Cha* Was*",
     "nick": "ชิป",
     "g": "M"
    },
    {
-    "name": "Wakeel Yeeta",
+    "name": "Wak* Yee*",
     "nick": "เกว",
     "g": "F"
    },
    {
-    "name": "Chutinan Tanasut",
+    "name": "Chu* Tan*",
     "nick": "ชุ",
     "g": "F"
    }
   ],
   "spirits": [
    {
-    "name": "Chontawat Kaewsuwan",
+    "name": "Cho* Kae*",
     "nick": "ชนม์",
     "g": "M",
     "role": "Base 2: ย้ายบ้านสามัคคี"
    },
    {
-    "name": "Suthawan Pulsiri",
+    "name": "Sut* Pul*",
     "nick": "เนม",
     "g": "F"
    },
    {
-    "name": "Natthanan Jatikul",
+    "name": "Nat* Jat*",
     "nick": "เมย์",
     "g": "F"
    },
    {
-    "name": "Natawan Meechai",
+    "name": "Nat* Mee*",
     "nick": "ไอริส",
     "g": "F",
     "role": "Base 1: ก้าวนี้ต้องพร้อม"
    },
    {
-    "name": "Jaruphat Kanokrattanapaisan",
+    "name": "Jar* Kan*",
     "nick": "อาร์ม",
     "g": "M"
    },
    {
-    "name": "Rinrada Tantimongkolsuk",
+    "name": "Rin* Tan*",
     "nick": "ริน",
     "g": "F",
     "role": "Base 1: ก้าวนี้ต้องพร้อม"
    },
    {
-    "name": "Jiradech Saardnuam",
+    "name": "Jir* Saa*",
     "nick": "ตุลย์",
     "g": "M",
     "role": "Base 1: ก้าวนี้ต้องพร้อม"
    },
    {
-    "name": "Meenada Theanheng",
+    "name": "Mee* The*",
     "nick": "จุ๊บ",
     "g": "F"
    },
    {
-    "name": "Nidtaya Ounjaoban",
+    "name": "Nid* Oun*",
     "nick": "นิด",
     "g": "F"
    },
    {
-    "name": "Thipjira Dejweerawat",
+    "name": "Thi* Dej*",
     "nick": "กล้วย",
     "g": "F",
     "role": "Base 1: ก้าวนี้ต้องพร้อม"
    },
    {
-    "name": "Watcharee Watcharakhun",
+    "name": "Wat* Wat*",
     "nick": "หนึ่ง",
     "g": "F",
     "role": "Base 1: ก้าวนี้ต้องพร้อม"
    },
    {
-    "name": "Natsarun Rooncharoen",
+    "name": "Nat* Roo*",
     "nick": "บีม",
     "g": "M"
    },
    {
-    "name": "Pundao Srimunwing",
+    "name": "Pun* Sri*",
     "nick": "จอยน์ท",
     "g": "F"
    },
    {
-    "name": "Samart Utakit",
+    "name": "Sam* Uta*",
     "nick": "โจ",
     "g": "M"
    },
    {
-    "name": "Wiparat Khumneung",
+    "name": "Wip* Khu*",
     "nick": "แนน",
     "g": "F"
    },
    {
-    "name": "Patcharaporn Sukorntatarm",
+    "name": "Pat* Suk*",
     "nick": "เอ๋ย",
     "g": "F"
    },
    {
-    "name": "Prapawarin Thakaew",
+    "name": "Pra* Tha*",
     "nick": "เค้ก",
     "g": "F"
    },
    {
-    "name": "Phatcharin Chuthaingtong",
+    "name": "Pha* Chu*",
     "nick": "นุ๊ก",
     "g": "F"
    },
    {
-    "name": "Sasipimol Keawsuwan",
+    "name": "Sas* Kea*",
     "nick": "ฟอย",
     "g": "F"
    },
    {
-    "name": "Chalita Klomkamnoed",
+    "name": "Cha* Klo*",
     "nick": "จุ๋ม",
     "g": "F"
    },
    {
-    "name": "Nontapat Rattakul",
+    "name": "Non* Rat*",
     "nick": "ปาล์ม",
     "g": "M"
    },
    {
-    "name": "Pattapon Marsompop",
+    "name": "Pat* Mar*",
     "nick": "ใหม่",
     "g": "M"
    },
    {
-    "name": "Bundit Hirunwongsawang",
+    "name": "Bun* Hir*",
     "nick": "พีท",
     "g": "M"
    },
    {
-    "name": "Shin Sripadungtham",
+    "name": "Shi* Sri*",
     "nick": "ชิน",
     "g": "M"
    },
    {
-    "name": "Pornsumar Assavapokee",
+    "name": "Por* Ass*",
     "nick": "",
     "g": "NA"
    },
    {
-    "name": "Wasin Siriamornsook",
+    "name": "Was* Sir*",
     "nick": "ต้อง",
     "g": "M"
    },
    {
-    "name": "Benjarat Khemthong",
+    "name": "Ben* Khe*",
     "nick": "น้ำ",
     "g": "F"
    }
   ],
   "parade": [
    {
-    "name": "Jarit Charoensakwiroj",
+    "name": "Jar* Cha*",
     "nick": "ป๊อป",
     "g": "M"
    },
    {
-    "name": "Ratchakrid Somboonsuk",
+    "name": "Rat* Som*",
     "nick": "เมฆ",
     "g": "M"
    },
    {
-    "name": "Sutthiprapa Thawornsatit",
+    "name": "Sut* Tha*",
     "nick": "บลิ้ง",
     "g": "F"
    },
    {
-    "name": "Chontawat Kaewsuwan",
+    "name": "Cho* Kae*",
     "nick": "ชนม์",
     "g": "M"
    },
    {
-    "name": "Yordkhwan Prasitthikorn",
+    "name": "Yor* Pra*",
     "nick": "ยอด",
     "g": ""
    },
    {
-    "name": "Suthawan Pulsiri",
+    "name": "Sut* Pul*",
     "nick": "เนม",
     "g": "F"
    },
    {
-    "name": "Chattip Soontaku",
+    "name": "Cha* Soo*",
     "nick": "จี้",
     "g": "F"
    },
    {
-    "name": "Chanchai Chotwiriya",
+    "name": "Cha* Cho*",
     "nick": "ชาญ",
     "g": "M"
    },
    {
-    "name": "Pundao Srimunwing",
+    "name": "Pun* Sri*",
     "nick": "จอยน์ท",
     "g": "F"
    },
    {
-    "name": "Utsa Ratdilokparnij",
+    "name": "Uts* Rat*",
     "nick": "ป้อ",
     "g": "F"
    },
    {
-    "name": "Samart Utakit",
+    "name": "Sam* Uta*",
     "nick": "โจ",
     "g": "M"
    },
    {
-    "name": "Wiparat Khumneung",
+    "name": "Wip* Khu*",
     "nick": "แนน",
     "g": "F"
    },
    {
-    "name": "Patcharaporn Sukorntatarm",
+    "name": "Pat* Suk*",
     "nick": "เอ๋ย",
     "g": "F"
    },
    {
-    "name": "Rungrat Kunok",
+    "name": "Run* Kun*",
     "nick": "กุ๊ก",
     "g": ""
    },
    {
-    "name": "Prapawarin Thakaew",
+    "name": "Pra* Tha*",
     "nick": "เค้ก",
     "g": "F"
    },
    {
-    "name": "Phatcharin Chuthaingtong",
+    "name": "Pha* Chu*",
     "nick": "นุ๊ก",
     "g": "F"
    },
    {
-    "name": "Junsiri Kumvanich",
+    "name": "Jun* Kum*",
     "nick": "ฟ้า",
     "g": "F"
    },
    {
-    "name": "Sasipimol Keawsuwan",
+    "name": "Sas* Kea*",
     "nick": "ฟอย",
     "g": "F"
    },
    {
-    "name": "Chalita Klomkamnoed",
+    "name": "Cha* Klo*",
     "nick": "จุ๋ม",
     "g": "F"
    },
    {
-    "name": "Nichaporn Karnsomlarp",
+    "name": "Nic* Kar*",
     "nick": "ตุล",
     "g": "F"
    },
    {
-    "name": "Nontapat Rattakul",
+    "name": "Non* Rat*",
     "nick": "ปาล์ม",
     "g": "M"
    },
    {
-    "name": "Vorachat Boonyaphon",
+    "name": "Vor* Boo*",
     "nick": "Win",
     "g": "M"
    },
    {
-    "name": "Pattapon Marsompop",
+    "name": "Pat* Mar*",
     "nick": "ใหม่",
     "g": "M"
    },
    {
-    "name": "Bundit Hirunwongsawang",
+    "name": "Bun* Hir*",
     "nick": "พีท",
     "g": "M"
    },
    {
-    "name": "Chanunphat Jirasermpat",
+    "name": "Cha* Jir*",
     "nick": "มุกกี้",
     "g": "F"
    },
    {
-    "name": "Natawan Meechai",
+    "name": "Nat* Mee*",
     "nick": "ไอริส",
     "g": "F"
    },
    {
-    "name": "Shin Sripadungtham",
+    "name": "Shi* Sri*",
     "nick": "ชิน",
     "g": "M"
    },
    {
-    "name": "Pornsumar Assavapokee",
+    "name": "Por* Ass*",
     "nick": "ก้อย",
     "g": ""
    },
    {
-    "name": "Suthanya Jantaha",
+    "name": "Sut* Jan*",
     "nick": "พะแพง",
     "g": "F"
    },
    {
-    "name": "Kanjana Mukdara",
+    "name": "Kan* Muk*",
     "nick": "กุ้ง",
     "g": "F"
    },
    {
-    "name": "Yuwadee Thuwakum",
+    "name": "Yuw* Thu*",
     "nick": "ยุ",
     "g": "F"
    },
    {
-    "name": "Nattapat Wichotmongkollert",
+    "name": "Nat* Wic*",
     "nick": "เซิน",
     "g": "M"
    },
    {
-    "name": "Patcharaporn Rattachat",
+    "name": "Pat* Rat*",
     "nick": "ดรีม",
     "g": "F"
    },
    {
-    "name": "Benjarat Khemthong",
+    "name": "Ben* Khe*",
     "nick": "น้ำ",
     "g": "F"
    },
    {
-    "name": "Thanee Dulyarat",
+    "name": "Tha* Dul*",
     "nick": "แป้ง",
     "g": "F"
    },
    {
-    "name": "Nidtaya Ounjaoban",
+    "name": "Nid* Oun*",
     "nick": "นิด",
     "g": "F"
    },
    {
-    "name": "Phimonphan Wongchantula",
+    "name": "Phi* Won*",
     "nick": "กิ๊ฟท์",
     "g": ""
    },
    {
-    "name": "Phatcha Phuwadechwat",
+    "name": "Pha* Phu*",
     "nick": "นุ่ม",
     "g": ""
    },
    {
-    "name": "Tamonwan Seangpairoh",
+    "name": "Tam* Sea*",
     "nick": "นิว",
     "g": "F"
    },
    {
-    "name": "Kittiphop Buppathep",
+    "name": "Kit* Bup*",
     "nick": "ฌอง",
     "g": ""
    },
    {
-    "name": "Narongdet Intharasit",
+    "name": "Nar* Int*",
     "nick": "แพท",
     "g": ""
    }
   ],
   "any": [
    {
-    "name": "Natsarun Rooncharoen",
+    "name": "Nat* Roo*",
     "nick": "บีม",
     "g": "M"
    },
    {
-    "name": "Pundao Srimunwing",
+    "name": "Pun* Sri*",
     "nick": "จอยน์ท",
     "g": "F"
    },
    {
-    "name": "Samart Utakit",
+    "name": "Sam* Uta*",
     "nick": "โจ",
     "g": "M"
    },
    {
-    "name": "Wiparat Khumneung",
+    "name": "Wip* Khu*",
     "nick": "แนน",
     "g": "F"
    },
    {
-    "name": "Patcharaporn Sukorntatarm",
+    "name": "Pat* Suk*",
     "nick": "เอ๋ย",
     "g": "F"
    },
    {
-    "name": "Prapawarin Thakaew",
+    "name": "Pra* Tha*",
     "nick": "เค้ก",
     "g": "F"
    },
    {
-    "name": "Phatcharin Chuthaingtong",
+    "name": "Pha* Chu*",
     "nick": "นุ๊ก",
     "g": "F"
    },
    {
-    "name": "Sasipimol Keawsuwan",
+    "name": "Sas* Kea*",
     "nick": "ฟอย",
     "g": "F"
    },
    {
-    "name": "Chalita Klomkamnoed",
+    "name": "Cha* Klo*",
     "nick": "จุ๋ม",
     "g": "F"
    },
    {
-    "name": "Nontapat Rattakul",
+    "name": "Non* Rat*",
     "nick": "ปาล์ม",
     "g": "M"
    },
    {
-    "name": "Pattapon Marsompop",
+    "name": "Pat* Mar*",
     "nick": "ใหม่",
     "g": "M"
    },
    {
-    "name": "Bundit Hirunwongsawang",
+    "name": "Bun* Hir*",
     "nick": "พีท",
     "g": "M"
    },
    {
-    "name": "Shin Sripadungtham",
+    "name": "Shi* Sri*",
     "nick": "ชิน",
     "g": "M"
    },
    {
-    "name": "Pornsumar Assavapokee",
+    "name": "Por* Ass*",
     "nick": "",
     "g": "NA"
    },
    {
-    "name": "Wasin Siriamornsook",
+    "name": "Was* Sir*",
     "nick": "ต้อง",
     "g": "M"
    },
    {
-    "name": "Benjarat Khemthong",
+    "name": "Ben* Khe*",
     "nick": "น้ำ",
     "g": "F"
    }
