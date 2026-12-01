@@ -94,7 +94,6 @@ function join() {
 
 function virtualRun(vr) {
   const T = vr.teams, me = T.find(t => t.key === 'air');
-  $('vrUpdated').textContent = vr.updated ? `ข้อมูลจาก thai.fit ณ ${vr.updated}` : '';
   const total = vr.airTotal || me.members, ns = vr.noStrava || [];
   const nsList = ns.length
     ? `<details class="ns-box"><summary>ดูรายชื่อ</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || mask(p.name))}${p.nick ? ` <span>: ${esc(mask(p.name))}</span>` : ''}</li>`).join('')}</ul></details>`
@@ -203,9 +202,13 @@ fetch('data.json', { cache: 'no-cache' })
     virtualRun(d.virtualRun);
     games(d.athletes);
     const g = new Date(d.generated.replace(' ', 'T') + ':00+07:00');
+    const opt = { timeZone: 'Asia/Bangkok' };
     const txt = isNaN(g) ? d.generated
-      : g.toLocaleString('th-TH', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) + ' น.';
-    $('siteUpdated').textContent = `🕒 อัปเดตล่าสุด ${txt}`;
+      : g.toLocaleString('th-TH', { ...opt, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+    const short = isNaN(g) ? esc(d.generated)
+      : `${g.toLocaleString('th-TH', { ...opt, day: 'numeric', month: 'short' })}<span class="sep"> ·</span> ${g.toLocaleString('th-TH', { ...opt, hour: '2-digit', minute: '2-digit' })}<span class="u"> น.</span>`;
+    $('siteUpdated').innerHTML = `<i></i><span class="lbl">อัปเดต</span> ${short}`;
+    $('siteUpdated').title = `ข้อมูล Virtual Run จาก thai.fit · อัปเดตล่าสุด ${txt}`;
     $('gen').textContent = `อัปเดตข้อมูลล่าสุด ${txt}`;
   })
   .catch(() => { $('tl').innerHTML = '<p class="empty">โหลดข้อมูลไม่ได้ (ต้องเปิดผ่าน web server)</p>'; });
