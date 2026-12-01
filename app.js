@@ -91,12 +91,16 @@ function join() {
 function virtualRun(vr) {
   const T = vr.teams, me = T.find(t => t.key === 'air');
   $('vrUpdated').textContent = vr.updated ? `ข้อมูลจาก thai.fit ณ ${vr.updated}` : '';
+  const total = vr.airTotal || me.members, ns = vr.noStrava || [];
+  const nsList = ns.length
+    ? `<ul class="ns">${ns.map(p => `<li>${esc(p.nick || p.name)}${p.nick ? ` <span>${esc(p.name)}</span>` : ''}</li>`).join('')}</ul>`
+    : '<em>ครบทุกคนแล้ว 🎉</em>';
   $('kpis').innerHTML = [
-    ['สมาชิกทีมเขียว', me.members, 'คน'],
-    ['Link Strava แล้ว', me.strava, `${Math.round(me.strava / me.members * 100)}%`],
-    ['ส่งผลแล้ว', me.submitted, 'คน'],
-    ['ระยะรวม', fmt(me.total), `อนุมัติ ${fmt(me.approved)} · รอ ${fmt(me.pending)} km`, 'hl'],
-  ].map(([l, v, e, c]) => `<div class="card kpi ${c || ''}"><small>${l}</small><b>${v}</b><em>${e}</em></div>`).join('');
+    ['สมาชิกสีเขียวทั้งหมด', total, '<em>คน</em>'],
+    ['สมัคร Virtual Run', me.members, `<em>${Math.round(me.members / total * 100)}% ของทีม</em>`],
+    ['ยังไม่ได้ Link Strava', me.members - me.strava, nsList],
+    ['ระยะรวม', fmt(me.total), `<em>อนุมัติ ${fmt(me.approved)} · รอ ${fmt(me.pending)} km</em>`, 'hl'],
+  ].map(([l, v, e, c]) => `<div class="card kpi ${c || ''}"><small>${l}</small><b>${v}</b>${e}</div>`).join('');
 
   const mx = Math.max(1, ...T.map(t => t.total));
   const ranked = [...T].sort((a, b) => b.total - a.total);

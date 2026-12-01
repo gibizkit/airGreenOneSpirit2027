@@ -34,6 +34,9 @@ SPORTS = {
 }
 
 
+# จำนวนสมาชิกสีเขียวทั้งหมด (ตัวเลขทางการที่กิ๊บให้มา 1 ธ.ค. 2569)
+AIR_TOTAL = 360
+
 # ชื่อเล่นที่หาจากไฟล์ไม่เจอ (key = ชื่อภาษาอังกฤษตัวเล็ก)
 NICK_OVERRIDES = {
     "pornsumar assavapokee": "ก้อย",
@@ -72,7 +75,24 @@ def virtual_run():
             "finished": sum(1 for r in rows if r[7] == "Y"),
             "total": round(approved + pending, 2),
         })
-    return {"updated": updated, "teams": teams, "top": top_runners(wb)}
+    return {"updated": updated, "airTotal": AIR_TOTAL, "teams": teams,
+            "noStrava": no_strava(wb), "top": top_runners(wb)}
+
+
+def no_strava(wb):
+    """สมาชิก Air ที่สมัคร thai.fit แล้วแต่ยังไม่ Link Strava · ชื่อเล่น + ชื่ออังกฤษจากชีต ThaiFit"""
+    by_ticket = {}
+    for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
+        if r[14] not in (None, ""):
+            by_ticket[str(r[14]).strip()] = (str(r[9] or "").strip(), str(r[7] or "").strip())
+    out = []
+    for r in wb["Air"].iter_rows(min_row=2, values_only=True):
+        if r[0] is None or r[3] == "Y":
+            continue
+        nk, en = by_ticket.get(str(r[1]).strip(), ("", ""))
+        out.append({"nick": nk, "name": en or " ".join(str(r[2] or "").split())})
+    out.sort(key=lambda p: p["name"].lower())
+    return out
 
 
 def top_runners(wb, n=10):

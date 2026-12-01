@@ -64,6 +64,8 @@ h2::before{content:"";width:6px;height:28px;border-radius:3px;background:var(--a
 .kpi b{display:block;font-size:34px;font-weight:800;color:var(--strong)}
 .kpi em{font-style:normal;font-size:13px;color:var(--muted)}
 .kpi.hl{background:var(--accent-soft);border-color:var(--accent)}
+.kpi .ns{list-style:none;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--text);margin-top:2px}
+.kpi .ns span{color:var(--muted);font-size:12px}
 .bars .row{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;padding:8px}
 .bars .track{height:14px;background:#eef4f0;border-radius:8px;overflow:hidden;display:flex}
 .bars .fill{height:100%}

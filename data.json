@@ -1,7 +1,8 @@
 {
- "generated": "2026-12-01 11:54",
+ "generated": "2026-12-01 11:58",
  "virtualRun": {
   "updated": "1 ธ.ค. 2026 11:53 น.",
+  "airTotal": 360,
   "teams": [
    {
     "key": "air",
@@ -46,6 +47,24 @@
     "approved": 39.62,
     "finished": 10,
     "total": 39.62
+   }
+  ],
+  "noStrava": [
+   {
+    "nick": "ชาคริต",
+    "name": "Chakrit Noiduangsri"
+   },
+   {
+    "nick": "ป่าน",
+    "name": "Parichat Kamkoon"
+   },
+   {
+    "nick": "โก้",
+    "name": "Parinthorn Pansawat"
+   },
+   {
+    "nick": "ภูมิ",
+    "name": "Pichaya Aeksiri"
    }
   ],
   "top": [
