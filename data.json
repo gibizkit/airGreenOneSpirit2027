@@ -1,51 +1,51 @@
 {
- "generated": "2026-12-01 11:35",
+ "generated": "2026-12-01 11:53",
  "virtualRun": {
-  "updated": "1 ธ.ค. 2026 10:48 น.",
+  "updated": "1 ธ.ค. 2026 11:53 น.",
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 126,
-    "strava": 123,
-    "submitted": 14,
-    "pending": 35.1,
-    "approved": 19.21,
-    "finished": 4,
-    "total": 54.31
+    "members": 132,
+    "strava": 128,
+    "submitted": 12,
+    "pending": 0.0,
+    "approved": 53.27,
+    "finished": 11,
+    "total": 53.27
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 126,
     "strava": 105,
-    "submitted": 16,
-    "pending": 30.0,
-    "approved": 40.44,
-    "finished": 6,
-    "total": 70.44
+    "submitted": 14,
+    "pending": 0.0,
+    "approved": 62.58,
+    "finished": 10,
+    "total": 62.58
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 187,
-    "strava": 149,
+    "members": 189,
+    "strava": 152,
     "submitted": 18,
-    "pending": 40.74,
-    "approved": 23.67,
-    "finished": 6,
-    "total": 64.41
+    "pending": 0.0,
+    "approved": 65.84,
+    "finished": 16,
+    "total": 65.84
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 122,
     "strava": 104,
-    "submitted": 14,
-    "pending": 39.49,
-    "approved": 13.77,
-    "finished": 4,
-    "total": 53.26
+    "submitted": 12,
+    "pending": 0.0,
+    "approved": 39.62,
+    "finished": 10,
+    "total": 39.62
    }
   ],
   "top": [
@@ -53,8 +53,8 @@
     "nick": "โจ",
     "name": "Samart Utakit",
     "km": 15.05,
-    "approved": 0.0,
-    "pending": 15.05
+    "approved": 15.05,
+    "pending": 0.0
    },
    {
     "nick": "นัท",
@@ -67,8 +67,8 @@
     "nick": "แม็ค",
     "name": "Koraaek Sukkasem",
     "km": 6.02,
-    "approved": 0.0,
-    "pending": 6.02
+    "approved": 6.02,
+    "pending": 0.0
    },
    {
     "nick": "กิ๊บ",
@@ -81,22 +81,22 @@
     "nick": "กิ่ง",
     "name": "Thanyaporn Mathasuk",
     "km": 5.01,
-    "approved": 0.0,
-    "pending": 5.01
+    "approved": 5.01,
+    "pending": 0.0
    },
    {
     "nick": "ยุ",
     "name": "Yuwadee Thuwakum",
     "km": 3.83,
-    "approved": 0.0,
-    "pending": 3.83
+    "approved": 3.83,
+    "pending": 0.0
    },
    {
     "nick": "อาร์ต",
     "name": "Treeya Wongtraitip",
     "km": 2.2,
-    "approved": 0.0,
-    "pending": 2.2
+    "approved": 2.2,
+    "pending": 0.0
    },
    {
     "nick": "กุ้ง",
@@ -116,8 +116,8 @@
     "nick": "เอก",
     "name": "Akarapol Tantipornanun",
     "km": 1.15,
-    "approved": 0.0,
-    "pending": 1.15
+    "approved": 1.15,
+    "pending": 0.0
    }
   ]
  },
