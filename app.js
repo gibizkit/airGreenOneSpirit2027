@@ -93,7 +93,7 @@ function virtualRun(vr) {
   $('vrUpdated').textContent = vr.updated ? `ข้อมูลจาก thai.fit ณ ${vr.updated}` : '';
   const total = vr.airTotal || me.members, ns = vr.noStrava || [];
   const nsList = ns.length
-    ? `<ul class="ns">${ns.map(p => `<li>${esc(p.nick || p.name)}${p.nick ? ` <span>${esc(p.name)}</span>` : ''}</li>`).join('')}</ul>`
+    ? `<details class="ns-box"><summary>ดูรายชื่อ</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || p.name)}${p.nick ? ` <span>${esc(p.name)}</span>` : ''}</li>`).join('')}</ul></details>`
     : '<em>ครบทุกคนแล้ว 🎉</em>';
   $('kpis').innerHTML = [
     ['สมาชิกสีเขียวทั้งหมด', total, '<em>คน</em>'],
