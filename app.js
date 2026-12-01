@@ -6,16 +6,16 @@ const VR_END = new Date('2027-01-12T23:59:59+07:00');
 
 // นัดวิ่ง Upcoming · ซ่อนเองอัตโนมัติเมื่อเลยเวลา end
 const UPCOMING = [
-  { start: '2026-12-01T17:00:00+07:00', end: '2026-12-01T23:59:59+07:00', icon: '🤳',
-    title: '#กิจกรรมวิ่งน้อยแต่ร้อยรูป', when: 'เย็นนี้ · วิ่งที่ไหนก็ได้',
-    detail: 'ใครไปวิ่ง ถ่ายรูป selfie ส่งมาในห้อง LINE “Green Air, Green Cyclone#2027” 📸',
-    link: JOIN_URL, linkText: 'เข้าห้องทีมเขียว' },
   { start: '2026-12-02T17:45:00+07:00', end: '2026-12-02T20:00:00+07:00', icon: '🌳',
     title: '#กิจกรรมมีแรงก็วิ่งไป~มีใจก็ทักมา', when: 'รวมพล 17:45 น. · ออกวิ่ง 18:00 น.',
     place: 'สวนเบญจกิตติ · Meeting Point [Benjakitti]',
     detail: 'จุดนัดริมทะเลสาบฝั่งใต้ ตรงข้ามศูนย์ฯ สิริกิติ์ (ฝั่ง Plenary Hall)',
     dress: 'Dress code: ใส่อะไรก็ได้ ที่มีสีเขียว 💚',
     link: 'https://www.google.com/maps/search/?api=1&query=Meeting+Point+Benjakitti', linkText: 'เปิดแผนที่' },
+  { start: '2026-12-03T00:00:00+07:00', end: '2026-12-03T23:59:59+07:00', icon: '🚶',
+    title: '#เดินพอได้~วิ่งพอได้', when: 'ทั้งวัน · เช้า กลางวัน เย็น',
+    detail: 'เช้า กลางวัน เย็น ขอคนละ 2 km จุ๊บจิ๊บ 💚',
+    link: JOIN_URL, linkText: 'เข้าห้องทีมเขียว' },
 ];
 
 const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
