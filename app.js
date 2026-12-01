@@ -4,6 +4,20 @@ const EVENT_START = new Date('2027-01-16T12:00:00+07:00');
 const VR_START = new Date('2026-12-01T00:00:00+07:00');
 const VR_END = new Date('2027-01-12T23:59:59+07:00');
 
+// นัดวิ่ง Upcoming · ซ่อนเองอัตโนมัติเมื่อเลยเวลา end
+const UPCOMING = [
+  { start: '2026-12-01T17:00:00+07:00', end: '2026-12-01T23:59:59+07:00', icon: '🤳',
+    title: 'วิ่งเย็นนี้ แล้ว Selfie อวดกัน!', when: 'เย็นนี้ · วิ่งที่ไหนก็ได้',
+    detail: 'ใครไปวิ่ง ถ่ายรูป selfie ส่งมาในห้อง LINE “Green Air, Green Cyclone#2027” 📸',
+    link: JOIN_URL, linkText: 'เข้าห้องทีมเขียว' },
+  { start: '2026-12-02T17:45:00+07:00', end: '2026-12-02T20:00:00+07:00', icon: '🌳',
+    title: 'รวมพลสีเขียว วิ่งรับลมเย็นๆ', when: 'รวมพล 17:45 น. · ออกวิ่ง 18:00 น.',
+    place: 'สวนเบญจกิตติ · Meeting Point [Benjakitti]',
+    detail: 'จุดนัดริมทะเลสาบฝั่งใต้ ตรงข้ามศูนย์ฯ สิริกิติ์ (ฝั่ง Plenary Hall)',
+    dress: 'Dress code: ใส่อะไรก็ได้ ที่มีสีเขียว 💚',
+    link: 'https://www.google.com/maps/search/?api=1&query=Meeting+Point+Benjakitti', linkText: 'เปิดแผนที่' },
+];
+
 const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
 
 // ตารางวันแข่ง · key ตรงกับ athletes ใน data.json
@@ -31,6 +45,32 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = n => Number(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // ตัวอักษรแรกของชื่อเล่น ข้ามสระหน้าภาษาไทย
 const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '?').toUpperCase();
+
+function upcoming() {
+  const now = new Date(), bkk = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+  const L = UPCOMING.filter(e => new Date(e.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start));
+  $('upcoming').hidden = !L.length;
+  if (!L.length) return;
+  const tmr = new Date(now.getTime() + 864e5);
+  $('upList').innerHTML = L.map(e => {
+    const s = new Date(e.start), live = s <= now;
+    const tag = live ? ['ตอนนี้', 'live'] : bkk(s) === bkk(now) ? ['วันนี้', 'today'] : bkk(s) === bkk(tmr) ? ['พรุ่งนี้', ''] : ['เร็วๆ นี้', ''];
+    const day = s.toLocaleDateString('th-TH', { weekday: 'short', timeZone: 'Asia/Bangkok' });
+    const dt = s.toLocaleDateString('th-TH', { day: 'numeric', timeZone: 'Asia/Bangkok' });
+    const mo = s.toLocaleDateString('th-TH', { month: 'short', timeZone: 'Asia/Bangkok' });
+    return `<article class="card up-card">
+      <div class="up-date"><small>${esc(day)}</small><b>${esc(dt)}</b><small>${esc(mo)}</small></div>
+      <div class="up-body">
+        <span class="up-tag ${tag[1]}">${tag[0]}</span>
+        <h3>${e.icon} ${esc(e.title)}</h3>
+        <div class="up-when">🕕 ${esc(e.when)}</div>
+        ${e.place ? `<div class="up-when">📍 ${esc(e.place)}</div>` : ''}
+        <p>${esc(e.detail)}</p>
+        ${e.dress ? `<div class="up-dress">${esc(e.dress)}</div>` : ''}
+        ${e.link ? `<a class="btn-ghost up-btn" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkText)} ↗</a>` : ''}
+      </div></article>`;
+  }).join('');
+}
 
 function countdown() {
   const d = Math.max(0, EVENT_START - new Date());
@@ -142,6 +182,8 @@ function games(A) {
   });
 }
 
+upcoming();
+setInterval(upcoming, 60000);
 countdown();
 setInterval(countdown, 30000);
 join();
