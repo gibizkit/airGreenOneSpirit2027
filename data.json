@@ -1,66 +1,62 @@
 {
- "generated": "2026-12-01 15:55",
+ "generated": "2026-12-01 20:21",
  "virtualRun": {
-  "updated": "1 ธ.ค. 2026 15:54 น.",
+  "updated": "1 ธ.ค. 2026 20:18 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 142,
-    "strava": 138,
-    "submitted": 18,
-    "pending": 0.0,
-    "approved": 61.83,
-    "finished": 14,
-    "total": 61.83
+    "members": 147,
+    "strava": 144,
+    "submitted": 46,
+    "pending": 92.9,
+    "approved": 106.69,
+    "finished": 25,
+    "total": 199.59
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 131,
-    "strava": 110,
-    "submitted": 16,
-    "pending": 0.0,
-    "approved": 64.89,
-    "finished": 11,
-    "total": 64.89
+    "members": 134,
+    "strava": 119,
+    "submitted": 45,
+    "pending": 144.42,
+    "approved": 100.87,
+    "finished": 22,
+    "total": 245.29
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 192,
-    "strava": 154,
-    "submitted": 23,
-    "pending": 0.46,
-    "approved": 69.43,
-    "finished": 16,
-    "total": 69.89
+    "members": 195,
+    "strava": 165,
+    "submitted": 68,
+    "pending": 155.85,
+    "approved": 175.53,
+    "finished": 40,
+    "total": 331.38
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 126,
-    "strava": 107,
-    "submitted": 15,
-    "pending": 0.0,
-    "approved": 43.82,
-    "finished": 12,
-    "total": 43.82
+    "members": 136,
+    "strava": 123,
+    "submitted": 45,
+    "pending": 82.73,
+    "approved": 92.85,
+    "finished": 26,
+    "total": 175.58
    }
   ],
   "noStrava": [
    {
+    "nick": "พาย",
+    "name": "Par* Kae*"
+   },
+   {
     "nick": "ป่าน",
     "name": "Par* Kam*"
-   },
-   {
-    "nick": "โก้",
-    "name": "Par* Pan*"
-   },
-   {
-    "nick": "ภูมิ",
-    "name": "Pic* Aek*"
    },
    {
     "nick": "",
@@ -76,6 +72,13 @@
     "pending": 0.0
    },
    {
+    "nick": "บุ๊ค",
+    "name": "Tha* Kum*",
+    "km": 12.22,
+    "approved": 0.0,
+    "pending": 12.22
+   },
+   {
     "nick": "นัท",
     "name": "Piy* Sim*",
     "km": 10.16,
@@ -83,60 +86,53 @@
     "pending": 0.0
    },
    {
-    "nick": "แม็ค",
-    "name": "Kor* Suk*",
-    "km": 6.02,
-    "approved": 6.02,
-    "pending": 0.0
+    "nick": "เก่ง",
+    "name": "War* Mon*",
+    "km": 7.93,
+    "approved": 1.63,
+    "pending": 6.3
    },
    {
-    "nick": "กิ๊บ",
-    "name": "Pai* Kur*",
-    "km": 5.76,
-    "approved": 5.76,
-    "pending": 0.0
-   },
-   {
-    "nick": "กิ่ง",
-    "name": "Tha* Mat*",
-    "km": 5.01,
-    "approved": 5.01,
-    "pending": 0.0
-   },
-   {
-    "nick": "ยุ",
-    "name": "Yuw* Thu*",
-    "km": 3.83,
-    "approved": 3.83,
-    "pending": 0.0
-   },
-   {
-    "nick": "",
-    "name": "Cha* Ati*",
-    "km": 3.07,
-    "approved": 3.07,
-    "pending": 0.0
+    "nick": "เพชร",
+    "name": "Tha* Wiw*",
+    "km": 7.64,
+    "approved": 0.0,
+    "pending": 7.64
    },
    {
     "nick": "อาร์ต",
     "name": "Tre* Won*",
-    "km": 2.34,
+    "km": 7.62,
     "approved": 2.34,
-    "pending": 0.0
+    "pending": 5.28
    },
    {
-    "nick": "ตุล",
-    "name": "Nic* Kar*",
-    "km": 2.3,
-    "approved": 2.3,
-    "pending": 0.0
+    "nick": "ชุ",
+    "name": "Chu* Tan*",
+    "km": 7.3,
+    "approved": 0.91,
+    "pending": 6.39
    },
    {
-    "nick": "ตั๊ก",
-    "name": "Thi* Kit*",
-    "km": 1.74,
-    "approved": 1.74,
-    "pending": 0.0
+    "nick": "เฟิร์น",
+    "name": "Kan* Kaj*",
+    "km": 7.03,
+    "approved": 2.01,
+    "pending": 5.02
+   },
+   {
+    "nick": "นุ๊ก",
+    "name": "Pat* Tun*",
+    "km": 6.92,
+    "approved": 5.39,
+    "pending": 1.53
+   },
+   {
+    "nick": "เกว",
+    "name": "Wak* Yee*",
+    "km": 6.82,
+    "approved": 0.56,
+    "pending": 6.26
    }
   ]
  },
@@ -181,6 +177,11 @@
     "name": "Phi* Won*",
     "nick": "กิ๊ฟท์",
     "g": "F"
+   },
+   {
+    "name": "Kit* Bup*",
+    "nick": "ฌอง",
+    "g": "M"
    }
   ],
   "hyspirit": [
@@ -217,6 +218,11 @@
    {
     "name": "Kor* Suk*",
     "nick": "แม็ค",
+    "g": "M"
+   },
+   {
+    "name": "Nar* Int*",
+    "nick": "แพท",
     "g": "M"
    }
   ],
@@ -505,6 +511,21 @@
     "name": "Ben* Khe*",
     "nick": "น้ำ",
     "g": "F"
+   },
+   {
+    "name": "Pha* Phu*",
+    "nick": "นุ่ม",
+    "g": "F"
+   },
+   {
+    "name": "Tam* Sea*",
+    "nick": "นิว",
+    "g": "F"
+   },
+   {
+    "name": "Tha* Mat*",
+    "nick": "กิ่ง",
+    "g": "F"
    }
   ],
   "parade": [
@@ -696,7 +717,7 @@
    {
     "name": "Pha* Phu*",
     "nick": "นุ่ม",
-    "g": ""
+    "g": "F"
    },
    {
     "name": "Tam* Sea*",
@@ -706,12 +727,12 @@
    {
     "name": "Kit* Bup*",
     "nick": "ฌอง",
-    "g": ""
+    "g": "M"
    },
    {
     "name": "Nar* Int*",
     "nick": "แพท",
-    "g": ""
+    "g": "M"
    }
   ],
   "any": [
@@ -794,6 +815,11 @@
     "name": "Ben* Khe*",
     "nick": "น้ำ",
     "g": "F"
+   },
+   {
+    "name": "Tha* Tho*",
+    "nick": "ดล",
+    "g": "M"
    }
   ]
  }
