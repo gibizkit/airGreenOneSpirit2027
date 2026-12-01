@@ -1,52 +1,52 @@
 {
- "generated": "2026-12-01 13:47",
+ "generated": "2026-12-01 14:02",
  "virtualRun": {
-  "updated": "1 ธ.ค. 2026 11:53 น.",
+  "updated": "1 ธ.ค. 2026 14:01 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 132,
-    "strava": 128,
-    "submitted": 12,
-    "pending": 0.0,
+    "members": 139,
+    "strava": 135,
+    "submitted": 24,
+    "pending": 13.8,
     "approved": 53.27,
     "finished": 11,
-    "total": 53.27
+    "total": 67.07
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 126,
-    "strava": 105,
-    "submitted": 14,
-    "pending": 0.0,
+    "members": 129,
+    "strava": 108,
+    "submitted": 17,
+    "pending": 4.0,
     "approved": 62.58,
     "finished": 10,
-    "total": 62.58
+    "total": 66.58
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 189,
-    "strava": 152,
-    "submitted": 18,
-    "pending": 0.0,
+    "members": 192,
+    "strava": 154,
+    "submitted": 23,
+    "pending": 4.48,
     "approved": 65.84,
     "finished": 16,
-    "total": 65.84
+    "total": 70.32
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 122,
-    "strava": 104,
-    "submitted": 12,
-    "pending": 0.0,
+    "members": 125,
+    "strava": 106,
+    "submitted": 15,
+    "pending": 4.2,
     "approved": 39.62,
     "finished": 10,
-    "total": 39.62
+    "total": 43.82
    }
   ],
   "noStrava": [
@@ -83,17 +83,17 @@
     "pending": 0.0
    },
    {
+    "nick": "กิ๊บ",
+    "name": "Pai* Kur*",
+    "km": 6.52,
+    "approved": 5.04,
+    "pending": 1.48
+   },
+   {
     "nick": "แม็ค",
     "name": "Kor* Suk*",
     "km": 6.02,
     "approved": 6.02,
-    "pending": 0.0
-   },
-   {
-    "nick": "กิ๊บ",
-    "name": "Pai* Kur*",
-    "km": 5.04,
-    "approved": 5.04,
     "pending": 0.0
    },
    {
@@ -111,6 +111,20 @@
     "pending": 0.0
    },
    {
+    "nick": "",
+    "name": "Cha* Ati*",
+    "km": 3.07,
+    "approved": 0.0,
+    "pending": 3.07
+   },
+   {
+    "nick": "ตุล",
+    "name": "Nic* Kar*",
+    "km": 2.3,
+    "approved": 0.0,
+    "pending": 2.3
+   },
+   {
     "nick": "อาร์ต",
     "name": "Tre* Won*",
     "km": 2.2,
@@ -118,25 +132,11 @@
     "pending": 0.0
    },
    {
-    "nick": "กุ้ง",
-    "name": "Kan* Muk*",
-    "km": 1.62,
-    "approved": 1.62,
-    "pending": 0.0
-   },
-   {
-    "nick": "โจ",
-    "name": "Wor* Kit*",
-    "km": 1.53,
-    "approved": 1.53,
-    "pending": 0.0
-   },
-   {
-    "nick": "เอก",
-    "name": "Aka* Tan*",
-    "km": 1.15,
-    "approved": 1.15,
-    "pending": 0.0
+    "nick": "ตั๊ก",
+    "name": "Thi* Kit*",
+    "km": 1.74,
+    "approved": 1.02,
+    "pending": 0.72
    }
   ]
  },
