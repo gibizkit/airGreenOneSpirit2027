@@ -417,8 +417,8 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
   .events button small{display:none}
   .hero-kpi b{font-size:26px}.hero-kpi .big b{font-size:34px}
 }
-/* การ์ด Challenge 3 ใบ เรียงแถวเดียว */
-@media(min-width:900px){#chal .gc-grid{grid-template-columns:repeat(3,1fr)}}
+/* การ์ด Challenge 5 ใบ: แถวบน 3 ใบ แถวล่าง 2 ใบ */
+@media(min-width:900px){#chal .gc-grid{grid-template-columns:repeat(6,1fr)}#chal .gc-card{grid-column:span 2}#chal .gc-card:nth-child(n+4){grid-column:span 3}}
 /* เหรียญ Cyclone Weekend ส่วนตัว #1–#6 (ใช้จนกว่าจะมีรูปจริง) */
 .gc-medal.w1,.gc-medal.w2,.gc-medal.w3,.gc-medal.w4,.gc-medal.w5,.gc-medal.w6{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
   border-width:4px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.15)}
@@ -467,3 +467,17 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
   #gcBadgesMe .gc-bd[data-id="weekend-1"]{grid-column-start:1}
   #gcBadgesTeam{grid-template-columns:repeat(4,1fr)}
 }
+
+/* Trophy ทีมในการ์ด Team Mission */
+.gc-tros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;margin-top:4px}
+.gc-tro{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border-radius:12px;border:1px solid transparent}
+.gc-tro img{width:52px;height:52px;object-fit:contain}
+.gc-tro span{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#eef4f0;font-weight:800;color:var(--muted)}
+.gc-tro b{font-size:12px;color:var(--deep)}
+.gc-tro.lock img,.gc-tro.lock span{filter:grayscale(.7);opacity:.4}
+.gc-tro.lock b{color:var(--muted);font-weight:400}
+.gc-tro.now{border-color:var(--accent);background:var(--accent-soft)}
+.gc-tro.now img{filter:grayscale(.3);opacity:.75}
+.gc-more{display:block;margin:12px auto 0;font:inherit;font-size:14px;color:var(--strong);background:#fff;border:1px solid var(--accent);border-radius:99px;padding:6px 18px;cursor:pointer}
+.gc-more:hover{background:var(--accent-soft)}
+.gc-more[hidden]{display:none}

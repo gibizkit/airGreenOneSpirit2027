@@ -217,8 +217,7 @@ function challenges(C) {
     return `<article class="card gc-card"><div class="hd"><span class="ic">${c.icon}</span><span class="gc-st ${k}">${esc(l)}</span></div>
       <h3>${esc(c.title)}</h3><p class="desc">${esc(c.desc)}</p><div class="gc-when">📅 ${esc(c.when)}</div>${body}</article>`; };
 
-  // การ์ด My First (single_run) และ Team Mission ไม่แสดงในส่วน Challenges แล้ว ดูได้ที่ส่วน Batch แทน
-  const html = I.filter(c => !['single_run', 'team_ladder'].includes(c.type)).map(c => {
+  const html = I.map(c => {
     if (c.type === 'first_km') return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>
       ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับ Batchทันที`}</div>`);
     if (c.type === 'single_run_goal') {
@@ -255,9 +254,13 @@ function challenges(C) {
     }
     if (c.type === 'team_ladder') {
       const S = c.steps || [], k = v => v >= 1000 ? v / 1000 + 'K' : v;
-      const lad = S.map(s => `<div class="lv ${s.reached ? 'ok' : s.km === c.next ? 'now' : ''}"><span class="dot">${s.reached ? '✓' : ''}</span>${k(s.km)}</div>`).join('');
+      // แสดง Trophy ทีมในการ์ดเลย: ได้แล้ว = สีเต็ม · ขั้นถัดไป = กรอบไฮไลต์ · ที่เหลือ = จาง
+      const prev = [...S].reverse().find(s => s.reached), lo = prev ? prev.km : 0;
+      const tro = S.map(s => { const id = `mission-${s.km}`, st = s.reached ? 'ok' : s.km === c.next ? 'now' : 'lock';
+        const face = BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : `<span>${k(s.km)}</span>`;
+        return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b></div>`; }).join('');
       return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km</span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
-        <div class="gc-ladder">${lad}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
+        ${c.next ? bar(c.total - lo, c.next - lo) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
     }
     return '';
   }).join('');
@@ -323,8 +326,17 @@ function challenges(C) {
   const F = C.feed || [];
   const names = P => P.slice(0, 8).map(p => esc(pname(p))).join(', ') + (P.length > 8 ? ` และอีก ${P.length - 8} คน` : '');
   const line = e => `${e.people ? `<b>${names(e.people)}</b> ` : ''}${esc(e.text)}`;
-  $('gcFeed').innerHTML = F.length ? F.slice(0, 8).map(e => `<li><span class="em">${e.icon}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`).join('')
-    : `<li class="empty">ยังไม่มีความสำเร็จใหม่ — ใครจะเป็นคนแรก? 💚</li>`;
+  // แสดงทีละ 8 รายการ · กด "ดูเพิ่ม" โหลดต่ออีก 8
+  const PAGE = 8; let shown = PAGE;
+  const feedItem = e => `<li><span class="em">${e.icon}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`;
+  const drawFeed = () => {
+    $('gcFeed').innerHTML = F.slice(0, shown).map(feedItem).join('');
+    $('gcMore').hidden = shown >= F.length;
+    $('gcMore').textContent = `ดูเพิ่ม (อีก ${Math.min(PAGE, F.length - shown)} จาก ${F.length - shown} รายการ)`;
+  };
+  $('gcMore').onclick = () => { shown += PAGE; drawFeed(); };
+  if (F.length) drawFeed(); else $('gcMore').hidden = true;
+  if (!F.length) $('gcFeed').innerHTML = `<li class="empty">ยังไม่มีความสำเร็จใหม่ — ใครจะเป็นคนแรก? 💚</li>`;
 
   // แบนเนอร์ยินดี: ความสำเร็จของรอบล่าสุด ภายใน 36 ชม.
   const last = F[0], cheer = $('gcCheer');

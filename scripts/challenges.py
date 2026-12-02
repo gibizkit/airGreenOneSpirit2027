@@ -267,4 +267,4 @@ def build(config, people, snaps, now, runs=None):
     feed.sort(key=lambda e: e["at"], reverse=True)
     return {"asOf": snaps[-1]["at"] if snaps else None,
             "trackingSince": snaps[0]["at"] if snaps else None,
-            "items": items, "feed": feed[:20]}
+            "items": items, "feed": feed[:100]}
