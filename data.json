@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 10:52",
+ "generated": "2026-12-02 11:32",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
@@ -822,5 +822,168 @@
     "g": "M"
    }
   ]
+ },
+ "challenges": {
+  "asOf": "2026-12-02 10:51",
+  "trackingSince": "2026-12-02 10:51",
+  "items": [
+   {
+    "id": "first-step",
+    "icon": "💚",
+    "title": "Green First Step",
+    "desc": "ชวนคนที่ยังไม่เริ่ม มาเก็บกิโลเมตรแรก",
+    "type": "first_km",
+    "start": "2026-12-01",
+    "end": "2027-01-12",
+    "badge": {
+     "icon": "💚",
+     "label": "First Step",
+     "rule": "ส่งผลวิ่งครั้งแรก"
+    },
+    "when": "1 ธ.ค. – 12 ม.ค.",
+    "status": "live",
+    "done": 65,
+    "of": 151,
+    "goal": 120
+   },
+   {
+    "id": "two-km",
+    "icon": "🔥",
+    "title": "Green 2 KM Challenge",
+    "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
+    "type": "per_person_km",
+    "start": "2026-12-07",
+    "end": "2026-12-20",
+    "badge": {
+     "icon": "🔥",
+     "label": "2 KM Hero",
+     "rule": "วิ่งครบ 2 กม. ใน 7–20 ธ.ค."
+    },
+    "when": "7 ธ.ค. – 20 ธ.ค.",
+    "status": "soon",
+    "km": 2,
+    "of": 151,
+    "goal": 100,
+    "done": 0,
+    "moving": 0
+   },
+   {
+    "id": "weekend",
+    "icon": "🌪️",
+    "title": "Cyclone Weekend",
+    "desc": "รวมพลังเก็บระยะช่วงเสาร์–อาทิตย์",
+    "type": "weekend_team_km",
+    "start": "2026-12-05",
+    "end": "2027-01-10",
+    "badge": {
+     "icon": "🌪️",
+     "label": "Weekend Warrior",
+     "rule": "วิ่งช่วงวันหยุด ≥ 3 สุดสัปดาห์"
+    },
+    "teamBadge": {
+     "icon": "🌀",
+     "label": "Cyclone Star",
+     "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"
+    },
+    "when": "5 ธ.ค. – 10 ม.ค.",
+    "status": "soon",
+    "teamKm": 80,
+    "weekends": [
+     {
+      "label": "5–6 ธ.ค.",
+      "start": "2026-12-05",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     },
+     {
+      "label": "12–13 ธ.ค.",
+      "start": "2026-12-12",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     },
+     {
+      "label": "19–20 ธ.ค.",
+      "start": "2026-12-19",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     },
+     {
+      "label": "26–27 ธ.ค.",
+      "start": "2026-12-26",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     },
+     {
+      "label": "2–3 ม.ค.",
+      "start": "2027-01-02",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     },
+     {
+      "label": "9–10 ม.ค.",
+      "start": "2027-01-09",
+      "status": "soon",
+      "km": 0.0,
+      "star": false
+     }
+    ],
+    "stars": 0,
+    "starsForBadge": 4,
+    "personalWeekends": 3,
+    "warriors": 0,
+    "board": null
+   },
+   {
+    "id": "mission",
+    "icon": "🎯",
+    "title": "Mission 100 KM",
+    "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
+    "type": "team_ladder",
+    "start": "2026-12-01",
+    "end": "2027-01-12",
+    "teamBadge": {
+     "icon": "🎯",
+     "label": "Mission",
+     "rule": "ทีมสะสมระยะถึงแต่ละขั้น"
+    },
+    "when": "1 ธ.ค. – 12 ม.ค.",
+    "status": "live",
+    "total": 350.18,
+    "steps": [
+     {
+      "km": 100,
+      "reached": true,
+      "at": null
+     },
+     {
+      "km": 250,
+      "reached": true,
+      "at": null
+     },
+     {
+      "km": 500,
+      "reached": false,
+      "at": null
+     },
+     {
+      "km": 1000,
+      "reached": false,
+      "at": null
+     },
+     {
+      "km": 2000,
+      "reached": false,
+      "at": null
+     }
+    ],
+    "next": 500
+   }
+  ],
+  "feed": []
  }
 }

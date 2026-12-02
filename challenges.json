@@ -1,0 +1,26 @@
+{
+ "_readme": "ตั้งค่า Green Challenges · แก้วัน/เป้าได้ที่นี่ แล้วรัน python3 scripts/build_data.py · graceHours = เวลาที่รอผลส่งย้อนหลังหลังจบช่วง",
+ "graceHours": 12,
+ "challenges": [
+  {"id": "first-step", "icon": "💚", "title": "Green First Step", "type": "first_km",
+   "desc": "ชวนคนที่ยังไม่เริ่ม มาเก็บกิโลเมตรแรก",
+   "start": "2026-12-01", "end": "2027-01-12", "goalPeople": 120,
+   "badge": {"icon": "💚", "label": "First Step", "rule": "ส่งผลวิ่งครั้งแรก"}},
+
+  {"id": "two-km", "icon": "🔥", "title": "Green 2 KM Challenge", "type": "per_person_km",
+   "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
+   "km": 2, "start": "2026-12-07", "end": "2026-12-20", "goalPeople": 100,
+   "badge": {"icon": "🔥", "label": "2 KM Hero", "rule": "วิ่งครบ 2 กม. ใน 7–20 ธ.ค."}},
+
+  {"id": "weekend", "icon": "🌪️", "title": "Cyclone Weekend", "type": "weekend_team_km",
+   "desc": "รวมพลังเก็บระยะช่วงเสาร์–อาทิตย์",
+   "start": "2026-12-05", "end": "2027-01-10", "teamKm": 80, "starsForBadge": 4, "personalWeekends": 3,
+   "badge": {"icon": "🌪️", "label": "Weekend Warrior", "rule": "วิ่งช่วงวันหยุด ≥ 3 สุดสัปดาห์"},
+   "teamBadge": {"icon": "🌀", "label": "Cyclone Star", "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"}},
+
+  {"id": "mission", "icon": "🎯", "title": "Mission 100 KM", "type": "team_ladder",
+   "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
+   "start": "2026-12-01", "end": "2027-01-12", "steps": [100, 250, 500, 1000, 2000],
+   "teamBadge": {"icon": "🎯", "label": "Mission", "rule": "ทีมสะสมระยะถึงแต่ละขั้น"}}
+ ]
+}

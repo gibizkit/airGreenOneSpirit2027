@@ -16,7 +16,7 @@
 <body>
 <nav><div class="wrap">
   <b>🌪️ AIR · GREEN CYCLONE</b>
-  <a href="#vr">Virtual Run</a><a href="#games">วันแข่ง</a><a href="#rules">กติกากลาง</a>
+  <a href="#vr">Virtual Run</a><a href="#challenge">Challenges</a><a href="#games">วันแข่ง</a><a href="#rules">กติกากลาง</a>
   <span class="live" id="siteUpdated" title="ข้อมูล Virtual Run ดึงจาก thai.fit"></span>
   <a class="join" href="#join">เข้ากลุ่ม</a>
 </div></nav>
@@ -71,6 +71,22 @@
     <div class="card-title"><b>🔥 นักวิ่งตัวตึง ทีมเขียว</b><small>Top 10 ตามระยะรวม</small></div>
     <ol id="top"></ol>
   </div>
+</section>
+
+<section id="challenge" class="wrap">
+  <h2>Green Challenges</h2>
+  <p class="sub">ภารกิจทีมเขียว ช่วง Virtual Run · อัปเดตพร้อมข้อมูลทุก 10:00 และ 21:00</p>
+  <div class="gc-cheer" id="gcCheer" hidden></div>
+  <div class="gc-grid" id="gcCards"><p class="empty">กำลังโหลด…</p></div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-title"><b>🏅 เหรียญ Badge</b><small>ส่วนตัว = ได้คนละอัน · ทีม = ได้พร้อมกันทั้งทีม</small></div>
+    <div class="gc-badges" id="gcBadges" style="margin-top:12px"></div>
+  </div>
+  <div class="gc-two">
+    <div class="card"><b>🎊 กระดานแสดงความยินดี</b><ul class="gc-feed" id="gcFeed"></ul></div>
+    <div class="card"><div class="card-title"><b>🌪️ ตัวตึงสุดสัปดาห์</b><small id="gcBoardLbl"></small></div><ol class="gc-lb" id="gcBoard"></ol></div>
+  </div>
+  <p class="gc-note" id="gcNote"></p>
 </section>
 
 <section id="games" class="wrap">

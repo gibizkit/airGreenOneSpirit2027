@@ -14,10 +14,14 @@ from pathlib import Path
 
 import openpyxl
 
+import challenges as ch
+
 SITE = Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
 VR_FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Air_VirtualRun_ThaiFit.xlsx"
 ATH_FILE = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "รายชื่อนักกีฬา.xlsx"
+SNAP_FILE = ROOT / "snapshots" / "air_km.json"   # นอก site/ ไม่ขึ้น git
+CHALLENGE_FILE = SITE / "challenges.json"
 
 TEAMS = [("Air", "Air (เขียว)", "air"), ("Aqua", "Aqua (น้ำเงิน)", "aqua"),
          ("Earth", "Earth (เหลือง)", "earth"), ("Fire", "Fire (แดง)", "fire")]
@@ -114,6 +118,31 @@ def top_runners(wb, n=10):
                     "approved": round(num(r[4]), 2), "pending": round(num(r[5]), 2)})
     out.sort(key=lambda p: -p["km"])
     return out[:n]
+
+
+def air_people():
+    """สมาชิก Air ทุกคน: key = ชื่อบน ThaiFit, ชื่อเล่น, ชื่ออังกฤษ, ระยะรวม (สำหรับ Green Challenges)"""
+    wb = openpyxl.load_workbook(VR_FILE, data_only=True)
+    nick = {}
+    for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
+        if r[15]:
+            nick[str(r[15]).strip().lower()] = (str(r[9] or "").strip(), str(r[7] or "").strip())
+    out = []
+    for r in wb["Air"].iter_rows(min_row=2, values_only=True):
+        if r[0] is None or not r[2]:
+            continue
+        tf = str(r[2]).strip()
+        nk, en = nick.get(tf.lower(), ("", ""))
+        out.append({"key": tf, "nick": nk, "name": en or tf, "km": round(num(r[4]) + num(r[5]), 2)})
+    return out
+
+
+def green_challenges(updated):
+    people = air_people()
+    at = ch.parse_updated(updated) or datetime.now()
+    snaps = ch.record_snapshot(SNAP_FILE, at.strftime(ch.FMT), {p["key"]: p["km"] for p in people})
+    config = json.loads(CHALLENGE_FILE.read_text(encoding="utf-8"))
+    return ch.build(config, people, snaps, datetime.now())
 
 
 def people_lookup(wb):
@@ -213,10 +242,13 @@ def main():
     vr_out = data["virtualRun"]
     vr_out["noStrava"], vr_out["top"] = mask_all(vr_out["noStrava"]), mask_all(vr_out["top"])
     data["athletes"] = mask_all(data["athletes"])
+    data["challenges"] = mask_all(green_challenges(vr_out["updated"]))
     dest = SITE / "data.json"
     dest.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     vr = data["virtualRun"]["teams"][0]
     print(f"เขียน {dest.name} แล้ว · Air สมาชิก {vr['members']} รออนุมัติ {vr['pending']} km")
+    c = data["challenges"]
+    print(f"  challenges: snapshot {c['trackingSince']} → {c['asOf']} · feed {len(c['feed'])} รายการ")
     for k, v in data["athletes"].items():
         print(f"  {k}: {len(v)} คน")
 

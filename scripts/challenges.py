@@ -1,0 +1,206 @@
+"""Green Challenges — เก็บ snapshot ระยะรายคนของทีม Air ทุกรอบอัปเดต แล้วคำนวณความคืบหน้าแต่ละชาเลนจ์
+
+ThaiFit ให้แค่ระยะสะสมรายคน จึงต้องเก็บ snapshot ไว้แล้วเอามาลบกัน เพื่อรู้ว่าใครวิ่งช่วงไหน
+- snapshot เก็บที่ ../snapshots/air_km.json (นอก site/ ไม่ขึ้น git) · key = ชื่อบน ThaiFit, ค่า = ระยะรวม km
+- ตั้งค่าชาเลนจ์ที่ site/challenges.json
+- ผลลัพธ์มีแค่ชื่อเล่น + ชื่อ (ถูกปิดด้วย mask_all ใน build_data.py) + ระยะ ไม่มีอีเมล/รหัสพนักงาน
+"""
+import json
+import re
+from datetime import datetime, timedelta
+
+FMT = "%Y-%m-%d %H:%M"
+TH_MON = {"ม.ค.": 1, "ก.พ.": 2, "มี.ค.": 3, "เม.ย.": 4, "พ.ค.": 5, "มิ.ย.": 6,
+          "ก.ค.": 7, "ส.ค.": 8, "ก.ย.": 9, "ต.ค.": 10, "พ.ย.": 11, "ธ.ค.": 12}
+TH_MON_S = {v: k for k, v in TH_MON.items()}
+EPS = 0.005
+
+
+def parse_updated(s):
+    """'2 ธ.ค. 2026 10:51 น.' -> datetime (รองรับปี พ.ศ.)"""
+    m = re.search(r"(\d{1,2})\s+(\S+)\s+(\d{4})\s+(\d{1,2}):(\d{2})", s or "")
+    if not m or m.group(2) not in TH_MON:
+        return None
+    y = int(m.group(3))
+    y = y - 543 if y > 2400 else y
+    return datetime(y, TH_MON[m.group(2)], int(m.group(1)), int(m.group(4)), int(m.group(5)))
+
+
+def th_day(d):
+    return f"{d.day} {TH_MON_S[d.month]}"
+
+
+# ---------- snapshot store ----------
+
+def record_snapshot(path, at, km):
+    """เพิ่ม snapshot (เวลาเดียวกันซ้ำ = เขียนทับ) แล้วคืนรายการทั้งหมดเรียงตามเวลา"""
+    store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"snapshots": []}
+    snaps = [s for s in store["snapshots"] if s["at"] != at]
+    snaps.append({"at": at, "km": {k: round(v, 2) for k, v in km.items()}})
+    snaps.sort(key=lambda s: s["at"])
+    store["snapshots"] = snaps
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
+    return snaps
+
+
+class Hist:
+    def __init__(self, snaps):
+        self.s = [dict(s, t=datetime.strptime(s["at"], FMT)) for s in snaps]
+
+    def at_or_before(self, t):
+        best = None
+        for s in self.s:
+            if s["t"] <= t:
+                best = s
+        return best
+
+    def between(self, a, b):
+        """snapshot ที่ a < t <= b"""
+        return [s for s in self.s if a < s["t"] <= b]
+
+    def window(self, start, cutoff):
+        """(base, end, partial) · base = snapshot ล่าสุดก่อนเริ่ม ถ้าไม่มีใช้ตัวแรกหลังเริ่ม (partial)"""
+        base = self.at_or_before(start)
+        partial = False
+        if base is None:
+            after = [s for s in self.s if start <= s["t"] <= cutoff]
+            if not after:
+                return None, None, True
+            base, partial = after[0], True
+        end = self.at_or_before(cutoff)
+        return base, (end if end["t"] >= base["t"] else base), partial
+
+
+def km(snap, k):
+    return snap["km"].get(k, 0.0) if snap else 0.0
+
+
+def status(now, start, cutoff):
+    return "soon" if now < start else "live" if now <= cutoff else "done"
+
+
+def who(p):
+    return {"nick": p["nick"], "name": p["name"]}
+
+
+# ---------- challenges ----------
+
+def first_km(c, H, P, now, grace):
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    winners = [p for p in P if p["km"] > EPS]
+    first_t = H.s[0]["t"] if H.s else None
+    events = {}
+    for p in winners:
+        hit = next((s for s in H.s if km(s, p["key"]) > EPS), None)
+        if hit and hit["t"] != first_t:          # ส่งครั้งแรกก่อนเริ่มเก็บ snapshot = ไม่รู้เวลา ไม่ขึ้น feed
+            events.setdefault(hit["at"], []).append(who(p))
+    feed = [{"at": at, "icon": c["icon"], "kind": "first-step", "people": ps,
+             "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"} for at, ps in events.items()]
+    return {"status": status(now, start, end + grace), "done": len(winners), "of": len(P),
+            "goal": c.get("goalPeople")}, feed
+
+
+def per_person_km(c, H, P, now, grace):
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    cutoff = end + grace
+    st = status(now, start, cutoff)
+    out = {"status": st, "km": c["km"], "of": len(P), "goal": c.get("goalPeople"), "done": 0, "moving": 0}
+    if st == "soon":
+        return out, []
+    base, last, partial = H.window(start, cutoff)
+    if base is None:
+        return dict(out, partial=True), []
+    d = {p["key"]: km(last, p["key"]) - km(base, p["key"]) for p in P}
+    done = [p for p in P if d[p["key"]] >= c["km"] - EPS]
+    events = {}
+    for p in done:
+        hit = next((s for s in H.between(base["t"], cutoff) if km(s, p["key"]) - km(base, p["key"]) >= c["km"] - EPS), None)
+        if hit:
+            events.setdefault(hit["at"], []).append(who(p))
+    feed = [{"at": at, "icon": c["icon"], "kind": c["id"], "people": ps,
+             "text": f"พิชิต {c['km']:g} กม. ในช่วงชาเลนจ์แล้ว!"} for at, ps in events.items()]
+    out.update(done=len(done), moving=sum(1 for v in d.values() if v > EPS), partial=partial)
+    return out, feed
+
+
+def weekend_team_km(c, H, P, now, grace):
+    first, last_day = day(c["start"]), day(c["end"])
+    sat = first + timedelta(days=(5 - first.weekday()) % 7)
+    weeks, feed, per_person = [], [], {p["key"]: 0 for p in P}
+    board = None
+    while sat <= last_day:
+        start, end = sat, sat + timedelta(days=2)
+        cutoff = end + grace
+        w = {"label": f"{sat.day}–{(sat + timedelta(days=1)).day} {TH_MON_S[(sat + timedelta(days=1)).month]}",
+             "start": sat.strftime("%Y-%m-%d"), "status": status(now, start, cutoff), "km": 0.0, "star": False}
+        if w["status"] != "soon":
+            base, last, partial = H.window(start, cutoff)
+            if base is not None:
+                d = {p["key"]: km(last, p["key"]) - km(base, p["key"]) for p in P}
+                w["km"] = round(sum(v for v in d.values() if v > 0), 2)
+                w["partial"] = partial
+                for k, v in d.items():
+                    if v > EPS:
+                        per_person[k] += 1
+                if w["km"] >= c["teamKm"] - EPS:
+                    w["star"] = True
+                    hit = next((s for s in H.between(base["t"], cutoff)
+                                if sum(max(0, km(s, p["key"]) - km(base, p["key"])) for p in P) >= c["teamKm"] - EPS), None)
+                    if hit:
+                        feed.append({"at": hit["at"], "icon": "🌀", "kind": "weekend",
+                                     "text": f"ทีมเขียวเก็บครบ {c['teamKm']} km สุดสัปดาห์ {w['label']} ได้ดาวพายุ 1 ดวง!"})
+                ranked = sorted((p for p in P if d[p["key"]] > EPS), key=lambda p: -d[p["key"]])
+                board = {"label": w["label"], "status": w["status"],
+                         "people": [dict(who(p), km=round(d[p["key"]], 2)) for p in ranked[:5]]}
+            else:
+                w["partial"] = True
+        weeks.append(w)
+        sat += timedelta(days=7)
+    nxt = next((w for w in weeks if w["status"] in ("live", "soon")), None)
+    return {"status": "soon" if now < first else "live" if nxt else "done",
+            "teamKm": c["teamKm"], "weekends": weeks, "stars": sum(w["star"] for w in weeks),
+            "starsForBadge": c["starsForBadge"], "personalWeekends": c["personalWeekends"],
+            "warriors": sum(1 for v in per_person.values() if v >= c["personalWeekends"]),
+            "board": board}, feed
+
+
+def team_ladder(c, H, P, now, grace):
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    total = round(sum(p["km"] for p in P), 2)
+    first_t = H.s[0]["t"] if H.s else None
+    steps, feed = [], []
+    for v in c["steps"]:
+        hit = next((s for s in H.s if sum(s["km"].values()) >= v - EPS), None)
+        at = hit["at"] if hit and hit["t"] != first_t else None
+        steps.append({"km": v, "reached": total >= v - EPS, "at": at})
+        if at:
+            feed.append({"at": at, "icon": c["icon"], "kind": "mission",
+                         "text": f"ทีมเขียวทะลุ {v:,} km! ปลดล็อกเหรียญ Mission {v:,}"})
+    nxt = next((s["km"] for s in steps if not s["reached"]), None)
+    return {"status": status(now, start, end + grace), "total": total, "steps": steps, "next": nxt}, feed
+
+
+TYPES = {"first_km": first_km, "per_person_km": per_person_km,
+         "weekend_team_km": weekend_team_km, "team_ladder": team_ladder}
+
+
+def day(s):
+    return datetime.strptime(s, "%Y-%m-%d")
+
+
+def build(config, people, snaps, now):
+    """people = [{key, nick, name, km}] ของทีม Air ณ ตอนนี้ · snaps = รายการ snapshot ทั้งหมด"""
+    H = Hist(snaps)
+    grace = timedelta(hours=config.get("graceHours", 12))
+    items, feed = [], []
+    for c in config["challenges"]:
+        res, f = TYPES[c["type"]](c, H, people, now, grace)
+        keep = {k: c[k] for k in ("id", "icon", "title", "desc", "type", "start", "end", "badge", "teamBadge") if k in c}
+        keep["when"] = f"{th_day(day(c['start']))} – {th_day(day(c['end']))}"
+        items.append({**keep, **res})
+        feed += f
+    feed.sort(key=lambda e: e["at"], reverse=True)
+    return {"asOf": snaps[-1]["at"] if snaps else None,
+            "trackingSince": snaps[0]["at"] if snaps else None,
+            "items": items, "feed": feed[:15]}

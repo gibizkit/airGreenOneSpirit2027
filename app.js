@@ -135,6 +135,89 @@ function virtualRun(vr) {
   $('vrprog').style.width = (day / tot * 100) + '%';
 }
 
+// ===== Green Challenges · ข้อมูลจาก data.json → challenges (คำนวณใน scripts/challenges.py) =====
+const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const bkkDate = s => new Date(s.length > 10 ? s.replace(' ', 'T') + ':00+07:00' : s + 'T00:00:00+07:00');
+const thWhen = s => { const d = bkkDate(s); return `${d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' })} ${d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' })} น.`; };
+const daysTo = s => Math.max(1, Math.ceil((bkkDate(s) - new Date()) / 864e5));
+const pname = p => p.nick || mask(p.name);
+const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
+
+function challenges(C) {
+  const I = C.items || [], by = t => I.find(c => c.type === t) || {};
+  const st = c => c.status === 'live' ? ['live', 'กำลังดำเนินการ'] : c.status === 'soon' ? ['soon', `เริ่ม ${c.when.split(' – ')[0]}`] : ['done', 'จบแล้ว'];
+  const bar = (v, goal) => `<div class="gc-bar"><i style="width:${Math.min(100, goal ? v / goal * 100 : 0)}%"></i></div>`;
+  const card = (c, body, chip) => { const [k, l] = chip || st(c);
+    return `<article class="card gc-card"><div class="hd"><span class="ic">${c.icon}</span><span class="gc-st ${k}">${esc(l)}</span></div>
+      <h3>${esc(c.title)}</h3><p class="desc">${esc(c.desc)}</p><div class="gc-when">📅 ${esc(c.when)}</div>${body}</article>`; };
+
+  const html = I.map(c => {
+    if (c.type === 'first_km') return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>
+      ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับเหรียญทันที`}</div>`);
+    if (c.type === 'per_person_km') {
+      const cta = c.status === 'soon' ? `⏳ อีก <b>${daysTo(c.start)} วัน</b> เริ่ม · นับเฉพาะระยะที่วิ่งในช่วงนี้`
+        : c.status === 'live' ? `🏃 กำลังเก็บระยะอยู่ <b>${c.moving} คน</b> · อีกนิดเดียวก็ครบ ${c.km} กม.!`
+        : `🏁 จบแล้ว · พิชิต ${c.km} กม. ทั้งหมด <b>${c.done} คน</b>`;
+      return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
+    }
+    if (c.type === 'weekend_team_km') {
+      const W = c.weekends || [], nx = W.find(w => w.status !== 'done');
+      const chip = nx ? (nx.status === 'live' ? ['live', 'วันหยุดนี้!'] : ['soon', `ถัดไป ${nx.label}`]) : ['done', 'จบแล้ว'];
+      const cells = W.map(w => `<div class="${w.star ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : nf(w.km) + ' km'}">
+        <b>${w.star ? '⭐ ' : ''}${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · ${nf(w.km)}` : ''}</div>`).join('');
+      return card(c, `<div class="gc-nums"><span><b>${c.stars}</b> / ${c.starsForBadge} ดาว</span><span>เป้า ${c.teamKm} km / สุดสัปดาห์</span></div>
+        <div class="gc-wk">${cells}</div><div class="gc-cta">🌀 ทีมเก็บครบ ${c.teamKm} km = ได้ 1 ดาวพายุ · ครบ ${c.starsForBadge} ดาว = เหรียญ Cyclone Star</div>`, chip);
+    }
+    if (c.type === 'team_ladder') {
+      const S = c.steps || [], k = v => v >= 1000 ? v / 1000 + 'K' : v;
+      const lad = S.map(s => `<div class="lv ${s.reached ? 'ok' : s.km === c.next ? 'now' : ''}"><span class="dot">${s.reached ? '✓' : ''}</span>${k(s.km)}</div>`).join('');
+      return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km</span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
+        <div class="gc-ladder">${lad}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อกเหรียญทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
+    }
+    return '';
+  }).join('');
+  $('gcCards').innerHTML = html || '<p class="empty">ยังไม่มีชาเลนจ์</p>';
+
+  // เหรียญ
+  const fs = by('first_km'), tk = by('per_person_km'), wk = by('weekend_team_km'), ms = by('team_ladder');
+  const medal = (icon, label, rule, cnt, { team, locked } = {}) => `<div class="gc-bd"><div class="gc-medal ${team ? 'gold' : ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
+    <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div></div>`;
+  const B = [];
+  if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done }));
+  if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`, { locked: !tk.done }));
+  if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`, { locked: !wk.warriors }));
+  if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`, { team: 1, locked: wk.stars < wk.starsForBadge }));
+  (ms.steps || []).forEach(s => B.push(medal(s.km >= 1000 ? '🏆' : ms.teamBadge.icon, `Mission ${s.km.toLocaleString()}`, `ทีมสะสมครบ ${s.km.toLocaleString()} km`,
+    s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`, { team: 1, locked: !s.reached })));
+  $('gcBadges').innerHTML = B.join('');
+
+  // กระดานแสดงความยินดี
+  const F = C.feed || [];
+  const line = e => `${e.people ? `<b>${e.people.map(p => esc(pname(p))).join(', ')}</b> ` : ''}${esc(e.text)}`;
+  $('gcFeed').innerHTML = F.length ? F.slice(0, 8).map(e => `<li><span class="em">${e.icon}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`).join('')
+    : `<li class="empty">ยังไม่มีความสำเร็จใหม่ — ใครจะเป็นคนแรก? 💚</li>`;
+
+  // แบนเนอร์ยินดี: ความสำเร็จของรอบล่าสุด ภายใน 36 ชม.
+  const last = F[0], cheer = $('gcCheer');
+  if (last && new Date() - bkkDate(last.at) < 36 * 36e5) {
+    const G = F.filter(e => e.at === last.at), P = G.flatMap(e => e.people || []);
+    const head = P.length ? `ยินดีด้วย! ${P.length} คนทำสำเร็จรอบล่าสุด` : `ยินดีด้วย! ${G[0].text}`;
+    const sub = P.length ? G.map(e => `${e.icon} ${e.text}`).join(' · ') : 'ขอบคุณทุกแรงขาของทีมเขียว 💚';
+    cheer.innerHTML = `<div class="gc-conf"></div><div class="big">🎉</div><div><b>${esc(head)}</b><p>${esc(sub)}</p>
+      ${P.length ? `<div class="gc-names">${P.slice(0, 20).map(p => `<span class="gc-chip">💚 ${esc(pname(p))}</span>`).join('')}${P.length > 20 ? `<span class="gc-chip">+${P.length - 20}</span>` : ''}</div>` : ''}</div>`;
+    const col = ['#8ccfa5', '#2f7f52', '#e9b949', '#f2a99e', '#a3cdf0'], cf = cheer.querySelector('.gc-conf');
+    for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${col[i % 5]};animation-delay:${Math.random() * 3}s`; cf.appendChild(e); }
+    cheer.hidden = false;
+  } else cheer.hidden = true;
+
+  // ตัวตึงสุดสัปดาห์
+  const bd = wk.board;
+  $('gcBoardLbl').textContent = bd ? `${bd.label}${bd.status === 'live' ? ' · กำลังนับ' : ''}` : '';
+  $('gcBoard').innerHTML = bd && bd.people.length ? bd.people.map(p => `<li><span>${esc(pname(p))}</span><b>${nf(p.km)} km</b></li>`).join('')
+    : `<li class="empty" style="list-style:none">${wk.weekends ? `เริ่มนับสุดสัปดาห์ ${esc(wk.weekends[0].label)}` : '–'}</li>`;
+  $('gcNote').textContent = C.trackingSince ? `* นับระยะรายช่วงจากข้อมูลที่เก็บทุกรอบอัปเดต ตั้งแต่ ${thWhen(C.trackingSince)} · ผลที่ส่งย้อนหลังจะนับรวมถ้าส่งภายใน 12 ชม. หลังจบช่วง` : '';
+}
+
 const person = p => `<div class="p"><div class="av ${esc(p.g)}">${esc(initial(p.nick || p.name))}</div>
   <div><b>${esc(p.nick || '-')}</b><small>${esc(mask(p.name))}</small>${p.role ? `<div class="tag">${esc(p.role)}</div>` : ''}</div></div>`;
 
@@ -203,6 +286,7 @@ fetch('data.json', { cache: 'no-cache' })
   .then(d => {
     virtualRun(d.virtualRun);
     games(d.athletes);
+    if (d.challenges) challenges(d.challenges);
     const g = new Date(d.generated.replace(' ', 'T') + ':00+07:00');
     const opt = { timeZone: 'Asia/Bangkok' };
     const txt = isNaN(g) ? d.generated
