@@ -5,18 +5,33 @@
 - ตารางวันแข่ง: กดการ์ดเพื่อดูรายชื่อนักกีฬา
 - QR / ปุ่มเข้ากลุ่ม (Linktree)
 
-## อัปเดตข้อมูล
+## อัปเดตข้อมูล (อัตโนมัติ)
 
-1. แก้ไฟล์ `Air_VirtualRun_ThaiFit.xlsx` และ `รายชื่อนักกีฬา.xlsx` (อยู่โฟลเดอร์แม่ของ `site/`)
-2. รัน
+GitHub Actions (`.github/workflows/update.yml`) รันทุกชั่วโมง 07:00–23:00 น. เวลาไทย:
+
+1. `scripts/fetch_thaifit.py` ดึงข้อมูลจาก API ของ thai.fit
+2. `scripts/build_data.py --api` สร้าง `data.json` (ใช้ secret `AIR_STATIC_JSON` สำหรับชื่อเล่น/รายชื่อนักกีฬา)
+3. `scripts/check_data.py` ตรวจว่าไม่มีอีเมล/เบอร์โทร และตัวเลขไม่ลดผิดปกติ — ไม่ผ่านจะไม่ push
+4. บันทึกประวัติลง branch `data-history` แล้ว push `data.json` (ถ้าตัวเลขเปลี่ยน)
+
+สั่งรันเอง: แท็บ Actions → Update virtual run data → **Run workflow**
+
+### อัปเดต secret (เมื่อมีสมาชิก Air ใหม่ หรือรายชื่อนักกีฬาเปลี่ยน)
+
+```bash
+cd scripts && python3 export_static.py
+```
+
+แล้วคัดลอก `../private/air_static.json` (นอก repo) ไปใส่ secret `AIR_STATIC_JSON`
+ที่ Settings → Secrets and variables → Actions
+
+### สร้างจาก Excel (แบบเดิม)
 
 ```bash
 python3 scripts/build_data.py
 ```
 
-3. commit + push `data.json`
-
-สคริปต์ต้องใช้ `openpyxl` (`pip3 install openpyxl`) และจะ **ไม่** ใส่อีเมล/รหัสพนักงานลง `data.json`
+ต้องมี `openpyxl` (`pip3 install openpyxl`) · สคริปต์ **ไม่** ใส่อีเมล/รหัสพนักงานลง `data.json`
 
 ## ดูในเครื่อง
 
@@ -32,4 +47,4 @@ Settings → Pages → Deploy from branch → `main` / root
 
 ## แก้ค่าอื่นๆ
 
-ลิงก์เข้ากลุ่ม วันแข่ง ตารางเวลา และกติกา อยู่ด้านบนของ `app.js`
+ลิงก์เข้ากลุ่ม วันแข่ง ตารางเวลา กติกา และรายการ "กิจกรรมถัดไป" (`UPCOMING`) อยู่ด้านบนของ `app.js`
