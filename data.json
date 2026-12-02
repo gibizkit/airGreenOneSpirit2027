@@ -1,52 +1,52 @@
 {
- "generated": "2026-12-02 20:26",
+ "generated": "2026-12-02 21:10",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 19:47 น.",
+  "updated": "2 ธ.ค. 2026 21:04 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 155,
-    "strava": 155,
-    "submitted": 80,
-    "pending": 143.28,
+    "members": 156,
+    "strava": 156,
+    "submitted": 88,
+    "pending": 274.49,
     "approved": 328.98,
     "finished": 51,
-    "total": 472.26
+    "total": 603.47
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 148,
-    "strava": 136,
-    "submitted": 70,
-    "pending": 122.99,
+    "strava": 137,
+    "submitted": 74,
+    "pending": 167.87,
     "approved": 386.12,
     "finished": 53,
-    "total": 509.11
+    "total": 553.99
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 202,
-    "strava": 176,
-    "submitted": 110,
-    "pending": 135.89,
+    "strava": 177,
+    "submitted": 113,
+    "pending": 169.75,
     "approved": 478.32,
     "finished": 75,
-    "total": 614.21
+    "total": 648.07
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 149,
     "strava": 137,
-    "submitted": 83,
-    "pending": 105.22,
+    "submitted": 87,
+    "pending": 232.12,
     "approved": 350.85,
     "finished": 62,
-    "total": 456.07
+    "total": 582.97
    }
   ],
   "noStrava": [],
@@ -54,16 +54,37 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 22.79,
+    "km": 34.8,
     "approved": 17.06,
-    "pending": 5.73
+    "pending": 17.74
    },
    {
     "nick": "กิ่ง",
     "name": "Tha* Mat*",
-    "km": 20.64,
+    "km": 26.64,
     "approved": 18.92,
-    "pending": 1.72
+    "pending": 7.72
+   },
+   {
+    "nick": "โจ",
+    "name": "Wor* Kit*",
+    "km": 22.31,
+    "approved": 8.11,
+    "pending": 14.2
+   },
+   {
+    "nick": "ข้าวโพด",
+    "name": "Anu* Nea*",
+    "km": 21.8,
+    "approved": 13.56,
+    "pending": 8.24
+   },
+   {
+    "nick": "ตั๊ก",
+    "name": "Thi* Kit*",
+    "km": 18.63,
+    "approved": 7.09,
+    "pending": 11.54
    },
    {
     "nick": "อาร์ต",
@@ -73,32 +94,25 @@
     "pending": 10.67
    },
    {
-    "nick": "ตั๊ก",
-    "name": "Thi* Kit*",
-    "km": 17.59,
-    "approved": 7.09,
-    "pending": 10.5
-   },
-   {
-    "nick": "ข้าวโพด",
-    "name": "Anu* Nea*",
-    "km": 16.59,
-    "approved": 13.56,
-    "pending": 3.03
+    "nick": "กิ๊บ",
+    "name": "Pai* Kur*",
+    "km": 17.39,
+    "approved": 6.27,
+    "pending": 11.12
    },
    {
     "nick": "โจ",
     "name": "Sam* Uta*",
-    "km": 15.71,
+    "km": 15.89,
     "approved": 15.71,
-    "pending": 0.0
+    "pending": 0.18
    },
    {
-    "nick": "โจ",
-    "name": "Wor* Kit*",
-    "km": 15.49,
-    "approved": 8.11,
-    "pending": 7.38
+    "nick": "รัน",
+    "name": "Sar* Pol*",
+    "km": 14.39,
+    "approved": 0.0,
+    "pending": 14.39
    },
    {
     "nick": "",
@@ -106,20 +120,6 @@
     "km": 13.69,
     "approved": 4.03,
     "pending": 9.66
-   },
-   {
-    "nick": "นิก",
-    "name": "Tan* Jit*",
-    "km": 13.32,
-    "approved": 5.22,
-    "pending": 8.1
-   },
-   {
-    "nick": "ตุล",
-    "name": "Nic* Kar*",
-    "km": 12.49,
-    "approved": 10.89,
-    "pending": 1.6
    }
   ]
  },
@@ -811,13 +811,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-02 19:47",
+  "asOf": "2026-12-02 21:04",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-02",
    "since": "2026-12-01 22:13",
-   "asOf": "2026-12-02 19:47",
-   "count": 25,
+   "asOf": "2026-12-02 21:04",
+   "count": 33,
    "people": [
     {
      "nick": "แบงค์",
@@ -828,7 +828,18 @@
       "d14c70c4d69d",
       "d4c073e738c8"
      ],
-     "km": 22.79
+     "km": 34.8
+    },
+    {
+     "nick": "รัน",
+     "name": "Sar* Pol*",
+     "k": [
+      "0c9e25d14a82",
+      "33c9fcf7023d",
+      "70849c486024",
+      "9063ca9b52ff"
+     ],
+     "km": 14.39
     },
     {
      "nick": "ชนม์",
@@ -849,6 +860,17 @@
       "f0f1768c49f6"
      ],
      "km": 10.57
+    },
+    {
+     "nick": "เบียร์",
+     "name": "Kor* Ron*",
+     "k": [
+      "24847561d0db",
+      "3ea6020f5486",
+      "4733bd13fa36",
+      "92d51782f65e"
+     ],
+     "km": 9.01
     },
     {
      "nick": "ต๋อม",
@@ -875,18 +897,7 @@
       "8798a0c88d6c",
       "e7f72ddca9a6"
      ],
-     "km": 5.85
-    },
-    {
-     "nick": "เบียร์",
-     "name": "Kor* Ron*",
-     "k": [
-      "24847561d0db",
-      "3ea6020f5486",
-      "4733bd13fa36",
-      "92d51782f65e"
-     ],
-     "km": 5.47
+     "km": 5.99
     },
     {
      "nick": "โบนัส",
@@ -897,6 +908,35 @@
       "a5aff087de8d"
      ],
      "km": 5.04
+    },
+    {
+     "nick": "ชาคริต",
+     "name": "Cha* Noi*",
+     "k": [
+      "aedf6555f8f6",
+      "e5851cba10d5"
+     ],
+     "km": 5.03
+    },
+    {
+     "nick": "โอ๊ต",
+     "name": "Pon* Sat*",
+     "k": [
+      "12f40af1463c",
+      "29ed62ef9b24",
+      "3cca84901fed",
+      "7c91118520a9"
+     ],
+     "km": 5.02
+    },
+    {
+     "nick": "ฟอร์ด",
+     "name": "Rac* Cha*",
+     "k": [
+      "acfd0298b8f1",
+      "b7a29fffd73d"
+     ],
+     "km": 5.01
     },
     {
      "nick": "หมู",
@@ -948,6 +988,15 @@
      "km": 3.22
     },
     {
+     "nick": "ปัน",
+     "name": "Puu* Vac*",
+     "k": [
+      "55a1c619a51c",
+      "ce1df8f1c565"
+     ],
+     "km": 2.97
+    },
+    {
      "nick": "กล้วย",
      "name": "Thi* Dej*",
      "k": [
@@ -968,6 +1017,17 @@
       "8ff1abd29a39"
      ],
      "km": 2.03
+    },
+    {
+     "nick": "กิ่ง",
+     "name": "Pap* Cha*",
+     "k": [
+      "120d570f20c3",
+      "463120167013",
+      "563407a127a8",
+      "970ba6bde47c"
+     ],
+     "km": 1.96
     },
     {
      "nick": "พาย",
@@ -999,6 +1059,15 @@
      "km": 0.99
     },
     {
+     "nick": "หาร",
+     "name": "Nut* Tum*",
+     "k": [
+      "6eca78b348e8",
+      "af528df06b05"
+     ],
+     "km": 0.93
+    },
+    {
      "nick": "ไอซ์",
      "name": "Nar* Tan*",
      "k": [
@@ -1027,6 +1096,17 @@
       "eca4d863f7fa"
      ],
      "km": 0.57
+    },
+    {
+     "nick": "รุ้ง",
+     "name": "Sup* Aga*",
+     "k": [
+      "4cb29bc06d01",
+      "4ed461be253f",
+      "5292bf7c6b52",
+      "6dcb4874648e"
+     ],
+     "km": 0.27
     },
     {
      "nick": "แนท",
@@ -1078,9 +1158,9 @@
    {
     "date": "2026-12-02",
     "approved": 39.65,
-    "pending": 143.28,
-    "people": 52,
-    "runs": 103
+    "pending": 274.49,
+    "people": 68,
+    "runs": 135
    }
   ],
   "items": [
@@ -1100,7 +1180,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "done": 61,
-    "of": 155,
+    "of": 156,
     "goal": 120,
     "winners": [
      {
@@ -1703,10 +1783,10 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
-    "of": 155,
+    "of": 156,
     "goal": 100,
     "done": 42,
-    "moving": 38,
+    "moving": 46,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -2566,7 +2646,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-02 19:47"
+    "runsAt": "2026-12-02 21:04"
    },
    {
     "id": "mission",
@@ -2584,7 +2664,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 143.28,
+    "pending": 274.49,
     "steps": [
      {
       "km": 100,
