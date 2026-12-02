@@ -164,9 +164,11 @@ const pname = p => p.nick || mask(p.name);
 const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
 
 // รูปเหรียญจริง (assets/badges/<id>.webp) · ใส่ id ที่มีไฟล์แล้วลงในนี้ ที่เหลือใช้เหรียญวาดด้วย CSS
+const BADGE_V = 3;   // เปลี่ยนรูปเหรียญเมื่อไหร่ ให้บวกเลขนี้ คนดูจะได้รูปใหม่ทันที
 const BADGE_IMG = new Set(['first-step', 'first-2k', 'first-5k', 'first-10k', 'first-half', 'cyclone-star',
   'weekend-1', 'weekend-2', 'weekend-3', 'weekend-4', 'weekend-5', 'weekend-6',
-  'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000']);
+  'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000',
+  'mission-3000', 'mission-4000', 'mission-5000']);
 
 // หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
 const distFace = l => `<span class="gc-num">${l.km >= 21 ? '21.1' : l.km + 'K'}</span><span class="gc-unit">${l.km >= 21 ? 'HALF' : 'RUN'}</span>`;
@@ -230,7 +232,7 @@ function challenges(C) {
     }
     if (c.type === 'single_run') {
       const L = c.levels || [];
-      const face = l => BADGE_IMG.has(l.id) ? ['pic', `<img src="assets/badges/${l.id}.webp" alt="">`] : [`d${L.indexOf(l) + 1}`, distFace(l)];
+      const face = l => BADGE_IMG.has(l.id) ? ['pic', `<img src="assets/badges/${l.id}.webp?v=${BADGE_V}" alt="">`] : [`d${L.indexOf(l) + 1}`, distFace(l)];
       const rows = L.map(l => `<div class="gc-dist"><span class="gc-medal sm ${face(l)[0]} ${l.done ? '' : 'locked'}">${face(l)[1]}</span>
         <span><b>${esc(l.title)}</b><small>วิ่งรวดเดียว ≥ ${l.km} km</small></span><em>${l.done} คน</em></div>`).join('');
       const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับทุกครั้งที่วิ่งตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บเหรียญไว้ตลอด';
@@ -251,7 +253,7 @@ function challenges(C) {
   // กดที่เหรียญ = ดูรายชื่อทุกคนที่ได้ (เหรียญส่วนตัว) หรือสถานะของทีม (เหรียญทีม)
   const WHO = [];
   const medal = (icon, label, rule, cnt, { team, locked, people, note, tier, id } = {}) => {
-    const pic = id && BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp" alt="">` : '';
+    const pic = id && BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : '';
     const face = pic ? `<span class="gc-medal sm pic">${pic}</span>` : tier ? `<span class="gc-medal sm ${tier}">${icon}</span>` : icon;
     const i = WHO.push({ icon: face, label, rule, team, people, note, id }) - 1;
     const html = `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${pic ? 'pic' : `${team && !tier ? 'gold' : ''} ${tier || ''}`} ${locked ? 'locked' : ''}">${pic || icon}${pic ? '' : `<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span>`}</div>
