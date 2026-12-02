@@ -510,3 +510,8 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .ns-chip b{font-weight:600;color:var(--text)}
 .ns-chip small{font-size:11.5px;color:var(--muted)}
 .ns-tip{font-size:12px;color:var(--muted);margin-top:8px}
+/* ค้นหา Batch ของฉัน + นักล่า Batch: เรียง 1 คอลัมน์ */
+.gc-find .gc-mine{grid-template-columns:1fr;gap:18px}
+.gc-find .gc-mine input{max-width:520px}
+.gc-find .gc-hunters ol{max-width:720px}
+.gc-mine .icons .gc-medal.sm{width:30px;height:30px}
