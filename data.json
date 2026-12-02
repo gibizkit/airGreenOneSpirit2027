@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-02 09:46",
+ "generated": "2026-12-02 10:08",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 09:46 น.",
+  "updated": "2 ธ.ค. 2026 10:05 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 150,
-    "strava": 147,
+    "members": 151,
+    "strava": 148,
     "submitted": 63,
     "pending": 15.57,
     "approved": 322.54,
@@ -21,10 +21,10 @@
     "members": 140,
     "strava": 125,
     "submitted": 59,
-    "pending": 49.05,
+    "pending": 50.07,
     "approved": 355.57,
     "finished": 52,
-    "total": 404.62
+    "total": 405.64
    },
    {
     "key": "earth",
@@ -32,10 +32,10 @@
     "members": 198,
     "strava": 170,
     "submitted": 88,
-    "pending": 43.09,
+    "pending": 43.88,
     "approved": 447.28,
     "finished": 71,
-    "total": 490.37
+    "total": 491.16
    },
    {
     "key": "fire",
