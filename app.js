@@ -165,7 +165,7 @@ const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
 
 // รูปเหรียญจริง (assets/badges/<id>.webp) · ใส่ id ที่มีไฟล์แล้วลงในนี้ ที่เหลือใช้เหรียญวาดด้วย CSS
 const BADGE_V = 3;   // เปลี่ยนรูปเหรียญเมื่อไหร่ ให้บวกเลขนี้ คนดูจะได้รูปใหม่ทันที
-const BADGE_IMG = new Set(['first-step', 'first-2k', 'first-5k', 'first-10k', 'first-half', 'cyclone-star',
+const BADGE_IMG = new Set(['first-step', 'first-2k', 'first-5k', 'first-10k', 'first-half',
   'weekend-1', 'weekend-2', 'weekend-3', 'weekend-4', 'weekend-5', 'weekend-6',
   'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000',
   'mission-3000', 'mission-4000', 'mission-5000']);
@@ -224,11 +224,12 @@ function challenges(C) {
     if (c.type === 'weekend_team_km') {
       const W = c.weekends || [], nx = W.find(w => w.status !== 'done');
       const chip = nx ? (nx.status === 'live' ? ['live', 'วันหยุดนี้!'] : ['soon', `ถัดไป ${nx.label}`]) : ['done', 'จบแล้ว'];
-      const cells = W.map(w => `<div class="${w.star ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : nf(w.km) + ' km'}">
-        <b>${w.star ? '⭐ ' : ''}${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · ${nf(w.km)}` : ''}</div>`).join('');
-      return card(c, `<div class="gc-nums"><span><b>${c.stars}</b> / ${c.starsForBadge} ดาว</span><span>เป้า ${c.teamKm} km / สุดสัปดาห์</span></div>
-        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ <b>ส่วนตัว:</b> เดิน/วิ่งครั้งเดียว ≥ ${c.runKm} km ในเสาร์–อาทิตย์ไหน รับเหรียญประจำสุดสัปดาห์นั้น (มี ${W.length} เหรียญ)<br>
-          🌀 <b>ทีม:</b> รวมกันครบ ${c.teamKm} km = 1 ดาวพายุ · ครบ ${c.starsForBadge} ดาว = เหรียญ Cyclone Star</div>`, chip);
+      // แต่ละช่อง = 1 สุดสัปดาห์ · โชว์จำนวนคนที่ได้เหรียญของสุดสัปดาห์นั้น
+      const cells = W.map(w => `<div class="${w.winners.length ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : w.winners.length + ' คนได้เหรียญ'}">
+        <b>#${w.n} ${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · 🏅${w.winners.length}` : ''}</div>`).join('');
+      const got = W.reduce((n, w) => n + w.winners.length, 0);
+      return card(c, `<div class="gc-nums"><span><b>${got}</b> เหรียญ</span><span>${W.length} สุดสัปดาห์ · ${W.length} เหรียญ</span></div>
+        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ เดิน/วิ่ง<b>ครั้งเดียว ≥ ${c.runKm} km</b> ในเสาร์–อาทิตย์ไหน รับเหรียญประจำสุดสัปดาห์นั้น · สะสมให้ครบ ${W.length} เหรียญ!</div>`, chip);
     }
     if (c.type === 'single_run') {
       const L = c.levels || [];
@@ -270,8 +271,6 @@ function challenges(C) {
     w.status === 'soon' ? `เปิด ส. ${esc(w.label)}` : `${w.winners.length} คนได้แล้ว`,
     { id: w.id, tier: `w${w.n}`, locked: !w.winners.length, people: w.winners,
       note: w.status === 'soon' ? `เสาร์–อาทิตย์ ${w.label} เดินหรือวิ่งครั้งเดียวให้ได้ ${wk.runKm} km ขึ้นไป ชื่อจะขึ้นที่นี่` : `ยังไม่มีใครเดิน/วิ่งครั้งเดียวครบ ${wk.runKm} km ในสุดสัปดาห์นี้` })));
-  if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`,
-    { id: 'cyclone-star', team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
   // เหรียญ Mission: ตัวเลขบนเหรียญ + สีตามระดับ (ทองแดง → เงิน → ทอง → มรกต → เพชร) + ดาวตามขั้น
   const TIER = ['ทองแดง', 'เงิน', 'ทอง', 'มรกต', 'เพชร', 'ทับทิม', 'ไพลิน', 'ตำนาน'];
   (ms.steps || []).forEach((s, i) => B.push(medal(
@@ -308,7 +307,8 @@ function challenges(C) {
 
   // กระดานแสดงความยินดี
   const F = C.feed || [];
-  const line = e => `${e.people ? `<b>${e.people.map(p => esc(pname(p))).join(', ')}</b> ` : ''}${esc(e.text)}`;
+  const names = P => P.slice(0, 8).map(p => esc(pname(p))).join(', ') + (P.length > 8 ? ` และอีก ${P.length - 8} คน` : '');
+  const line = e => `${e.people ? `<b>${names(e.people)}</b> ` : ''}${esc(e.text)}`;
   $('gcFeed').innerHTML = F.length ? F.slice(0, 8).map(e => `<li><span class="em">${e.icon}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`).join('')
     : `<li class="empty">ยังไม่มีความสำเร็จใหม่ — ใครจะเป็นคนแรก? 💚</li>`;
 

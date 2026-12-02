@@ -159,7 +159,7 @@ def weekend_team_km(c, H, P, now, grace):
                 d = {p["key"]: km(last, p["key"]) - km(base, p["key"]) for p in P}
                 w["km"] = round(sum(v for v in d.values() if v > 0), 2)
                 w["partial"] = partial
-                if w["km"] >= c["teamKm"] - EPS:
+                if c.get("teamKm") and w["km"] >= c["teamKm"] - EPS:   # ดาวทีม (เลิกใช้แล้ว ถ้าไม่ตั้ง teamKm)
                     w["star"] = True
                     hit = next((s for s in H.between(base["t"], cutoff)
                                 if sum(max(0, km(s, p["key"]) - km(base, p["key"])) for p in P) >= c["teamKm"] - EPS), None)
@@ -175,8 +175,7 @@ def weekend_team_km(c, H, P, now, grace):
         sat += timedelta(days=7)
     nxt = next((w for w in weeks if w["status"] in ("live", "soon")), None)
     return {"status": "soon" if now < first else "live" if nxt else "done",
-            "teamKm": c["teamKm"], "weekends": weeks, "stars": sum(w["star"] for w in weeks),
-            "starsForBadge": c["starsForBadge"], "runKm": run_km, "hasRuns": H.runs is not None,
+            "weekends": weeks, "runKm": run_km, "hasRuns": H.runs is not None,
             "board": board}, feed
 
 
