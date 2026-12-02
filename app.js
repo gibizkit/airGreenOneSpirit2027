@@ -346,8 +346,9 @@ function challenges(C) {
         const face = BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : `<span>${k(s.km)}</span>`;
         const stamp = s.reached && s.at ? `<small class="stamp">✓ ${thDay(s.at)}</small>` : '';
         return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' + (s.at ? ' ' + thWhen(s.at) : '') : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b>${stamp}</div>`; }).join('');
-      // กล่องยินดี: ถ้วยล่าสุดที่ทีมได้
-      const got = [...S].reverse().find(s => s.reached && s.at);
+      // กล่องยินดี: เฉพาะ "วันที่ได้ถ้วย" (เวลาไทย) · พ้นวันนั้นแล้วซ่อน จนกว่าจะได้ถ้วยขั้นต่อไป
+      const todayBkk = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+      const got = [...S].reverse().find(s => s.reached && s.at && s.at.slice(0, 10) === todayBkk);
       const congrats = got ? `<div class="gc-congrats">${tImg(`mission-${got.km}`)}<div><b>🎉 ยินดีด้วย ทีมเขียวทะลุ ${got.km.toLocaleString()} km!</b>
         <small>ได้ Trophy Mission ${got.km.toLocaleString()} เมื่อ ${thWhen(got.at)}</small></div></div>` : '';
       return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km <small class="gc-ok">อนุมัติแล้ว${c.pending ? ` · รออีก ${nf(c.pending)}` : ''}</small></span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
