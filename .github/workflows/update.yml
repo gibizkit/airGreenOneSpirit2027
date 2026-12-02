@@ -1,0 +1,85 @@
+# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง 07:00–23:00 เวลาไทย (ไม่ใช้ Claude / ไม่เสีย token)
+#
+# ต้องมี secret: AIR_STATIC_JSON = เนื้อหาไฟล์ private/air_static.json (จาก scripts/export_static.py)
+# ประวัติ snapshot เก็บที่ branch data-history
+name: Update virtual run data
+
+on:
+  schedule:
+    - cron: "0 0-16 * * *"   # UTC 00–16 = ไทย 07–23 (GitHub อาจเริ่มช้ากว่ากำหนด 5–15 นาที)
+  workflow_dispatch: {}       # ปุ่ม "Run workflow" สำหรับสั่งรันเอง
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AIR_WORK_DIR: ${{ github.workspace }}/work
+      TZ: Asia/Bangkok
+    steps:
+      - name: Checkout site (main)
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Checkout history (data-history)
+        uses: actions/checkout@v4
+        with:
+          ref: data-history
+          path: work
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write static data from secret
+        env:
+          AIR_STATIC_JSON: ${{ secrets.AIR_STATIC_JSON }}
+        run: |
+          if [ -z "$AIR_STATIC_JSON" ]; then echo "❌ ยังไม่ได้ตั้ง secret AIR_STATIC_JSON"; exit 1; fi
+          mkdir -p work/private
+          printf '%s' "$AIR_STATIC_JSON" > work/private/air_static.json
+          python3 -c "import json; json.load(open('work/private/air_static.json'))"
+
+      - name: Fetch thai.fit
+        run: python3 site/scripts/fetch_thaifit.py
+
+      - name: Build data.json
+        run: |
+          cp site/data.json previous.json
+          cd site/scripts && python3 build_data.py --api
+
+      - name: Safety check
+        run: python3 site/scripts/check_data.py site/data.json previous.json
+
+      - name: Save history (data-history)
+        working-directory: work
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/air_km.json
+          if git diff --cached --quiet; then echo "ประวัติไม่เปลี่ยน"; exit 0; fi
+          git commit -q -m "Snapshot $(date '+%Y-%m-%d %H:%M')"
+          git push origin HEAD:data-history
+
+      - name: Publish data.json (main)
+        working-directory: site
+        run: |
+          # ถ้าตัวเลขไม่เปลี่ยน (ต่างแค่เวลา) ไม่ต้อง commit
+          python3 scripts/data_changed.py data.json ../previous.json || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -q -m "Update virtual run data $(date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase -q origin main
+          done
+          exit 1

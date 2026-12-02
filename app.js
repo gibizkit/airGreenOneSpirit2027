@@ -134,9 +134,9 @@ function virtualRun(vr) {
 
   // แซงอันดับถัดไป: ต้องเพิ่มอีกเท่าไหร่ (ปัดขึ้น 0.1 km)
   const need = Math.ceil((gap + 0.01) * 10) / 10;
-  // อัปเดตล่าสุด (เวลาที่ดึงจาก thai.fit) + รอบถัดไป 10:00 / 21:00
+  // อัปเดตล่าสุด (เวลาที่ดึงจาก thai.fit) + รอบถัดไป: ทุกชั่วโมง 07:00–23:00 (GitHub Actions)
   const h = +new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Bangkok' });
-  const nextRound = h < 10 ? 'วันนี้ 10:00 น.' : h < 21 ? 'วันนี้ 21:00 น.' : 'พรุ่งนี้ 10:00 น.';
+  const nextRound = h < 7 ? 'วันนี้ ~07:00 น.' : h < 23 ? `~${String(h + 1).padStart(2, '0')}:00 น.` : 'พรุ่งนี้ ~07:00 น.';
   $('ovUpd').innerHTML = vr.updated ? `🔄 อัปเดตล่าสุด <b>${esc(vr.updated.replace(/ 20\d\d /, ' '))}</b> · รอบถัดไป ${nextRound}` : '';
   $('gapBox').hidden = !ahead;
   if (ahead) $('gapBox').innerHTML = `🎯 ขอเพิ่มอีก <b>${need.toLocaleString('th-TH')} km</b> แซง ${name(ahead)} ขึ้นอันดับ ${rank(ahead)}`
