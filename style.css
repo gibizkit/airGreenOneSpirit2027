@@ -289,3 +289,18 @@ footer small{display:block;margin-top:6px;font-size:12px}
 @media(max-width:720px){.gc-two{grid-template-columns:1fr}.gc-cheer{padding:14px}.gc-cheer .big{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.gc-conf i,.gc-cheer .big{animation:none}}
 .gc-lb li.empty::before{display:none}
+button.gc-bd{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s}
+button.gc-bd:hover{background:var(--accent-soft)}
+button.gc-bd.on{background:var(--accent-soft);border-color:var(--accent)}
+button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
+.gc-see{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.gc-who{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.gc-who-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gc-who-hd .ic{font-size:28px}
+.gc-who-hd div{flex:1}
+.gc-who-hd b{display:block;color:var(--deep)}
+.gc-who-hd small{color:var(--muted);font-size:12.5px}
+.gc-x{font:inherit;background:#fff;border:1px solid var(--line);border-radius:99px;width:32px;height:32px;cursor:pointer;color:var(--muted)}
+.gc-who-tools input{width:100%;max-width:280px;font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;margin-bottom:10px;background:#fff;color:var(--text)}
+.gc-who-note{font-size:14px;color:var(--muted);line-height:1.7}
+.gc-who .p[hidden]{display:none}

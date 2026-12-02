@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 11:32",
+ "generated": "2026-12-02 11:37",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
@@ -844,7 +844,334 @@
     "status": "live",
     "done": 65,
     "of": 151,
-    "goal": 120
+    "goal": 120,
+    "winners": [
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*",
+      "km": 18.92
+     },
+     {
+      "nick": "แบงค์",
+      "name": "The* Naw*",
+      "km": 17.06
+     },
+     {
+      "nick": "โจ",
+      "name": "Sam* Uta*",
+      "km": 15.71
+     },
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*",
+      "km": 13.56
+     },
+     {
+      "nick": "บุ๊ค",
+      "name": "Tha* Kum*",
+      "km": 12.22
+     },
+     {
+      "nick": "ชนม์",
+      "name": "Cho* Kae*",
+      "km": 11.98
+     },
+     {
+      "nick": "อิ๋ม",
+      "name": "Pra* Pru*",
+      "km": 10.92
+     },
+     {
+      "nick": "ตุล",
+      "name": "Nic* Kar*",
+      "km": 10.89
+     },
+     {
+      "nick": "น้อย",
+      "name": "Jee* Jan*",
+      "km": 10.57
+     },
+     {
+      "nick": "นัท",
+      "name": "Piy* Sim*",
+      "km": 10.16
+     },
+     {
+      "nick": "เก่ง",
+      "name": "War* Mon*",
+      "km": 8.95
+     },
+     {
+      "nick": "เอก",
+      "name": "Aka* Tan*",
+      "km": 8.5
+     },
+     {
+      "nick": "โจ",
+      "name": "Wor* Kit*",
+      "km": 8.11
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tha* Wiw*",
+      "km": 7.64
+     },
+     {
+      "nick": "อาร์ต",
+      "name": "Tre* Won*",
+      "km": 7.62
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*",
+      "km": 7.3
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*",
+      "km": 7.23
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "km": 7.11
+     },
+     {
+      "nick": "เฟิร์น",
+      "name": "Kan* Kaj*",
+      "km": 7.03
+     },
+     {
+      "nick": "ว่าน",
+      "name": "Pee* Sri*",
+      "km": 6.84
+     },
+     {
+      "nick": "",
+      "name": "Wak* Yee*",
+      "km": 6.82
+     },
+     {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "km": 6.27
+     },
+     {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*",
+      "km": 6.06
+     },
+     {
+      "nick": "ดล",
+      "name": "Tha* Tho*",
+      "km": 6.03
+     },
+     {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*",
+      "km": 6.02
+     },
+     {
+      "nick": "บิงโก",
+      "name": "Pon* Suk*",
+      "km": 6.0
+     },
+     {
+      "nick": "กุ้ง",
+      "name": "Kan* Muk*",
+      "km": 5.79
+     },
+     {
+      "nick": "ป๋อม",
+      "name": "Pit* Jum*",
+      "km": 5.34
+     },
+     {
+      "nick": "ดรีม",
+      "name": "Pat* Rat*",
+      "km": 5.28
+     },
+     {
+      "nick": "ฟ้า",
+      "name": "Jun* Kum*",
+      "km": 5.27
+     },
+     {
+      "nick": "นิก",
+      "name": "Tan* Jit*",
+      "km": 5.02
+     },
+     {
+      "nick": "อ๊อฟ",
+      "name": "Cha* Tab*",
+      "km": 4.82
+     },
+     {
+      "nick": "จู",
+      "name": "Man* Yan*",
+      "km": 4.57
+     },
+     {
+      "nick": "โฟร์โมสต์",
+      "name": "Avi* Sth*",
+      "km": 4.56
+     },
+     {
+      "nick": "กิ๊ฟ",
+      "name": "Kan* Sri*",
+      "km": 4.36
+     },
+     {
+      "nick": "เอ็ม",
+      "name": "Wit* Muk*",
+      "km": 4.32
+     },
+     {
+      "nick": "กิ๊ฟท์",
+      "name": "Phi* Won*",
+      "km": 4.12
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*",
+      "km": 4.09
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*",
+      "km": 4.03
+     },
+     {
+      "nick": "ยุ",
+      "name": "Yuw* Thu*",
+      "km": 3.83
+     },
+     {
+      "nick": "กุ๊ก",
+      "name": "Run* Kun*",
+      "km": 3.77
+     },
+     {
+      "nick": "มุกกี้",
+      "name": "Cha* Jir*",
+      "km": 3.55
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tan* Sak*",
+      "km": 3.1
+     },
+     {
+      "nick": "",
+      "name": "Cha* Ati*",
+      "km": 3.09
+     },
+     {
+      "nick": "ป้อ",
+      "name": "Uts* Rat*",
+      "km": 3.0
+     },
+     {
+      "nick": "คีม",
+      "name": "Nat* Kan*",
+      "km": 2.78
+     },
+     {
+      "nick": "ปุย",
+      "name": "Nut* Sat*",
+      "km": 2.64
+     },
+     {
+      "nick": "พัด",
+      "name": "Pon* Baw*",
+      "km": 2.38
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "km": 2.03
+     },
+     {
+      "nick": "หนูนา",
+      "name": "Nap* Ket*",
+      "km": 1.76
+     },
+     {
+      "nick": "กานต์",
+      "name": "Ana* Kul*",
+      "km": 1.46
+     },
+     {
+      "nick": "ไผ่",
+      "name": "Pan* Kon*",
+      "km": 1.46
+     },
+     {
+      "nick": "ต้น",
+      "name": "Tha* Saw*",
+      "km": 1.11
+     },
+     {
+      "nick": "โก้",
+      "name": "Par* Pan*",
+      "km": 1.01
+     },
+     {
+      "nick": "ตาล",
+      "name": "Mat* Anu*",
+      "km": 0.86
+     },
+     {
+      "nick": "จุ๊บ",
+      "name": "Mee* The*",
+      "km": 0.81
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pha* Chu*",
+      "km": 0.79
+     },
+     {
+      "nick": "แป้ง",
+      "name": "Kod* Lap*",
+      "km": 0.72
+     },
+     {
+      "nick": "บีม",
+      "name": "Nat* Roo*",
+      "km": 0.71
+     },
+     {
+      "nick": "บัว",
+      "name": "Jit* Nga*",
+      "km": 0.61
+     },
+     {
+      "nick": "เอ๋ย",
+      "name": "Pat* Suk*",
+      "km": 0.6
+     },
+     {
+      "nick": "ป๊อป",
+      "name": "Jar* Cha*",
+      "km": 0.59
+     },
+     {
+      "nick": "โรส",
+      "name": "Wim* Cho*",
+      "km": 0.31
+     },
+     {
+      "nick": "แนท",
+      "name": "Suw* Kos*",
+      "km": 0.09
+     },
+     {
+      "nick": "",
+      "name": "Sar* K*",
+      "km": 0.03
+     }
+    ]
    },
    {
     "id": "two-km",
@@ -936,6 +1263,7 @@
     "starsForBadge": 4,
     "personalWeekends": 3,
     "warriors": 0,
+    "winners": [],
     "board": null
    },
    {

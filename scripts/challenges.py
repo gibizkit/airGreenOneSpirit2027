@@ -98,7 +98,8 @@ def first_km(c, H, P, now, grace):
     feed = [{"at": at, "icon": c["icon"], "kind": "first-step", "people": ps,
              "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"} for at, ps in events.items()]
     return {"status": status(now, start, end + grace), "done": len(winners), "of": len(P),
-            "goal": c.get("goalPeople")}, feed
+            "goal": c.get("goalPeople"),
+            "winners": [dict(who(p), km=p["km"]) for p in sorted(winners, key=lambda p: -p["km"])]}, feed
 
 
 def per_person_km(c, H, P, now, grace):
@@ -120,14 +121,15 @@ def per_person_km(c, H, P, now, grace):
             events.setdefault(hit["at"], []).append(who(p))
     feed = [{"at": at, "icon": c["icon"], "kind": c["id"], "people": ps,
              "text": f"พิชิต {c['km']:g} กม. ในช่วงชาเลนจ์แล้ว!"} for at, ps in events.items()]
-    out.update(done=len(done), moving=sum(1 for v in d.values() if v > EPS), partial=partial)
+    out.update(done=len(done), moving=sum(1 for v in d.values() if v > EPS), partial=partial,
+               winners=[dict(who(p), km=round(d[p["key"]], 2)) for p in sorted(done, key=lambda p: -d[p["key"]])])
     return out, feed
 
 
 def weekend_team_km(c, H, P, now, grace):
     first, last_day = day(c["start"]), day(c["end"])
     sat = first + timedelta(days=(5 - first.weekday()) % 7)
-    weeks, feed, per_person = [], [], {p["key"]: 0 for p in P}
+    weeks, feed, per_person, wk_km = [], [], {p["key"]: 0 for p in P}, {p["key"]: 0.0 for p in P}
     board = None
     while sat <= last_day:
         start, end = sat, sat + timedelta(days=2)
@@ -143,6 +145,7 @@ def weekend_team_km(c, H, P, now, grace):
                 for k, v in d.items():
                     if v > EPS:
                         per_person[k] += 1
+                        wk_km[k] += v
                 if w["km"] >= c["teamKm"] - EPS:
                     w["star"] = True
                     hit = next((s for s in H.between(base["t"], cutoff)
@@ -162,6 +165,9 @@ def weekend_team_km(c, H, P, now, grace):
             "teamKm": c["teamKm"], "weekends": weeks, "stars": sum(w["star"] for w in weeks),
             "starsForBadge": c["starsForBadge"], "personalWeekends": c["personalWeekends"],
             "warriors": sum(1 for v in per_person.values() if v >= c["personalWeekends"]),
+            "winners": [dict(who(p), weekends=per_person[p["key"]], km=round(wk_km[p["key"]], 2))
+                        for p in sorted(P, key=lambda p: (-per_person[p["key"]], -wk_km[p["key"]]))
+                        if per_person[p["key"]] >= c["personalWeekends"]],
             "board": board}, feed
 
 

@@ -180,16 +180,47 @@ function challenges(C) {
 
   // เหรียญ
   const fs = by('first_km'), tk = by('per_person_km'), wk = by('weekend_team_km'), ms = by('team_ladder');
-  const medal = (icon, label, rule, cnt, { team, locked } = {}) => `<div class="gc-bd"><div class="gc-medal ${team ? 'gold' : ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
-    <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div></div>`;
+  // กดที่เหรียญ = ดูรายชื่อทุกคนที่ได้ (เหรียญส่วนตัว) หรือสถานะของทีม (เหรียญทีม)
+  const WHO = [];
+  const medal = (icon, label, rule, cnt, { team, locked, people, note } = {}) => {
+    const i = WHO.push({ icon, label, rule, team, people, note }) - 1;
+    return `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${team ? 'gold' : ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
+    <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div><span class="gc-see">${team ? 'ดูสถานะ' : 'ดูรายชื่อ'} ›</span></button>`; };
   const B = [];
-  if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done }));
-  if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`, { locked: !tk.done }));
-  if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`, { locked: !wk.warriors }));
-  if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`, { team: 1, locked: wk.stars < wk.starsForBadge }));
+  if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done, people: fs.winners || [] }));
+  if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`,
+    { locked: !tk.done, people: tk.winners || [], note: tk.status === 'soon' ? `ชาเลนจ์เริ่ม ${tk.when.split(' – ')[0]} · วิ่งครบ ${tk.km} กม. ในช่วงนี้ชื่อจะขึ้นที่นี่` : '' }));
+  if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`,
+    { locked: !wk.warriors, people: wk.winners || [], note: `วิ่งช่วงเสาร์–อาทิตย์ให้ได้ ${wk.personalWeekends} สุดสัปดาห์ขึ้นไป ชื่อจะขึ้นที่นี่` }));
+  if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`,
+    { team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
   (ms.steps || []).forEach(s => B.push(medal(s.km >= 1000 ? '🏆' : ms.teamBadge.icon, `Mission ${s.km.toLocaleString()}`, `ทีมสะสมครบ ${s.km.toLocaleString()} km`,
-    s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`, { team: 1, locked: !s.reached })));
+    s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`,
+    { team: 1, locked: !s.reached, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้เหรียญนี้ 💚`
+      : `ตอนนี้ ${nf(ms.total)} km · อีก ${nf(s.km - ms.total)} km ทีมจะปลดล็อก` })));
   $('gcBadges').innerHTML = B.join('');
+  const who = $('gcWho');
+  const showWho = (btn) => {
+    const w = WHO[btn.dataset.w], open = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('#gcBadges .gc-bd').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('on'); });
+    if (open) { who.hidden = true; return; }
+    btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
+    const P = w.people || [];
+    const sub = p => p.weekends ? `${p.weekends} สุดสัปดาห์ · ${nf(p.km)} km` : `${fmt(p.km)} km`;
+    const body = w.team ? `<p class="gc-who-note">${esc(w.note).replace(/\n/g, '<br>')}</p>`
+      : P.length ? `<div class="gc-who-tools"><input type="search" placeholder="ค้นหาชื่อ…" aria-label="ค้นหาชื่อ"></div>
+        <div class="ppl">${P.map(p => person({ ...p, role: sub(p) })).join('')}</div>`
+      : `<p class="gc-who-note">ยังไม่มีใครได้เหรียญนี้${w.note ? ` · ${esc(w.note)}` : ''}</p>`;
+    who.innerHTML = `<div class="gc-who-hd"><span class="ic">${w.icon}</span><div><b>${esc(w.label)}</b><small>${esc(w.rule)}${w.team ? '' : ` · ${P.length} คน`}</small></div>
+      <button type="button" class="gc-x" aria-label="ปิด">✕</button></div>${body}`;
+    who.hidden = false;
+    who.querySelector('.gc-x').onclick = () => showWho(btn);
+    const q = who.querySelector('input');
+    if (q) q.oninput = () => { const v = q.value.trim().toLowerCase();
+      who.querySelectorAll('.ppl .p').forEach(el => { el.hidden = v && !el.textContent.toLowerCase().includes(v); }); };
+    who.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  document.querySelectorAll('#gcBadges .gc-bd').forEach(b => b.addEventListener('click', () => showWho(b)));
 
   // กระดานแสดงความยินดี
   const F = C.feed || [];
