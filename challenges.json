@@ -9,8 +9,8 @@
 
   {"id": "two-km", "icon": "🔥", "title": "Green 2 KM Challenge", "type": "per_person_km",
    "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
-   "km": 2, "start": "2026-12-07", "end": "2026-12-20", "goalPeople": 100,
-   "badge": {"icon": "🔥", "label": "2 KM Hero", "rule": "วิ่งครบ 2 กม. ใน 7–20 ธ.ค."}},
+   "km": 2, "start": "2026-12-02", "end": "2026-12-20", "goalPeople": 100,
+   "badge": {"icon": "🔥", "label": "2 KM Hero", "rule": "วิ่งครบ 2 กม. ใน 2–20 ธ.ค."}},
 
   {"id": "weekend", "icon": "🌪️", "title": "Cyclone Weekend", "type": "weekend_team_km",
    "desc": "รวมพลังเก็บระยะช่วงเสาร์–อาทิตย์",

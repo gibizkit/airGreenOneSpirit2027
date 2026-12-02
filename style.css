@@ -304,3 +304,18 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-who-tools input{width:100%;max-width:280px;font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;margin-bottom:10px;background:#fff;color:var(--text)}
 .gc-who-note{font-size:14px;color:var(--muted);line-height:1.7}
 .gc-who .p[hidden]{display:none}
+/* เหรียญ Mission แต่ละระดับ */
+.gc-medal.m1,.gc-medal.m2,.gc-medal.m3,.gc-medal.m4,.gc-medal.m5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;
+  border-width:4px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.15)}
+.gc-medal .gc-num{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.gc-medal .gc-unit{font-size:9px;font-weight:600;letter-spacing:1.5px;margin-top:1px;opacity:.9}
+.gc-medal .gc-stars{font-size:8px;letter-spacing:1px;margin-bottom:2px;color:#fff8d6}
+.gc-medal.m1{background:radial-gradient(circle at 35% 28%,#f6c89a,#c97f45 60%,#9a5a2b);border-color:#8a4f24}
+.gc-medal.m2{background:radial-gradient(circle at 35% 28%,#e9eef2,#97a5b1 55%,#66737f);border-color:#56626d}
+.gc-medal.m3{background:radial-gradient(circle at 35% 28%,#fff3c4,#e9b949 60%,#b9861a);border-color:#a37412}
+.gc-medal.m4{background:radial-gradient(circle at 35% 28%,#b9f5cf,#2fb36b 60%,#1b7a45);border-color:#145c34}
+.gc-medal.m5{background:radial-gradient(circle at 35% 28%,#f3e9ff,#9f8cf0 55%,#4fb6e8);border-color:#5b5fc7}
+.gc-medal.m5::after{content:"✦";position:absolute;top:4px;right:8px;font-size:11px;color:#fff;text-shadow:none}
+.gc-medal.locked.m1,.gc-medal.locked.m2,.gc-medal.locked.m3,.gc-medal.locked.m4,.gc-medal.locked.m5{filter:grayscale(.45);opacity:.45;border-style:dashed}
+.gc-medal.sm{width:44px;height:44px;margin:0;border-width:3px;display:inline-flex}
+.gc-medal.sm .gc-num{font-size:15px}.gc-medal.sm .gc-unit,.gc-medal.sm .gc-stars{display:none}

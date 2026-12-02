@@ -156,9 +156,11 @@ function challenges(C) {
       ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับเหรียญทันที`}</div>`);
     if (c.type === 'per_person_km') {
       const cta = c.status === 'soon' ? `⏳ อีก <b>${daysTo(c.start)} วัน</b> เริ่ม · นับเฉพาะระยะที่วิ่งในช่วงนี้`
-        : c.status === 'live' ? `🏃 กำลังเก็บระยะอยู่ <b>${c.moving} คน</b> · อีกนิดเดียวก็ครบ ${c.km} กม.!`
+        : c.status === 'live' ? (c.moving ? `🏃 กำลังเก็บระยะอยู่ <b>${c.moving} คน</b> · อีกนิดเดียวก็ครบ ${c.km} กม.!`
+          : `🏃 เริ่มแล้ว! วิ่งให้ครบ ${c.km} กม. ภายใน ${c.when.split(' – ')[1]} รับเหรียญ ${esc(c.badge ? c.badge.label : '')}`)
         : `🏁 จบแล้ว · พิชิต ${c.km} กม. ทั้งหมด <b>${c.done} คน</b>`;
-      return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
+      const since = c.partial && c.baseAt ? `<div class="gc-when">⏱️ นับระยะตั้งแต่ ${thWhen(c.baseAt)}</div>` : '';
+      return card(c, `${since}<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'weekend_team_km') {
       const W = c.weekends || [], nx = W.find(w => w.status !== 'done');
@@ -182,9 +184,9 @@ function challenges(C) {
   const fs = by('first_km'), tk = by('per_person_km'), wk = by('weekend_team_km'), ms = by('team_ladder');
   // กดที่เหรียญ = ดูรายชื่อทุกคนที่ได้ (เหรียญส่วนตัว) หรือสถานะของทีม (เหรียญทีม)
   const WHO = [];
-  const medal = (icon, label, rule, cnt, { team, locked, people, note } = {}) => {
-    const i = WHO.push({ icon, label, rule, team, people, note }) - 1;
-    return `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${team ? 'gold' : ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
+  const medal = (icon, label, rule, cnt, { team, locked, people, note, tier } = {}) => {
+    const i = WHO.push({ icon: tier ? `<span class="gc-medal sm ${tier}">${icon}</span>` : icon, label, rule, team, people, note }) - 1;
+    return `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${team && !tier ? 'gold' : ''} ${tier || ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
     <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div><span class="gc-see">${team ? 'ดูสถานะ' : 'ดูรายชื่อ'} ›</span></button>`; };
   const B = [];
   if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done, people: fs.winners || [] }));
@@ -194,9 +196,13 @@ function challenges(C) {
     { locked: !wk.warriors, people: wk.winners || [], note: `วิ่งช่วงเสาร์–อาทิตย์ให้ได้ ${wk.personalWeekends} สุดสัปดาห์ขึ้นไป ชื่อจะขึ้นที่นี่` }));
   if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`,
     { team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
-  (ms.steps || []).forEach(s => B.push(medal(s.km >= 1000 ? '🏆' : ms.teamBadge.icon, `Mission ${s.km.toLocaleString()}`, `ทีมสะสมครบ ${s.km.toLocaleString()} km`,
+  // เหรียญ Mission: ตัวเลขบนเหรียญ + สีตามระดับ (ทองแดง → เงิน → ทอง → มรกต → เพชร) + ดาวตามขั้น
+  const TIER = ['ทองแดง', 'เงิน', 'ทอง', 'มรกต', 'เพชร'];
+  (ms.steps || []).forEach((s, i) => B.push(medal(
+    `<span class="gc-stars">${'★'.repeat(i + 1)}</span><span class="gc-num">${s.km >= 1000 ? s.km / 1000 + 'K' : s.km}</span><span class="gc-unit">KM</span>`,
+    `Mission ${s.km.toLocaleString()}`, `เหรียญ${TIER[i] || ''} · ทีมสะสมครบ ${s.km.toLocaleString()} km`,
     s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`,
-    { team: 1, locked: !s.reached, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้เหรียญนี้ 💚`
+    { team: 1, locked: !s.reached, tier: `m${Math.min(i + 1, 5)}`, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้เหรียญนี้ 💚`
       : `ตอนนี้ ${nf(ms.total)} km · อีก ${nf(s.km - ms.total)} km ทีมจะปลดล็อก` })));
   $('gcBadges').innerHTML = B.join('');
   const who = $('gcWho');

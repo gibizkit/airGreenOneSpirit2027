@@ -121,7 +121,7 @@ def per_person_km(c, H, P, now, grace):
             events.setdefault(hit["at"], []).append(who(p))
     feed = [{"at": at, "icon": c["icon"], "kind": c["id"], "people": ps,
              "text": f"พิชิต {c['km']:g} กม. ในช่วงชาเลนจ์แล้ว!"} for at, ps in events.items()]
-    out.update(done=len(done), moving=sum(1 for v in d.values() if v > EPS), partial=partial,
+    out.update(done=len(done), moving=sum(1 for v in d.values() if v > EPS), partial=partial, baseAt=base["at"],
                winners=[dict(who(p), km=round(d[p["key"]], 2)) for p in sorted(done, key=lambda p: -d[p["key"]])])
     return out, feed
 

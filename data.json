@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 11:37",
+ "generated": "2026-12-02 11:40",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
@@ -1179,20 +1179,23 @@
     "title": "Green 2 KM Challenge",
     "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
     "type": "per_person_km",
-    "start": "2026-12-07",
+    "start": "2026-12-02",
     "end": "2026-12-20",
     "badge": {
      "icon": "🔥",
      "label": "2 KM Hero",
-     "rule": "วิ่งครบ 2 กม. ใน 7–20 ธ.ค."
+     "rule": "วิ่งครบ 2 กม. ใน 2–20 ธ.ค."
     },
-    "when": "7 ธ.ค. – 20 ธ.ค.",
-    "status": "soon",
+    "when": "2 ธ.ค. – 20 ธ.ค.",
+    "status": "live",
     "km": 2,
     "of": 151,
     "goal": 100,
     "done": 0,
-    "moving": 0
+    "moving": 0,
+    "partial": true,
+    "baseAt": "2026-12-02 10:51",
+    "winners": []
    },
    {
     "id": "weekend",
