@@ -526,3 +526,8 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .ov-upd b{color:var(--deep);font-weight:600}
 #ov .sub{margin-bottom:14px}
 #ov details.ov-table{padding:12px 18px}
+/* เวลาอัปเดต ใต้หัวข้อภาพรวม */
+.ov-sub{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:14px}
+.ov-sub .sub{margin:0}
+.ov-sub .ov-upd{margin:0;background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12.5px}
+.ov-sub .ov-upd:empty{display:none}
