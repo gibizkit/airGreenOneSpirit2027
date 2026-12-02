@@ -430,10 +430,19 @@ function spy() {
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
   links.forEach(a => { const el = document.getElementById(a.hash.slice(1)); if (el && el.getBoundingClientRect().top <= line) cur = a; });
   if (atEnd && scrollY > 0) cur = links[links.length - 1];
+  if (!cur || cur.classList.contains('on')) return;   // ไม่เปลี่ยน = ไม่ต้องทำอะไร
   links.forEach(a => a.classList.toggle('on', a === cur));
-  if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
+  // เลื่อนแค่แถบเมนูแนวนอน (ห้ามใช้ scrollIntoView ที่จะลากทั้งหน้ากลับขึ้นไป)
+  const bar = nav.querySelector('.wrap');
+  const l = cur.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft, r = l + cur.offsetWidth;
+  if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16;
 }
-window.addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+let spyQueued = false;
+window.addEventListener('scroll', () => {
+  if (spyQueued) return;
+  spyQueued = true;
+  requestAnimationFrame(() => { spyQueued = false; spy(); });
+}, { passive: true });
 
 route();
 upcoming();
