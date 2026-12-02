@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-02 10:08",
+ "generated": "2026-12-02 10:52",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 10:05 น.",
+  "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,38 +9,38 @@
     "label": "Air (เขียว)",
     "members": 151,
     "strava": 148,
-    "submitted": 63,
-    "pending": 15.57,
+    "submitted": 65,
+    "pending": 27.64,
     "approved": 322.54,
     "finished": 51,
-    "total": 338.11
+    "total": 350.18
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 140,
-    "strava": 125,
+    "members": 141,
+    "strava": 126,
     "submitted": 59,
-    "pending": 50.07,
+    "pending": 52.83,
     "approved": 355.57,
     "finished": 52,
-    "total": 405.64
+    "total": 408.4
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 198,
-    "strava": 170,
+    "members": 199,
+    "strava": 171,
     "submitted": 88,
-    "pending": 43.88,
+    "pending": 44.29,
     "approved": 447.28,
     "finished": 71,
-    "total": 491.16
+    "total": 491.57
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 140,
+    "members": 141,
     "strava": 129,
     "submitted": 67,
     "pending": 46.64,
@@ -100,6 +100,13 @@
     "pending": 0.0
    },
    {
+    "nick": "ชนม์",
+    "name": "Cho* Kae*",
+    "km": 11.98,
+    "approved": 0.0,
+    "pending": 11.98
+   },
+   {
     "nick": "อิ๋ม",
     "name": "Pra* Pru*",
     "km": 10.92,
@@ -126,13 +133,6 @@
     "km": 10.16,
     "approved": 10.16,
     "pending": 0.0
-   },
-   {
-    "nick": "เก่ง",
-    "name": "War* Mon*",
-    "km": 8.95,
-    "approved": 7.93,
-    "pending": 1.02
    }
   ]
  },
