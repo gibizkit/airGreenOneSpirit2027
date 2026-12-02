@@ -138,17 +138,19 @@ function virtualRun(vr) {
   if (ahead) $('gapBox').innerHTML = `🎯 ขอเพิ่มอีก <b>${need.toLocaleString('th-TH')} km</b> แซง ${name(ahead)} ขึ้นอันดับ ${rank(ahead)}`
     + (me.submitted ? ` — ถ้าคนที่ส่งผลแล้ว ${me.submitted} คน วิ่งเพิ่มคนละ ${fmt(need / me.submitted)} km ก็ทัน!` : '');
 
-  const nsList = ns.length
-    ? `<details class="ns-box"><summary>${ns.length} คน</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || mask(p.name))}${p.nick ? ` <span>: ${esc(mask(p.name))}</span>` : ''}</li>`).join('')}</ul></details>`
-    : '<b>ครบแล้ว 🎉</b>';
+  // แถว "ยังไม่ Link Strava": กดแล้วกางรายชื่อเป็นชิปเต็มความกว้างใต้แถว
+  const nsRow = ns.length
+    ? `<li class="ns-row"><details><summary><span>ยังไม่ Link Strava</span><b>${ns.length} คน <i>▾</i></b></summary>
+        <div class="ns-chips">${ns.map(p => `<span class="ns-chip"><b>${esc(p.nick || mask(p.name))}</b>${p.nick ? `<small>${esc(mask(p.name))}</small>` : ''}</span>`).join('')}</div>
+        <p class="ns-tip">💡 Link Strava ในแอป THAIFIT แล้วผลวิ่งจะส่งเข้าเองอัตโนมัติ</p></details></li>`
+    : `<li><span>ยังไม่ Link Strava</span><b>ครบแล้ว 🎉</b></li>`;
+  const row = ([l, v]) => `<li><span>${l}</span>${v}</li>`;
   $('ovMini').innerHTML = [
     ['เฉลี่ยต่อคนที่ส่งผล', `<b>${me.submitted ? fmt(me.total / me.submitted) : '–'} km</b>`],
     ['อนุมัติแล้ว', `<b>${fmt(me.approved)} km</b>`],
     ['รออนุมัติ', `<b>${fmt(me.pending)} km</b>`],
     ['ยังไม่เริ่มวิ่ง', `<b>${me.members - me.submitted} คน</b>`],
-    ['ยังไม่ Link Strava', nsList],
-    ['ยังไม่สมัคร Virtual Run', `<b>${Math.max(0, total - me.members)} คน</b>`],
-  ].map(([l, v]) => `<li><span>${l}</span>${v}</li>`).join('');
+  ].map(row).join('') + nsRow + row(['ยังไม่สมัคร Virtual Run', `<b>${Math.max(0, total - me.members)} คน</b>`]);
   $('bars').innerHTML = ranked.map(t => `<div class="row ${t.key === 'air' ? 'me' : ''}">
     <span class="lbl"><i class="rk">${rank(t)}</i><span>${esc(t.label)}${t.key === 'air' ? `<em class="rank-badge">${rank(t) === 1 ? '🏆 ' : ''}อันดับ ${rank(t)}</em>` : ''}</span></span>
     <div class="track" title="อนุมัติ ${fmt(t.approved)} · รอ ${fmt(t.pending)} km">
@@ -276,13 +278,21 @@ function challenges(C) {
     }
     if (c.type === 'team_ladder') {
       const S = c.steps || [], k = v => v >= 1000 ? v / 1000 + 'K' : v;
+      // สเกล 0 → ขั้นถัดไป (ปลายสเกล = ถ้วยที่จะได้) · ขั้นที่ผ่านแล้วเป็นขีดบนเส้น · หมุดบอกระยะตอนนี้
+      const scale = (c, S) => {
+        const end = c.next, pct = v => Math.min(100, v / end * 100), id = `mission-${end}`;
+        const ticks = S.filter(s => s.km < end).map(s => `<span class="tk" style="left:${pct(s.km)}%"><em>${k(s.km)}</em></span>`).join('');
+        return `<div class="gc-scale"><div class="line"><i style="width:${pct(c.total)}%"></i>${ticks}
+          <span class="cur" style="left:${pct(c.total)}%"><b>${nf(c.total)}</b></span><span class="zero">0</span></div>
+          <div class="goal">${BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : '🏆'}<b>${k(end)}</b><small>km</small></div></div>`;
+      };
       // แสดง Trophy ทีมในการ์ดเลย: ได้แล้ว = สีเต็ม · ขั้นถัดไป = กรอบไฮไลต์ · ที่เหลือ = จาง
       const prev = [...S].reverse().find(s => s.reached), lo = prev ? prev.km : 0;
       const tro = S.map(s => { const id = `mission-${s.km}`, st = s.reached ? 'ok' : s.km === c.next ? 'now' : 'lock';
         const face = BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : `<span>${k(s.km)}</span>`;
         return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b></div>`; }).join('');
       return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km</span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
-        ${c.next ? bar(c.total - lo, c.next - lo) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
+        ${c.next ? scale(c, S) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
     }
     return '';
   }).join('');
