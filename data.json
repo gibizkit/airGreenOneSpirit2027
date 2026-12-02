@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 20:18",
+ "generated": "2026-12-02 20:26",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 19:47 น.",
   "airTotal": 360,
@@ -1067,6 +1067,22 @@
     }
    ]
   },
+  "daily": [
+   {
+    "date": "2026-12-01",
+    "approved": 289.33,
+    "pending": 0.0,
+    "people": 58,
+    "runs": 115
+   },
+   {
+    "date": "2026-12-02",
+    "approved": 39.65,
+    "pending": 143.28,
+    "people": 52,
+    "runs": 103
+   }
+  ],
   "items": [
    {
     "id": "first-step",

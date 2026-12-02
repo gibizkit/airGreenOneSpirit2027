@@ -237,7 +237,54 @@ function myBadges(MINE) {
   q.oninput();
 }
 
+// ===== กราฟแท่งระยะรวมรายวัน (เลื่อนซ้าย–ขวาได้ เปิดมาเห็นวันล่าสุด) =====
+function dailyChart(D) {
+  const box = $('dly'), tip = $('dlyTip');
+  if (!D || !D.length) { box.closest('.dly-card').hidden = true; return; }
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+  const max = Math.max(1, ...D.map(d => d.approved + d.pending));
+  const top = Math.ceil(max / 50) * 50;   // ปัดขึ้นให้สเกลดูกลม
+  const fmtD = (s, o) => bkkDate(s).toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', ...o });
+  box.innerHTML = D.map((d, i) => {
+    const t = d.approved + d.pending, h = v => (v / top * 100).toFixed(2) + '%';
+    return `<div class="dc ${d.date === today ? 'today' : ''}" role="listitem" tabindex="0" data-i="${i}"
+        aria-label="${fmtD(d.date, { day: 'numeric', month: 'short' })} ${nf(t)} km">
+      <span class="v">${t ? nf(t) : ''}</span>
+      <div class="col">${d.pending ? `<i class="pd" style="height:${h(d.pending)}"></i>` : ''}${d.approved ? `<i class="ap" style="height:${h(d.approved)}"></i>` : ''}</div>
+      <span class="d">${d.date === today ? 'วันนี้' : fmtD(d.date, { weekday: 'short' })}</span>
+      <span class="d2">${fmtD(d.date, { day: 'numeric', month: 'short' })}</span></div>`;
+  }).join('');
+  const showTip = el => {
+    const d = D[el.dataset.i], t = d.approved + d.pending;
+    tip.innerHTML = `<b>${fmtD(d.date, { weekday: 'long', day: 'numeric', month: 'short' })}</b>
+      <div>รวม <b>${fmt(t)} km</b></div><div><i class="ap"></i>อนุมัติแล้ว ${fmt(d.approved)}</div>
+      <div><i class="pd"></i>รออนุมัติ ${fmt(d.pending)}</div><div class="m">${d.people} คน · ${d.runs} ครั้ง</div>`;
+    tip.hidden = false;
+    const wrap = box.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left - wrap.left + r.width / 2 - tip.offsetWidth / 2, 0), wrap.width - tip.offsetWidth);
+    tip.style.left = x + 'px';
+  };
+  box.querySelectorAll('.dc').forEach(el => {
+    el.addEventListener('mouseenter', () => showTip(el)); el.addEventListener('focus', () => showTip(el));
+    el.addEventListener('click', () => showTip(el));
+    el.addEventListener('mouseleave', () => { tip.hidden = true; }); el.addEventListener('blur', () => { tip.hidden = true; });
+  });
+  box.addEventListener('scroll', () => { tip.hidden = true; nav(); }, { passive: true });
+  const step = () => box.clientWidth * 0.8;
+  $('dlyPrev').onclick = () => box.scrollBy({ left: -step(), behavior: 'smooth' });
+  $('dlyNext').onclick = () => box.scrollBy({ left: step(), behavior: 'smooth' });
+  const nav = () => {
+    const over = box.scrollWidth > box.clientWidth + 2;
+    $('dlyPrev').hidden = $('dlyNext').hidden = !over;
+    $('dlyPrev').disabled = box.scrollLeft <= 2;
+    $('dlyNext').disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 2;
+  };
+  box.scrollLeft = box.scrollWidth;   // เปิดมาเห็นวันล่าสุด
+  nav();
+}
+
 function challenges(C) {
+  dailyChart(C.daily);
   const I = C.items || [], by = t => I.find(c => c.type === t) || {};
   const st = c => c.status === 'live' ? ['live', 'กำลังดำเนินการ'] : c.status === 'soon' ? ['soon', `เริ่ม ${c.when.split(' – ')[0]}`] : ['done', 'จบแล้ว'];
   const bar = (v, goal) => `<div class="gc-bar"><i style="width:${Math.min(100, goal ? v / goal * 100 : 0)}%"></i></div>`;

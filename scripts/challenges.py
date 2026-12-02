@@ -284,7 +284,33 @@ def build(config, people, snaps, now, runs=None):
     return {"asOf": snaps[-1]["at"] if snaps else None,
             "trackingSince": snaps[0]["at"] if snaps else None,
             "today": new_today(H, people),
+            "daily": daily_km(H, config),
             "items": items, "feed": feed[:100]}
+
+
+def daily_km(H, config):
+    """ระยะรวมทีม Air รายวัน ตามวันที่วิ่งจริง (อนุมัติแล้ว / รออนุมัติ) · ไม่นับที่ถูกปฏิเสธ"""
+    if H.runs is None:
+        return []
+    first = min(day(c["start"]) for c in config["challenges"])
+    days = {}
+    for key, runs in H.runs.items():
+        for kmv, at, st in runs:
+            d = days.setdefault(at[:10], {"approved": 0.0, "pending": 0.0, "people": set(), "runs": 0})
+            d["approved" if st == "approved" else "pending"] += kmv
+            d["people"].add(key)
+            d["runs"] += 1
+    if not days:
+        return []
+    last = max(datetime.strptime(k, "%Y-%m-%d") for k in days)
+    out, t = [], first
+    while t <= last:
+        k = t.strftime("%Y-%m-%d")
+        d = days.get(k, {"approved": 0.0, "pending": 0.0, "people": set(), "runs": 0})
+        out.append({"date": k, "approved": round(d["approved"], 2), "pending": round(d["pending"], 2),
+                    "people": len(d["people"]), "runs": d["runs"]})
+        t += timedelta(days=1)
+    return out
 
 
 def new_today(H, P):
