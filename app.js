@@ -429,7 +429,7 @@ function challenges(C) {
     cheer.innerHTML = `<div class="gc-conf"></div><div class="big">🎉</div><div>
       <b>ยินดีต้อนรับ! วันนี้มี ${P.length} คนเริ่มส่งผลครั้งแรก</b>
       <p>นับจากรอบสุดท้ายของเมื่อวาน (${thWhen(T.since)}) ถึง ${thWhen(T.asOf)} · ขอบคุณที่มาช่วยทีมเขียวนะ 💚</p>
-      <div class="gc-names">${P.slice(0, 24).map(p => `<span class="gc-chip">💚 ${esc(pname(p))}</span>`).join('')}${P.length > 24 ? `<span class="gc-chip">+${P.length - 24} คน</span>` : ''}</div></div>`;
+      <div class="gc-names">${P.map(p => `<span class="gc-chip">💚 ${esc(pname(p))}</span>`).join('')}</div></div>`;
     const col = ['#8ccfa5', '#2f7f52', '#e9b949', '#f2a99e', '#a3cdf0'], cf = cheer.querySelector('.gc-conf');
     for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${col[i % 5]};animation-delay:${Math.random() * 3}s`; cf.appendChild(e); }
     cheer.hidden = false;
