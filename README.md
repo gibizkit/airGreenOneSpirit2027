@@ -25,6 +25,14 @@ cd scripts && python3 export_static.py
 แล้วคัดลอก `../private/air_static.json` (นอก repo) ไปใส่ secret `AIR_STATIC_JSON`
 ที่ Settings → Secrets and variables → Actions
 
+### อัปเดตไฟล์ Excel (รันเองในเครื่อง)
+
+```bash
+python3 scripts/update_excel.py
+```
+
+ดึง thai.fit แล้วอัปเดต `../Air_VirtualRun_ThaiFit.xlsx` (backup ไว้ที่ `../backups/` ก่อนทุกครั้ง) ต้องปิด Excel ก่อนรัน
+
 ### สร้างจาก Excel (แบบเดิม)
 
 ```bash

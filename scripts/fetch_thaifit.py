@@ -6,7 +6,7 @@
 
 ผลลัพธ์ (ไม่มีอีเมล/รหัสพนักงาน — มีแค่ข้อมูลที่ thai.fit เปิดสาธารณะอยู่แล้ว):
   {"fetched": "<ISO UTC>",
-   "people": [{"ticket", "team": "Air|Aqua|Earth|Fire", "name", "strava": bool, "completed": bool,
+   "people": [{"ticket", "team": "Air|Aqua|Earth|Fire", "name", "strava": bool, "stravaName", "completed": bool,
                "approved": km, "pending": km, "runs": [[km, "<ISO UTC>", status], ...]  (เฉพาะทีม Air)}]}
 ถ้าดึงไม่ครบทุก ticket จะไม่เขียนไฟล์ และจบด้วย exit code 1
 """
@@ -76,8 +76,11 @@ def main(dest):
         team = team_of(team_name.get((u.get("team") or {}).get("_id"), ""))
         if not team:
             continue
+        sv = u.get("strava") or {}
         people.append({"ticket": str(u["ticketNo"]), "team": team, "name": str(u.get("name") or "").strip(),  # ห้าม normalize ช่องว่าง — เป็น key ของ snapshot เดิม
-                       "strava": bool(u.get("strava")), "completed": bool((u.get("activity") or {}).get("completed"))})
+                       "strava": bool(u.get("strava")),
+                       "stravaName": " ".join(str(sv.get(k) or "").strip() for k in ("firstName", "lastName")).strip(),
+                       "completed": bool((u.get("activity") or {}).get("completed"))})
     if not people:
         sys.exit("ranking ว่างเปล่า — ไม่เขียนไฟล์")
 
