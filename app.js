@@ -164,7 +164,8 @@ const pname = p => p.nick || mask(p.name);
 const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
 
 // รูปเหรียญจริง (assets/badges/<id>.webp) · ใส่ id ที่มีไฟล์แล้วลงในนี้ ที่เหลือใช้เหรียญวาดด้วย CSS
-const BADGE_IMG = new Set(['first-step', 'first-5k', 'first-10k', 'first-half', 'two-km', 'weekend-warrior']);
+const BADGE_IMG = new Set(['first-step', 'first-5k', 'first-10k', 'first-half', 'two-km', 'weekend-warrior',
+  'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000']);
 
 // หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
 const distFace = l => `<span class="gc-num">${l.km >= 21 ? '21.1' : l.km + 'K'}</span><span class="gc-unit">${l.km >= 21 ? 'HALF' : 'RUN'}</span>`;
