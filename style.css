@@ -319,3 +319,19 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-medal.locked.m1,.gc-medal.locked.m2,.gc-medal.locked.m3,.gc-medal.locked.m4,.gc-medal.locked.m5{filter:grayscale(.45);opacity:.45;border-style:dashed}
 .gc-medal.sm{width:44px;height:44px;margin:0;border-width:3px;display:inline-flex}
 .gc-medal.sm .gc-num{font-size:15px}.gc-medal.sm .gc-unit,.gc-medal.sm .gc-stars{display:none}
+/* เหรียญวิ่งรวดเดียว 5K / 10K / Half · เป็นเหรียญส่วนตัว ใช้สีโทนสด แยกจากเหรียญทีม Mission */
+.gc-medal.d1,.gc-medal.d2,.gc-medal.d3{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border-width:4px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);border-radius:22px;box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.15)}
+.gc-medal.d1{background:linear-gradient(150deg,#7ee0d6,#2aa79c 60%,#1b7d75);border-color:#16665f}
+.gc-medal.d2{background:linear-gradient(150deg,#ffc58a,#f0862f 60%,#c8611a);border-color:#a54f14}
+.gc-medal.d3{background:linear-gradient(150deg,#ff9fc0,#d9467a 55%,#8e2f9e);border-color:#6f2380}
+.gc-medal.d3 .gc-num{font-size:21px}
+.gc-medal.locked.d1,.gc-medal.locked.d2,.gc-medal.locked.d3{filter:grayscale(.45);opacity:.45;border-style:dashed}
+.gc-medal.sm.d1,.gc-medal.sm.d2,.gc-medal.sm.d3{border-radius:13px}
+.gc-medal.sm.d3 .gc-num{font-size:12px}
+.gc-dists{display:flex;flex-direction:column;gap:8px}
+.gc-dist{display:flex;align-items:center;gap:10px}
+.gc-dist > span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.gc-dist b{font-size:14px;color:var(--deep);line-height:1.2}
+.gc-dist small{font-size:12px;color:var(--muted)}
+.gc-dist em{font-style:normal;font-weight:600;color:var(--strong);font-size:14px;white-space:nowrap}

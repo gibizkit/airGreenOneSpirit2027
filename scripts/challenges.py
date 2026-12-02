@@ -187,7 +187,33 @@ def team_ladder(c, H, P, now, grace):
     return {"status": status(now, start, end + grace), "total": total, "steps": steps, "next": nxt}, feed
 
 
-TYPES = {"first_km": first_km, "per_person_km": per_person_km,
+def single_run(c, H, P, now, grace):
+    """เหรียญวิ่งรวดเดียว: มีกิจกรรมครั้งเดียวที่ระยะ ≥ เป้า (ใช้ข้อมูลแต่ละครั้งที่วิ่งจาก air_runs.json)"""
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    R = H.runs
+    out = {"status": status(now, start, end + grace), "levels": [], "hasData": R is not None,
+           "runsAt": (H.runs_at if R is not None else None)}
+    feed = []
+    for lv in c["levels"]:
+        got = []
+        for p in P:
+            hit = next((r for r in (R or {}).get(p["key"], []) if r[0] >= lv["km"] - EPS), None)
+            if hit:
+                best = max(r[0] for r in R[p["key"]])
+                got.append((hit[1], p, best))
+        got.sort(key=lambda g: g[0])
+        by_day = {}
+        for at, p, best in got:
+            by_day.setdefault(at[:10], []).append((at, p))
+        for d, L in by_day.items():
+            feed.append({"at": max(a for a, _ in L), "icon": lv["icon"], "kind": lv["id"],
+                         "people": [who(p) for _, p in L], "text": f"วิ่งรวดเดียวครบ {lv['label']} เป็นครั้งแรก!"})
+        out["levels"].append({**lv, "done": len(got),
+                              "winners": [dict(who(p), km=best, at=at) for at, p, best in got]})
+    return out, feed
+
+
+TYPES = {"single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
          "weekend_team_km": weekend_team_km, "team_ladder": team_ladder}
 
 
@@ -195,9 +221,11 @@ def day(s):
     return datetime.strptime(s, "%Y-%m-%d")
 
 
-def build(config, people, snaps, now):
+def build(config, people, snaps, now, runs=None):
     """people = [{key, nick, name, km}] ของทีม Air ณ ตอนนี้ · snaps = รายการ snapshot ทั้งหมด"""
     H = Hist(snaps)
+    H.runs = runs["runs"] if runs else None
+    H.runs_at = runs.get("fetched") if runs else None
     grace = timedelta(hours=config.get("graceHours", 12))
     items, feed = [], []
     for c in config["challenges"]:
@@ -209,4 +237,4 @@ def build(config, people, snaps, now):
     feed.sort(key=lambda e: e["at"], reverse=True)
     return {"asOf": snaps[-1]["at"] if snaps else None,
             "trackingSince": snaps[0]["at"] if snaps else None,
-            "items": items, "feed": feed[:15]}
+            "items": items, "feed": feed[:20]}

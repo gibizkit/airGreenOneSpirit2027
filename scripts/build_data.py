@@ -142,7 +142,9 @@ def green_challenges(updated):
     at = ch.parse_updated(updated) or datetime.now()
     snaps = ch.record_snapshot(SNAP_FILE, at.strftime(ch.FMT), {p["key"]: p["km"] for p in people})
     config = json.loads(CHALLENGE_FILE.read_text(encoding="utf-8"))
-    return ch.build(config, people, snaps, datetime.now())
+    runs_file = ROOT / "snapshots" / "air_runs.json"   # แต่ละครั้งที่วิ่ง (scripts/save_runs.py)
+    runs = json.loads(runs_file.read_text(encoding="utf-8")) if runs_file.exists() else None
+    return ch.build(config, people, snaps, datetime.now(), runs)
 
 
 def people_lookup(wb):

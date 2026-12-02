@@ -143,6 +143,9 @@ const daysTo = s => Math.max(1, Math.ceil((bkkDate(s) - new Date()) / 864e5));
 const pname = p => p.nick || mask(p.name);
 const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
 
+// หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
+const distFace = l => `<span class="gc-num">${l.km >= 21 ? '21.1' : l.km + 'K'}</span><span class="gc-unit">${l.km >= 21 ? 'HALF' : 'RUN'}</span>`;
+
 function challenges(C) {
   const I = C.items || [], by = t => I.find(c => c.type === t) || {};
   const st = c => c.status === 'live' ? ['live', 'กำลังดำเนินการ'] : c.status === 'soon' ? ['soon', `เริ่ม ${c.when.split(' – ')[0]}`] : ['done', 'จบแล้ว'];
@@ -170,6 +173,13 @@ function challenges(C) {
       return card(c, `<div class="gc-nums"><span><b>${c.stars}</b> / ${c.starsForBadge} ดาว</span><span>เป้า ${c.teamKm} km / สุดสัปดาห์</span></div>
         <div class="gc-wk">${cells}</div><div class="gc-cta">🌀 ทีมเก็บครบ ${c.teamKm} km = ได้ 1 ดาวพายุ · ครบ ${c.starsForBadge} ดาว = เหรียญ Cyclone Star</div>`, chip);
     }
+    if (c.type === 'single_run') {
+      const L = c.levels || [];
+      const rows = L.map((l, i) => `<div class="gc-dist"><span class="gc-medal sm d${i + 1} ${l.done ? '' : 'locked'}">${distFace(l)}</span>
+        <span><b>${esc(l.title)}</b><small>วิ่งรวดเดียว ≥ ${l.km} km</small></span><em>${l.done} คน</em></div>`).join('');
+      const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับทุกครั้งที่วิ่งตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บเหรียญไว้ตลอด';
+      return card(c, `<div class="gc-dists">${rows}</div><div class="gc-cta">${cta}</div>`);
+    }
     if (c.type === 'team_ladder') {
       const S = c.steps || [], k = v => v >= 1000 ? v / 1000 + 'K' : v;
       const lad = S.map(s => `<div class="lv ${s.reached ? 'ok' : s.km === c.next ? 'now' : ''}"><span class="dot">${s.reached ? '✓' : ''}</span>${k(s.km)}</div>`).join('');
@@ -190,6 +200,9 @@ function challenges(C) {
     <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div><span class="gc-see">${team ? 'ดูสถานะ' : 'ดูรายชื่อ'} ›</span></button>`; };
   const B = [];
   if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done, people: fs.winners || [] }));
+  const sr = by('single_run');
+  (sr.levels || []).forEach((l, i) => B.push(medal(distFace(l), l.title, `วิ่งรวดเดียว ≥ ${l.km} km`, sr.hasData ? `${l.done} คนได้แล้ว` : 'รอข้อมูล',
+    { locked: !l.done, tier: `d${i + 1}`, people: l.winners || [], note: sr.hasData ? `วิ่งครั้งเดียวให้ได้ ${l.km} km ขึ้นไป ชื่อจะขึ้นที่นี่` : 'รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' })));
   if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`,
     { locked: !tk.done, people: tk.winners || [], note: tk.status === 'soon' ? `ชาเลนจ์เริ่ม ${tk.when.split(' – ')[0]} · วิ่งครบ ${tk.km} กม. ในช่วงนี้ชื่อจะขึ้นที่นี่` : '' }));
   if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`,
@@ -212,7 +225,7 @@ function challenges(C) {
     if (open) { who.hidden = true; return; }
     btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
     const P = w.people || [];
-    const sub = p => p.weekends ? `${p.weekends} สุดสัปดาห์ · ${nf(p.km)} km` : `${fmt(p.km)} km`;
+    const sub = p => p.weekends ? `${p.weekends} สุดสัปดาห์ · ${nf(p.km)} km` : p.at ? `ไกลสุด ${fmt(p.km)} km · ได้ ${thWhen(p.at)}` : `${fmt(p.km)} km`;
     const body = w.team ? `<p class="gc-who-note">${esc(w.note).replace(/\n/g, '<br>')}</p>`
       : P.length ? `<div class="gc-who-tools"><input type="search" placeholder="ค้นหาชื่อ…" aria-label="ค้นหาชื่อ"></div>
         <div class="ppl">${P.map(p => person({ ...p, role: sub(p) })).join('')}</div>`

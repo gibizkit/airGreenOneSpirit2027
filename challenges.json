@@ -18,6 +18,15 @@
    "badge": {"icon": "🌪️", "label": "Weekend Warrior", "rule": "วิ่งช่วงวันหยุด ≥ 3 สุดสัปดาห์"},
    "teamBadge": {"icon": "🌀", "label": "Cyclone Star", "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"}},
 
+  {"id": "first-distance", "icon": "🏅", "title": "My First 5K · 10K · Half", "type": "single_run",
+   "desc": "วิ่งรวดเดียวให้ถึงระยะ ครั้งแรกในกิจกรรมนี้ รับเหรียญประจำตัว",
+   "start": "2026-12-01", "end": "2027-01-12",
+   "levels": [
+    {"id": "first-5k", "km": 5, "label": "5K", "icon": "👟", "title": "My First 5K"},
+    {"id": "first-10k", "km": 10, "label": "10K", "icon": "⚡", "title": "My First 10K"},
+    {"id": "first-half", "km": 21.1, "label": "Half (21.1 km)", "icon": "👑", "title": "My First Half"}
+   ]},
+
   {"id": "mission", "icon": "🎯", "title": "Mission 100 KM", "type": "team_ladder",
    "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
    "start": "2026-12-01", "end": "2027-01-12", "steps": [100, 250, 500, 1000, 2000],
