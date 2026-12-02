@@ -164,7 +164,7 @@ const pname = p => p.nick || mask(p.name);
 const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
 
 // รูปเหรียญจริง (assets/badges/<id>.webp) · ใส่ id ที่มีไฟล์แล้วลงในนี้ ที่เหลือใช้เหรียญวาดด้วย CSS
-const BADGE_IMG = new Set(['first-step', 'first-5k', 'first-10k', 'first-half', 'two-km', 'weekend-warrior',
+const BADGE_IMG = new Set(['first-step', 'first-5k', 'first-10k', 'first-half', 'two-km',
   'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000']);
 
 // หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
@@ -195,7 +195,8 @@ function challenges(C) {
       const cells = W.map(w => `<div class="${w.star ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : nf(w.km) + ' km'}">
         <b>${w.star ? '⭐ ' : ''}${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · ${nf(w.km)}` : ''}</div>`).join('');
       return card(c, `<div class="gc-nums"><span><b>${c.stars}</b> / ${c.starsForBadge} ดาว</span><span>เป้า ${c.teamKm} km / สุดสัปดาห์</span></div>
-        <div class="gc-wk">${cells}</div><div class="gc-cta">🌀 ทีมเก็บครบ ${c.teamKm} km = ได้ 1 ดาวพายุ · ครบ ${c.starsForBadge} ดาว = เหรียญ Cyclone Star</div>`, chip);
+        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ <b>ส่วนตัว:</b> เดิน/วิ่งครั้งเดียว ≥ ${c.runKm} km ในเสาร์–อาทิตย์ไหน รับเหรียญประจำสุดสัปดาห์นั้น (มี ${W.length} เหรียญ)<br>
+          🌀 <b>ทีม:</b> รวมกันครบ ${c.teamKm} km = 1 ดาวพายุ · ครบ ${c.starsForBadge} ดาว = เหรียญ Cyclone Star</div>`, chip);
     }
     if (c.type === 'single_run') {
       const L = c.levels || [];
@@ -233,8 +234,12 @@ function challenges(C) {
     { id: l.id, locked: !l.done, tier: `d${i + 1}`, people: l.winners || [], note: sr.hasData ? `วิ่งครั้งเดียวให้ได้ ${l.km} km ขึ้นไป ชื่อจะขึ้นที่นี่` : 'รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' })));
   if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`,
     { id: 'two-km', locked: !tk.done, people: tk.winners || [], note: tk.status === 'soon' ? `ชาเลนจ์เริ่ม ${tk.when.split(' – ')[0]} · วิ่งครบ ${tk.km} กม. ในช่วงนี้ชื่อจะขึ้นที่นี่` : '' }));
-  if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`,
-    { id: 'weekend-warrior', locked: !wk.warriors, people: wk.winners || [], note: `วิ่งช่วงเสาร์–อาทิตย์ให้ได้ ${wk.personalWeekends} สุดสัปดาห์ขึ้นไป ชื่อจะขึ้นที่นี่` }));
+  // Cyclone Weekend ส่วนตัว: 1 เหรียญต่อสุดสัปดาห์ (เดิน/วิ่งครั้งเดียว ≥ runKm ในเสาร์–อาทิตย์นั้น)
+  (wk.weekends || []).forEach(w => B.push(medal(`<span class="gc-num">#${w.n}</span><span class="gc-unit">${esc(w.label)}</span>`,
+    `Weekend #${w.n}`, `${w.label} · ครั้งเดียว ≥ ${wk.runKm} km`,
+    w.status === 'soon' ? `เปิด ส. ${esc(w.label)}` : `${w.winners.length} คนได้แล้ว`,
+    { id: w.id, tier: `w${w.n}`, locked: !w.winners.length, people: w.winners,
+      note: w.status === 'soon' ? `เสาร์–อาทิตย์ ${w.label} เดินหรือวิ่งครั้งเดียวให้ได้ ${wk.runKm} km ขึ้นไป ชื่อจะขึ้นที่นี่` : `ยังไม่มีใครเดิน/วิ่งครั้งเดียวครบ ${wk.runKm} km ในสุดสัปดาห์นี้` })));
   if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`,
     { id: 'cyclone-star', team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
   // เหรียญ Mission: ตัวเลขบนเหรียญ + สีตามระดับ (ทองแดง → เงิน → ทอง → มรกต → เพชร) + ดาวตามขั้น

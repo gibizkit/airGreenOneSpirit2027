@@ -129,23 +129,36 @@ def per_person_km(c, H, P, now, grace):
 def weekend_team_km(c, H, P, now, grace):
     first, last_day = day(c["start"]), day(c["end"])
     sat = first + timedelta(days=(5 - first.weekday()) % 7)
-    weeks, feed, per_person, wk_km = [], [], {p["key"]: 0 for p in P}, {p["key"]: 0.0 for p in P}
+    weeks, feed = [], []
     board = None
+    run_km = c.get("runKm", 5)
     while sat <= last_day:
         start, end = sat, sat + timedelta(days=2)
         cutoff = end + grace
-        w = {"label": f"{sat.day}–{(sat + timedelta(days=1)).day} {TH_MON_S[(sat + timedelta(days=1)).month]}",
+        n = len(weeks) + 1
+        w = {"n": n, "id": f"weekend-{n}",
+             "label": f"{sat.day}–{(sat + timedelta(days=1)).day} {TH_MON_S[(sat + timedelta(days=1)).month]}",
              "start": sat.strftime("%Y-%m-%d"), "status": status(now, start, cutoff), "km": 0.0, "star": False}
+        # เหรียญส่วนตัวประจำสุดสัปดาห์: เดิน/วิ่งครั้งเดียว ≥ run_km โดยวันที่วิ่งจริงอยู่ในเสาร์–อาทิตย์นั้น
+        a, b = start.strftime(FMT), end.strftime(FMT)
+        got = []
+        for p in P:
+            hit = next((r for r in (H.runs or {}).get(p["key"], []) if a <= r[1] < b and r[0] >= run_km - EPS), None)
+            if hit:
+                best = max(r[0] for r in H.runs[p["key"]] if a <= r[1] < b)
+                got.append((hit[1], p, best))
+        got.sort(key=lambda g: g[0])
+        w["winners"] = [dict(who(p), km=best, at=at) for at, p, best in got]
+        for dday in sorted({at[:10] for at, _, _ in got}):
+            L = [(at, p) for at, p, _ in got if at[:10] == dday]
+            feed.append({"at": max(x for x, _ in L), "icon": "🌪️", "kind": w["id"], "people": [who(p) for _, p in L],
+                         "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับเหรียญ Cyclone Weekend #{n}!"})
         if w["status"] != "soon":
             base, last, partial = H.window(start, cutoff)
             if base is not None:
                 d = {p["key"]: km(last, p["key"]) - km(base, p["key"]) for p in P}
                 w["km"] = round(sum(v for v in d.values() if v > 0), 2)
                 w["partial"] = partial
-                for k, v in d.items():
-                    if v > EPS:
-                        per_person[k] += 1
-                        wk_km[k] += v
                 if w["km"] >= c["teamKm"] - EPS:
                     w["star"] = True
                     hit = next((s for s in H.between(base["t"], cutoff)
@@ -163,11 +176,7 @@ def weekend_team_km(c, H, P, now, grace):
     nxt = next((w for w in weeks if w["status"] in ("live", "soon")), None)
     return {"status": "soon" if now < first else "live" if nxt else "done",
             "teamKm": c["teamKm"], "weekends": weeks, "stars": sum(w["star"] for w in weeks),
-            "starsForBadge": c["starsForBadge"], "personalWeekends": c["personalWeekends"],
-            "warriors": sum(1 for v in per_person.values() if v >= c["personalWeekends"]),
-            "winners": [dict(who(p), weekends=per_person[p["key"]], km=round(wk_km[p["key"]], 2))
-                        for p in sorted(P, key=lambda p: (-per_person[p["key"]], -wk_km[p["key"]]))
-                        if per_person[p["key"]] >= c["personalWeekends"]],
+            "starsForBadge": c["starsForBadge"], "runKm": run_km, "hasRuns": H.runs is not None,
             "board": board}, feed
 
 

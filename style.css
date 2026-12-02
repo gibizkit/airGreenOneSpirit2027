@@ -419,3 +419,15 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 }
 /* การ์ด Challenge 5 ใบ: แถวบน 3 ใบ แถวล่าง 2 ใบ */
 @media(min-width:900px){#chal .gc-grid{grid-template-columns:repeat(6,1fr)}#chal .gc-card{grid-column:span 2}#chal .gc-card:nth-child(n+4){grid-column:span 3}}
+/* เหรียญ Cyclone Weekend ส่วนตัว #1–#6 (ใช้จนกว่าจะมีรูปจริง) */
+.gc-medal.w1,.gc-medal.w2,.gc-medal.w3,.gc-medal.w4,.gc-medal.w5,.gc-medal.w6{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  border-width:4px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.15)}
+.gc-medal[class*=" w"] .gc-unit{font-size:9px;letter-spacing:0;margin-top:3px;font-weight:600}
+.gc-medal.w1{background:radial-gradient(circle at 35% 28%,#c9f5d8,#4fc27d 60%,#2f8f57);border-color:#1f6b40}
+.gc-medal.w2{background:radial-gradient(circle at 35% 28%,#d6f0ff,#5fb4e8 60%,#2f7fb8);border-color:#215f8c}
+.gc-medal.w3{background:radial-gradient(circle at 35% 28%,#ffe0c4,#f39252 60%,#d1603a);border-color:#9c4224}
+.gc-medal.w4{background:radial-gradient(circle at 35% 28%,#ffd6d6,#d9474f 60%,#a52a33);border-color:#2f6b45}
+.gc-medal.w5{background:radial-gradient(circle at 35% 28%,#efe0ff,#8e62d9 60%,#5b3aa6);border-color:#c99522}
+.gc-medal.w6{background:radial-gradient(circle at 35% 28%,#fff3c4,#e2b23f 55%,#2a9d68);border-color:#1b6b47}
+.gc-medal.locked[class*=" w"]{filter:grayscale(.45);opacity:.45;border-style:dashed}
+.gc-medal.sm[class*=" w"] .gc-unit{display:none}

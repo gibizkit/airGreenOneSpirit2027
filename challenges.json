@@ -14,8 +14,8 @@
 
   {"id": "weekend", "icon": "🌪️", "title": "Cyclone Weekend", "type": "weekend_team_km",
    "desc": "รวมพลังเก็บระยะช่วงเสาร์–อาทิตย์",
-   "start": "2026-12-05", "end": "2027-01-10", "teamKm": 80, "starsForBadge": 4, "personalWeekends": 3,
-   "badge": {"icon": "🌪️", "label": "Weekend Warrior", "rule": "วิ่งช่วงวันหยุด ≥ 3 สุดสัปดาห์"},
+   "start": "2026-12-05", "end": "2027-01-10", "teamKm": 80, "starsForBadge": 4, "runKm": 5,
+   "badge": {"icon": "🌪️", "label": "Cyclone Weekend", "rule": "เดิน/วิ่งครั้งเดียว ≥ 5 km ในเสาร์–อาทิตย์นั้น"},
    "teamBadge": {"icon": "🌀", "label": "Cyclone Star", "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"}},
 
   {"id": "first-distance", "icon": "🏅", "title": "My First 5K · 10K · Half", "type": "single_run",
