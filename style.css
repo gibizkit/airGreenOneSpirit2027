@@ -481,3 +481,5 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-more{display:block;margin:12px auto 0;font:inherit;font-size:14px;color:var(--strong);background:#fff;border:1px solid var(--accent);border-radius:99px;padding:6px 18px;cursor:pointer}
 .gc-more:hover{background:var(--accent-soft)}
 .gc-more[hidden]{display:none}
+.up-badge{float:right;width:72px;height:72px;object-fit:contain;margin:0 0 6px 10px}
+.up-card .up-date b{font-size:clamp(18px,4vw,26px)}

@@ -18,6 +18,25 @@ const UPCOMING = [
     link: JOIN_URL, linkText: 'เข้าห้องทีมเขียว' },
 ];
 
+// กิจกรรมวิ่งสุดสัปดาห์ (Cyclone Weekend) สร้างให้เองทุกเสาร์–อาทิตย์ในช่วง Virtual Run
+// โชว์ล่วงหน้าตั้งแต่วันจันทร์ก่อนสุดสัปดาห์นั้น (WEEKEND_LEAD_DAYS วันก่อนเสาร์) และซ่อนเองหลังอาทิตย์ 23:59
+const WEEKEND_FIRST = '2026-12-05', WEEKEND_LAST = '2027-01-10', WEEKEND_KM = 5, WEEKEND_LEAD_DAYS = 5;
+function weekendEvents() {
+  const out = [], d = new Date(WEEKEND_FIRST + 'T00:00:00+07:00'), last = new Date(WEEKEND_LAST + 'T23:59:59+07:00');
+  for (let n = 1; d <= last; n++, d.setTime(d.getTime() + 7 * 864e5)) {
+    const sat = new Date(d), sun = new Date(d.getTime() + 864e5);
+    const day = x => x.toLocaleDateString('th-TH', { day: 'numeric', timeZone: 'Asia/Bangkok' });
+    const mo = sun.toLocaleDateString('th-TH', { month: 'short', timeZone: 'Asia/Bangkok' });
+    out.push({ start: sat.toISOString(), end: new Date(sun.getTime() + 864e5 - 1000).toISOString(),
+      show: new Date(sat.getTime() - WEEKEND_LEAD_DAYS * 864e5).toISOString(),
+      dateBox: ['ส.–อา.', `${day(sat)}–${day(sun)}`, mo], icon: '🌪️',
+      title: `Cyclone Weekend #${n}`, when: `เสาร์–อาทิตย์ ${day(sat)}–${day(sun)} ${mo} · เวลาไหนก็ได้`,
+      detail: `เดินหรือวิ่ง "ครั้งเดียว" ให้ถึง ${WEEKEND_KM} km ในวันหยุดนี้ รับ Batch Weekend #${n} 🌪️ ชวนเพื่อนไปด้วยกันได้นะ`,
+      img: `weekend-${n}`, link: '#badge', linkText: `ดู Batch Weekend #${n}` });
+  }
+  return out;
+}
+
 const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
 
 // ตารางวันแข่ง · key ตรงกับ athletes ใน data.json
@@ -52,26 +71,29 @@ const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '
 
 function upcoming() {
   const now = new Date(), bkk = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  const L = UPCOMING.filter(e => new Date(e.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start));
+  const L = [...UPCOMING, ...weekendEvents()]
+    .filter(e => new Date(e.end) > now && (!e.show || new Date(e.show) <= now))
+    .sort((a, b) => new Date(a.start) - new Date(b.start));
   $('upEmpty').hidden = !!L.length;
   if (!L.length) { $('upList').innerHTML = ''; return; }
   const tmr = new Date(now.getTime() + 864e5);
   $('upList').innerHTML = L.map(e => {
     const s = new Date(e.start), live = s <= now;
     const tag = live ? ['ตอนนี้', 'live'] : bkk(s) === bkk(now) ? ['วันนี้', 'today'] : bkk(s) === bkk(tmr) ? ['พรุ่งนี้', ''] : ['เร็วๆ นี้', ''];
-    const day = s.toLocaleDateString('th-TH', { weekday: 'short', timeZone: 'Asia/Bangkok' });
-    const dt = s.toLocaleDateString('th-TH', { day: 'numeric', timeZone: 'Asia/Bangkok' });
-    const mo = s.toLocaleDateString('th-TH', { month: 'short', timeZone: 'Asia/Bangkok' });
+    const [day, dt, mo] = e.dateBox || [s.toLocaleDateString('th-TH', { weekday: 'short', timeZone: 'Asia/Bangkok' }),
+      s.toLocaleDateString('th-TH', { day: 'numeric', timeZone: 'Asia/Bangkok' }), s.toLocaleDateString('th-TH', { month: 'short', timeZone: 'Asia/Bangkok' })];
     return `<article class="card up-card">
       <div class="up-date"><small>${esc(day)}</small><b>${esc(dt)}</b><small>${esc(mo)}</small></div>
       <div class="up-body">
+        ${e.img && BADGE_IMG.has(e.img) ? `<img class="up-badge" src="assets/badges/${e.img}.webp?v=${BADGE_V}" alt="">` : ''}
         <span class="up-tag ${tag[1]}">${tag[0]}</span>
         <h3>${e.icon} ${esc(e.title)}</h3>
         <div class="up-when">🕕 ${esc(e.when)}</div>
         ${e.place ? `<div class="up-when">📍 ${esc(e.place)}</div>` : ''}
         <p>${esc(e.detail)}</p>
         ${e.dress ? `<div class="up-dress">${esc(e.dress)}</div>` : ''}
-        ${e.link ? `<a class="btn-ghost up-btn" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkText)} ↗</a>` : ''}
+        ${e.link ? (e.link.startsWith('#') ? `<a class="btn-ghost up-btn" href="${esc(e.link)}">${esc(e.linkText)} ›</a>`
+          : `<a class="btn-ghost up-btn" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkText)} ↗</a>`) : ''}
       </div></article>`;
   }).join('');
 }
