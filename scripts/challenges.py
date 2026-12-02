@@ -283,4 +283,20 @@ def build(config, people, snaps, now, runs=None):
     feed.sort(key=lambda e: e["at"], reverse=True)
     return {"asOf": snaps[-1]["at"] if snaps else None,
             "trackingSince": snaps[0]["at"] if snaps else None,
+            "today": new_today(H, people),
             "items": items, "feed": feed[:100]}
+
+
+def new_today(H, P):
+    """แบนเนอร์ยินดี: คนที่ "เริ่มส่งผลวันนี้" = รอบสุดท้ายของเมื่อวานยังเป็น 0 แต่ตอนนี้มีระยะแล้ว (รวมรออนุมัติ)"""
+    if not H.s:
+        return None
+    last = H.s[-1]
+    midnight = last["t"].replace(hour=0, minute=0, second=0, microsecond=0)
+    base = H.at_or_before(midnight - timedelta(seconds=1))
+    if base is None:
+        return None
+    new = [p for p in P if km(base, p["key"]) <= EPS and p["km"] > EPS]
+    new.sort(key=lambda p: -p["km"])
+    return {"date": last["t"].strftime("%Y-%m-%d"), "since": base["at"], "asOf": last["at"],
+            "count": len(new), "people": [dict(who(p), km=p["km"]) for p in new]}

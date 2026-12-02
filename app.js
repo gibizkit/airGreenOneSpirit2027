@@ -374,15 +374,15 @@ function challenges(C) {
   if (F.length) drawFeed(); else $('gcMore').hidden = true;
   if (!F.length) $('gcFeed').innerHTML = `<li class="empty">ยังไม่มีความสำเร็จใหม่ — ใครจะเป็นคนแรก? 💚</li>`;
 
-  // แบนเนอร์ยินดี: ความสำเร็จของรอบล่าสุด ภายใน 36 ชม.
-  const last = F[0], cheer = $('gcCheer');
-  if (last && new Date() - bkkDate(last.at) < 36 * 36e5) {
-    const G = F.filter(e => e.at === last.at), P = G.flatMap(e => (e.people || []).map(p => ({ ...p, icon: e.icon })));
-    const uniq = new Set(P.map(p => p.nick + '|' + p.name)).size;
-    const head = P.length ? `ยินดีด้วย! ${uniq} คนทำสำเร็จรอบล่าสุด` : `ยินดีด้วย! ${G[0].text}`;
-    const sub = P.length ? G.map(e => `${e.icon} ${e.text}`).join(' · ') : 'ขอบคุณทุกแรงขาของทีมเขียว 💚';
-    cheer.innerHTML = `<div class="gc-conf"></div><div class="big">🎉</div><div><b>${esc(head)}</b><p>${esc(sub)}</p>
-      ${P.length ? `<div class="gc-names">${P.slice(0, 20).map(p => `<span class="gc-chip">${p.icon} ${esc(pname(p))}</span>`).join('')}${P.length > 20 ? `<span class="gc-chip">+${P.length - 20}</span>` : ''}</div>` : ''}</div>`;
+  // แบนเนอร์ยินดี: คนที่ "เริ่มส่งผลวันนี้" (เทียบกับรอบสุดท้ายของเมื่อวาน) · 1 คน = 1 ชิป ไม่ซ้ำ
+  const T = C.today, cheer = $('gcCheer');
+  const isToday = T && T.date === new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+  if (T && T.count && isToday) {
+    const seen = new Set(), P = T.people.filter(p => { const k = p.nick + '|' + p.name; return !seen.has(k) && seen.add(k); });
+    cheer.innerHTML = `<div class="gc-conf"></div><div class="big">🎉</div><div>
+      <b>ยินดีต้อนรับ! วันนี้มี ${P.length} คนเริ่มส่งผลครั้งแรก</b>
+      <p>นับจากรอบสุดท้ายของเมื่อวาน (${thWhen(T.since)}) ถึง ${thWhen(T.asOf)} · ขอบคุณที่มาช่วยทีมเขียวนะ 💚</p>
+      <div class="gc-names">${P.slice(0, 24).map(p => `<span class="gc-chip">💚 ${esc(pname(p))}</span>`).join('')}${P.length > 24 ? `<span class="gc-chip">+${P.length - 24} คน</span>` : ''}</div></div>`;
     const col = ['#8ccfa5', '#2f7f52', '#e9b949', '#f2a99e', '#a3cdf0'], cf = cheer.querySelector('.gc-conf');
     for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${col[i % 5]};animation-delay:${Math.random() * 3}s`; cf.appendChild(e); }
     cheer.hidden = false;
