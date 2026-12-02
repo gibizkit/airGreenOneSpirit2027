@@ -1,82 +1,83 @@
 {
- "generated": "2026-12-02 19:43",
+ "generated": "2026-12-02 19:49",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 12:55 น.",
+  "updated": "2 ธ.ค. 2026 19:47 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 152,
-    "strava": 149,
-    "submitted": 68,
-    "pending": 24.32,
+    "members": 155,
+    "strava": 155,
+    "submitted": 80,
+    "pending": 143.28,
     "approved": 328.98,
     "finished": 51,
-    "total": 353.3
+    "total": 472.26
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 141,
-    "strava": 126,
-    "submitted": 60,
-    "pending": 11.86,
+    "members": 148,
+    "strava": 136,
+    "submitted": 70,
+    "pending": 122.99,
     "approved": 386.12,
     "finished": 53,
-    "total": 397.98
+    "total": 509.11
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 200,
-    "strava": 174,
-    "submitted": 94,
-    "pending": 11.8,
-    "approved": 483.45,
+    "members": 202,
+    "strava": 176,
+    "submitted": 110,
+    "pending": 135.89,
+    "approved": 478.32,
     "finished": 75,
-    "total": 495.25
+    "total": 614.21
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 142,
-    "strava": 131,
-    "submitted": 69,
-    "pending": 13.44,
+    "members": 149,
+    "strava": 137,
+    "submitted": 83,
+    "pending": 105.22,
     "approved": 350.85,
     "finished": 62,
-    "total": 364.29
+    "total": 456.07
    }
   ],
-  "noStrava": [
-   {
-    "nick": "พาย",
-    "name": "Par* Kae*"
-   },
-   {
-    "nick": "ป่าน",
-    "name": "Par* Kam*"
-   },
-   {
-    "nick": "",
-    "name": "Yos* Sin*"
-   }
-  ],
+  "noStrava": [],
   "top": [
-   {
-    "nick": "กิ่ง",
-    "name": "Tha* Mat*",
-    "km": 18.92,
-    "approved": 18.92,
-    "pending": 0.0
-   },
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 17.06,
+    "km": 22.79,
     "approved": 17.06,
-    "pending": 0.0
+    "pending": 5.73
+   },
+   {
+    "nick": "กิ่ง",
+    "name": "Tha* Mat*",
+    "km": 20.64,
+    "approved": 18.92,
+    "pending": 1.72
+   },
+   {
+    "nick": "อาร์ต",
+    "name": "Tre* Won*",
+    "km": 18.29,
+    "approved": 7.62,
+    "pending": 10.67
+   },
+   {
+    "nick": "ตั๊ก",
+    "name": "Thi* Kit*",
+    "km": 17.59,
+    "approved": 7.09,
+    "pending": 10.5
    },
    {
     "nick": "ข้าวโพด",
@@ -93,46 +94,32 @@
     "pending": 0.0
    },
    {
-    "nick": "บุ๊ค",
-    "name": "Tha* Kum*",
-    "km": 12.22,
-    "approved": 12.22,
-    "pending": 0.0
+    "nick": "โจ",
+    "name": "Wor* Kit*",
+    "km": 15.49,
+    "approved": 8.11,
+    "pending": 7.38
    },
    {
-    "nick": "อิ๋ม",
-    "name": "Pra* Pru*",
-    "km": 10.92,
-    "approved": 10.92,
-    "pending": 0.0
+    "nick": "",
+    "name": "Pho* Git*",
+    "km": 13.69,
+    "approved": 4.03,
+    "pending": 9.66
+   },
+   {
+    "nick": "นิก",
+    "name": "Tan* Jit*",
+    "km": 13.32,
+    "approved": 5.22,
+    "pending": 8.1
    },
    {
     "nick": "ตุล",
     "name": "Nic* Kar*",
-    "km": 10.89,
+    "km": 12.49,
     "approved": 10.89,
-    "pending": 0.0
-   },
-   {
-    "nick": "น้อย",
-    "name": "Jee* Jan*",
-    "km": 10.57,
-    "approved": 10.57,
-    "pending": 0.0
-   },
-   {
-    "nick": "นัท",
-    "name": "Piy* Sim*",
-    "km": 10.16,
-    "approved": 10.16,
-    "pending": 0.0
-   },
-   {
-    "nick": "อาร์ต",
-    "name": "Tre* Won*",
-    "km": 9.21,
-    "approved": 7.62,
-    "pending": 1.59
+    "pending": 1.6
    }
   ]
  },
@@ -824,7 +811,7 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-02 12:55",
+  "asOf": "2026-12-02 19:47",
   "trackingSince": "2026-12-01 09:55",
   "items": [
    {
@@ -843,7 +830,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "done": 61,
-    "of": 152,
+    "of": 155,
     "goal": 120,
     "winners": [
      {
@@ -1446,10 +1433,10 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
-    "of": 152,
+    "of": 155,
     "goal": 100,
     "done": 42,
-    "moving": 26,
+    "moving": 38,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -2309,7 +2296,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-02 12:55"
+    "runsAt": "2026-12-02 19:47"
    },
    {
     "id": "mission",
@@ -2327,7 +2314,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 24.32,
+    "pending": 143.28,
     "steps": [
      {
       "km": 100,
