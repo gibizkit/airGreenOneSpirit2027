@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-02 22:28",
+ "generated": "2026-12-02 22:53",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 22:27 น.",
+  "updated": "2 ธ.ค. 2026 22:51 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -10,10 +10,10 @@
     "members": 156,
     "strava": 156,
     "submitted": 89,
-    "pending": 290.32,
+    "pending": 293.25,
     "approved": 328.98,
     "finished": 51,
-    "total": 619.3
+    "total": 622.23
    },
    {
     "key": "aqua",
@@ -21,21 +21,21 @@
     "members": 148,
     "strava": 137,
     "submitted": 75,
-    "pending": 191.53,
+    "pending": 196.61,
     "approved": 386.12,
     "finished": 53,
-    "total": 577.65
+    "total": 582.73
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 202,
     "strava": 178,
-    "submitted": 116,
-    "pending": 239.53,
+    "submitted": 117,
+    "pending": 264.17,
     "approved": 478.32,
     "finished": 75,
-    "total": 717.85
+    "total": 742.49
    },
    {
     "key": "fire",
@@ -43,10 +43,10 @@
     "members": 149,
     "strava": 137,
     "submitted": 89,
-    "pending": 308.07,
+    "pending": 315.6,
     "approved": 350.85,
     "finished": 62,
-    "total": 658.92
+    "total": 666.45
    }
   ],
   "noStrava": [],
@@ -54,9 +54,9 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 34.8,
+    "km": 35.95,
     "approved": 17.06,
-    "pending": 17.74
+    "pending": 18.89
    },
    {
     "nick": "กิ่ง",
@@ -811,12 +811,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-02 22:27",
+  "asOf": "2026-12-02 22:51",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-02",
    "since": "2026-12-01 22:13",
-   "asOf": "2026-12-02 22:27",
+   "asOf": "2026-12-02 22:51",
    "count": 34,
    "people": [
     {
@@ -828,7 +828,7 @@
       "d14c70c4d69d",
       "d4c073e738c8"
      ],
-     "km": 34.8
+     "km": 35.95
     },
     {
      "nick": "รัน",
@@ -1008,6 +1008,16 @@
      "km": 2.97
     },
     {
+     "nick": "แนน",
+     "name": "Wip* Khu*",
+     "k": [
+      "1e4faf29d24a",
+      "22d06495a129",
+      "eca4d863f7fa"
+     ],
+     "km": 2.35
+    },
+    {
      "nick": "กล้วย",
      "name": "Thi* Dej*",
      "k": [
@@ -1099,16 +1109,6 @@
      "km": 0.6
     },
     {
-     "nick": "แนน",
-     "name": "Wip* Khu*",
-     "k": [
-      "1e4faf29d24a",
-      "22d06495a129",
-      "eca4d863f7fa"
-     ],
-     "km": 0.57
-    },
-    {
      "nick": "รุ้ง",
      "name": "Sup* Aga*",
      "k": [
@@ -1170,9 +1170,9 @@
    {
     "date": "2026-12-02",
     "approved": 39.65,
-    "pending": 290.32,
+    "pending": 293.25,
     "people": 70,
-    "runs": 141
+    "runs": 143
    }
   ],
   "items": [
@@ -2659,7 +2659,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-02 22:27"
+    "runsAt": "2026-12-02 22:51"
    },
    {
     "id": "mission",
@@ -2677,7 +2677,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 290.32,
+    "pending": 293.25,
     "steps": [
      {
       "km": 100,
