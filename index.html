@@ -24,7 +24,7 @@
     <span class="live" id="siteUpdated" title="ข้อมูล Virtual Run ดึงจาก thai.fit"></span>
   </div>
   <div class="subnav" data-for="vr"><div class="wrap">
-    <a href="#ov">📊 ภาพรวม</a><a href="#act">📅 กิจกรรม</a><a href="#chal">🎯 Challenges</a><a href="#badge">🏅 เหรียญ</a><a href="#leaders">🔥 ตัวตึง</a><a href="#join" class="sub-join">💚 เข้ากลุ่ม</a>
+    <a href="#ov">📊 ภาพรวม</a><a href="#act">📅 กิจกรรม</a><a href="#chal">🎯 Challenges</a><a href="#badge">🏅 Batch</a><a href="#leaders">🔥 ตัวตึง</a><a href="#join" class="sub-join">💚 เข้ากลุ่ม</a>
   </div></div>
   <div class="subnav" data-for="gd" hidden><div class="wrap">
     <a href="#games">🗓️ ตารางแข่ง</a><a href="#rules">📋 กติกา</a><a href="#join" class="sub-join">💚 เข้ากลุ่ม</a>
@@ -88,18 +88,23 @@
   </section>
 
   <section id="badge" class="wrap">
-    <h2>เหรียญ</h2>
-    <p class="sub">กดที่เหรียญเพื่อดูรายชื่อคนที่ได้</p>
+    <h2>Batch</h2>
+    <p class="sub">กดที่ Batch หรือ Trophy เพื่อดูรายชื่อ / สถานะ</p>
     <div class="card">
-      <div class="gc-mine">
-        <div><input id="gcMeQ" type="search" placeholder="🔎 พิมพ์ชื่อเล่น ดูเหรียญของฉัน" aria-label="ค้นหาเหรียญของฉัน"><div id="gcMeOut"></div></div>
-        <div class="gc-hunters" id="gcHunters"></div>
-      </div>
-      <div class="gc-group">ส่วนตัว <small>ได้ครั้งแรกที่ทำ mission สำเร็จ</small></div>
+      <div class="gc-group">Batch ส่วนตัว <small>ได้ครั้งแรกที่ทำ mission สำเร็จ</small></div>
       <div class="gc-badges" id="gcBadgesMe"></div>
-      <div class="gc-group">ทีม <small>ทั้งทีมได้พร้อมกัน</small></div>
+      <div class="gc-group">Trophy ทีม <small>ทั้งทีมได้พร้อมกัน</small></div>
       <div class="gc-badges" id="gcBadgesTeam"></div>
       <div class="gc-who" id="gcWho" hidden></div>
+    </div>
+    <div class="card gc-find" style="margin-top:14px">
+      <h3>🔎 ค้นหา Batch ของฉัน</h3>
+      <div class="gc-mine">
+        <div><input id="gcMeQ" type="search" placeholder="พิมพ์ชื่อเล่น หรือชื่อจริงภาษาอังกฤษ" aria-label="ค้นหา Batch ของฉัน" autocomplete="off">
+          <p class="hint">ชื่อจริงต้องพิมพ์ให้ครบทั้งคำ เช่น ชื่อ หรือ ชื่อ + นามสกุล (ไม่แยกตัวพิมพ์เล็ก-ใหญ่)</p>
+          <div id="gcMeOut"></div></div>
+        <div class="gc-hunters" id="gcHunters"></div>
+      </div>
     </div>
   </section>
 

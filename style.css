@@ -417,8 +417,8 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
   .events button small{display:none}
   .hero-kpi b{font-size:26px}.hero-kpi .big b{font-size:34px}
 }
-/* การ์ด Challenge 5 ใบ: แถวบน 3 ใบ แถวล่าง 2 ใบ */
-@media(min-width:900px){#chal .gc-grid{grid-template-columns:repeat(6,1fr)}#chal .gc-card{grid-column:span 2}#chal .gc-card:nth-child(n+4){grid-column:span 3}}
+/* การ์ด Challenge 3 ใบ เรียงแถวเดียว */
+@media(min-width:900px){#chal .gc-grid{grid-template-columns:repeat(3,1fr)}}
 /* เหรียญ Cyclone Weekend ส่วนตัว #1–#6 (ใช้จนกว่าจะมีรูปจริง) */
 .gc-medal.w1,.gc-medal.w2,.gc-medal.w3,.gc-medal.w4,.gc-medal.w5,.gc-medal.w6{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
   border-width:4px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.15)}
@@ -457,3 +457,13 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-mine .empty{margin-top:8px;font-size:13px}
 .gc-hunters b{color:var(--deep)}
 @media(max-width:760px){.gc-mine{grid-template-columns:1fr}}
+
+.gc-find h3{font-size:18px;color:var(--deep);margin-bottom:10px}
+.gc-find .gc-mine{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.gc-find .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+/* จัดแถว Batch: My First 5 อัน / Weekend 6 อัน / Trophy แถวละ 4 */
+@media(min-width:900px){
+  #gcBadgesMe{grid-template-columns:repeat(6,1fr)}
+  #gcBadgesMe .gc-bd[data-id="weekend-1"]{grid-column-start:1}
+  #gcBadgesTeam{grid-template-columns:repeat(4,1fr)}
+}

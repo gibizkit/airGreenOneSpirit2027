@@ -5,6 +5,7 @@ ThaiFit ให้แค่ระยะสะสมรายคน จึงต�
 - ตั้งค่าชาเลนจ์ที่ site/challenges.json
 - ผลลัพธ์มีแค่ชื่อเล่น + ชื่อ (ถูกปิดด้วย mask_all ใน build_data.py) + ระยะ ไม่มีอีเมล/รหัสพนักงาน
 """
+import hashlib
 import json
 import re
 from datetime import datetime, timedelta
@@ -80,8 +81,17 @@ def status(now, start, cutoff):
     return "soon" if now < start else "live" if now <= cutoff else "done"
 
 
+NAME_SALT = "air27|"   # ต้องตรงกับ NAME_SALT ใน app.js
+
+
+def name_keys(*names):
+    """แฮชของแต่ละคำในชื่อจริง (ตัวพิมพ์เล็ก) ให้ค้นด้วยชื่อเต็มได้ โดยไม่ต้องเผยชื่อจริงใน data.json"""
+    toks = {t for n in names for t in re.findall(r"[^\s.,()]+", str(n or "").lower()) if len(t) >= 2}
+    return sorted(hashlib.sha256((NAME_SALT + t).encode("utf-8")).hexdigest()[:12] for t in toks)
+
+
 def who(p):
-    return {"nick": p["nick"], "name": p["name"]}
+    return {"nick": p["nick"], "name": p["name"], "k": name_keys(p["name"], p["key"])}
 
 
 # ---------- challenges ----------
@@ -152,7 +162,7 @@ def weekend_team_km(c, H, P, now, grace):
         for dday in sorted({at[:10] for at, _, _ in got}):
             L = [(at, p) for at, p, _ in got if at[:10] == dday]
             feed.append({"at": max(x for x, _ in L), "icon": "🌪️", "kind": w["id"], "people": [who(p) for _, p in L],
-                         "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับเหรียญ Cyclone Weekend #{n}!"})
+                         "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับ Batch Cyclone Weekend #{n}!"})
         if w["status"] != "soon":
             base, last, partial = H.window(start, cutoff)
             if base is not None:
@@ -190,7 +200,7 @@ def team_ladder(c, H, P, now, grace):
         steps.append({"km": v, "reached": total >= v - EPS, "at": at})
         if at:
             feed.append({"at": at, "icon": c["icon"], "kind": "mission",
-                         "text": f"ทีมเขียวทะลุ {v:,} km! ปลดล็อกเหรียญ Mission {v:,}"})
+                         "text": f"ทีมเขียวทะลุ {v:,} km! ปลดล็อก Trophy Mission {v:,}"})
     nxt = next((s["km"] for s in steps if not s["reached"]), None)
     return {"status": status(now, start, end + grace), "total": total, "steps": steps, "next": nxt}, feed
 
