@@ -277,7 +277,8 @@ footer small{display:block;margin-top:6px;font-size:12px}
 .gc-feed{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .gc-feed li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .gc-feed li:last-child{border:0;padding:0}
-.gc-feed .em{font-size:22px;flex:none}
+.gc-feed .em{font-size:22px;flex:none;width:44px;text-align:center}
+.gc-feed .em img{width:44px;height:44px;object-fit:contain;display:block}
 .gc-feed small{display:block;color:var(--muted);font-size:12px}
 .gc-lb{list-style:none;margin-top:10px;counter-reset:n}
 .gc-lb li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;counter-increment:n}
@@ -474,6 +475,11 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-tro img{width:52px;height:52px;object-fit:contain}
 .gc-tro span{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#eef4f0;font-weight:800;color:var(--muted)}
 .gc-tro b{font-size:12px;color:var(--deep)}
+.gc-tro .stamp{font-size:10.5px;line-height:1.2;color:var(--deep);background:var(--accent-soft);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.gc-congrats{display:flex;gap:10px;align-items:center;margin:8px 0 4px;padding:8px 10px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.gc-congrats img{width:48px;height:48px;object-fit:contain;flex:none}
+.gc-congrats b{display:block;font-size:14px;color:var(--deep)}
+.gc-congrats small{display:block;font-size:12px;color:var(--muted)}
 .gc-tro.lock img,.gc-tro.lock span{filter:grayscale(.7);opacity:.4}
 .gc-tro.lock b{color:var(--muted);font-weight:400}
 .gc-tro.now{border-color:var(--accent);background:var(--accent-soft)}

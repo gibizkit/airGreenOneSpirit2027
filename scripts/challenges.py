@@ -214,7 +214,7 @@ def team_ladder(c, H, P, now, grace):
             at = None
         steps.append({"km": v, "reached": total >= v - EPS, "at": at})
         if at:
-            feed.append({"at": at, "icon": c["icon"], "kind": "mission",
+            feed.append({"at": at, "icon": c["icon"], "kind": "mission", "badge": f"mission-{v}",
                          "text": f"ทีมเขียวทะลุ {v:,} km! ปลดล็อก Trophy Mission {v:,}"})
     nxt = next((s["km"] for s in steps if not s["reached"]), None)
     return {"status": status(now, start, end + grace), "total": total, "pending": pending, "steps": steps, "next": nxt}, feed

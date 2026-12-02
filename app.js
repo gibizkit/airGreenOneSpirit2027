@@ -339,11 +339,19 @@ function challenges(C) {
       };
       // แสดง Trophy ทีมในการ์ดเลย: ได้แล้ว = สีเต็ม · ขั้นถัดไป = กรอบไฮไลต์ · ที่เหลือ = จาง
       const prev = [...S].reverse().find(s => s.reached), lo = prev ? prev.km : 0;
+      const thDay = s => bkkDate(s).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'Asia/Bangkok' });
+      const tImg = id => BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : '🏆';
+      // ถ้วยที่ได้แล้ว: ประทับวันที่ได้ไว้ใต้ถ้วย
       const tro = S.map(s => { const id = `mission-${s.km}`, st = s.reached ? 'ok' : s.km === c.next ? 'now' : 'lock';
         const face = BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : `<span>${k(s.km)}</span>`;
-        return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b></div>`; }).join('');
+        const stamp = s.reached && s.at ? `<small class="stamp">✓ ${thDay(s.at)}</small>` : '';
+        return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' + (s.at ? ' ' + thWhen(s.at) : '') : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b>${stamp}</div>`; }).join('');
+      // กล่องยินดี: ถ้วยล่าสุดที่ทีมได้
+      const got = [...S].reverse().find(s => s.reached && s.at);
+      const congrats = got ? `<div class="gc-congrats">${tImg(`mission-${got.km}`)}<div><b>🎉 ยินดีด้วย ทีมเขียวทะลุ ${got.km.toLocaleString()} km!</b>
+        <small>ได้ Trophy Mission ${got.km.toLocaleString()} เมื่อ ${thWhen(got.at)}</small></div></div>` : '';
       return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km <small class="gc-ok">อนุมัติแล้ว${c.pending ? ` · รออีก ${nf(c.pending)}` : ''}</small></span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
-        ${c.next ? scale(c, S) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
+        ${congrats}${c.next ? scale(c, S) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
     }
     return '';
   }).join('');
@@ -407,11 +415,15 @@ function challenges(C) {
 
   // กระดานแสดงความยินดี
   const F = C.feed || [];
-  const names = P => P.slice(0, 8).map(p => esc(pname(p))).join(', ') + (P.length > 8 ? ` และอีก ${P.length - 8} คน` : '');
+  // แสดงชื่อทุกคน (ไม่ตัดเป็น "และอีก N คน")
+  const names = P => P.map(p => esc(pname(p))).join(', ') + (P.length > 8 ? ` (${P.length} คน)` : '');
   const line = e => `${e.people ? `<b>${names(e.people)}</b> ` : ''}${esc(e.text)}`;
   // แสดงทีละ 8 รายการ · กด "ดูเพิ่ม" โหลดต่ออีก 8
   const PAGE = 8; let shown = PAGE;
-  const feedItem = e => `<li><span class="em">${e.icon}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`;
+  // ไอคอน = รูป Badge/Trophy ของ mission นั้น (ถ้ามีรูป) ไม่งั้นใช้ emoji เดิม
+  const feedIcon = e => { const id = e.badge || e.kind;
+    return BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : e.icon; };
+  const feedItem = e => `<li><span class="em">${feedIcon(e)}</span><div>${line(e)}<small>${thWhen(e.at)}</small></div></li>`;
   const drawFeed = () => {
     $('gcFeed').innerHTML = F.slice(0, shown).map(feedItem).join('');
     $('gcMore').hidden = shown >= F.length;
