@@ -1,4 +1,4 @@
-# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง 07:00–23:00 เวลาไทย (ไม่ใช้ Claude / ไม่เสีย token)
+# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง 07:00–00:00 (เที่ยงคืน) เวลาไทย (ไม่ใช้ Claude / ไม่เสีย token)
 #
 # ต้องมี secret: AIR_STATIC_JSON = เนื้อหาไฟล์ private/air_static.json (จาก scripts/export_static.py)
 # ประวัติ snapshot เก็บที่ branch data-history
@@ -6,7 +6,7 @@ name: Update virtual run data
 
 on:
   schedule:
-    - cron: "0 0-16 * * *"   # UTC 00–16 = ไทย 07–23 (GitHub อาจเริ่มช้ากว่ากำหนด 5–15 นาที)
+    - cron: "0 0-17 * * *"   # UTC 00–17 = ไทย 07:00–00:00 เที่ยงคืน (GitHub อาจเริ่มช้ากว่ากำหนด 5–30 นาที)
   workflow_dispatch: {}       # ปุ่ม "Run workflow" สำหรับสั่งรันเอง
 
 permissions:
