@@ -563,3 +563,5 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .dly-tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .dly-tip .m{color:var(--muted)}
 #ov .dly-card{margin:0 0 14px}
+/* แท่งรายวันอยู่กลางการ์ด ตอนที่วันยังน้อย · ถ้าวันเยอะจนล้น margin auto จะเป็น 0 แล้วเลื่อนได้ตามปกติ */
+.dly > .dc:first-child{margin-left:auto}.dly > .dc:last-child{margin-right:auto}
