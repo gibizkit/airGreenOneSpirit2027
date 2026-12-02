@@ -37,6 +37,21 @@ function weekendEvents() {
   return out;
 }
 
+// Mission ทุกวันศุกร์ · วิ่งสู่ชีวิตใหม่ · โชว์ล่วงหน้า FRIDAY_LEAD_DAYS วัน
+const FRIDAY_FIRST = '2026-12-04', FRIDAY_LEAD_DAYS = 2;
+const FRIDAY_PLAN_URL = 'https://www.pacedee.com/training-plans/5k-first';
+function fridayEvents() {
+  const out = [];
+  for (let d = new Date(FRIDAY_FIRST + 'T00:00:00+07:00'); d <= VR_END; d = new Date(d.getTime() + 7 * 864e5)) {
+    out.push({ start: d.toISOString(), end: new Date(d.getTime() + 864e5 - 1000).toISOString(),
+      show: new Date(d.getTime() - FRIDAY_LEAD_DAYS * 864e5).toISOString(), icon: '🏃',
+      title: 'วิ่งสู่ชีวิตใหม่', when: 'Mission ทุกวันศุกร์ · ทั้งวัน',
+      detail: 'ใครยังวิ่งไม่ไหว เดินกับเราก่อนก็ได้นะ 💚',
+      link: FRIDAY_PLAN_URL, linkText: 'ดูแผนซ้อม 5K แรก' });
+  }
+  return out;
+}
+
 const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
 
 // ตารางวันแข่ง · key ตรงกับ athletes ใน data.json
@@ -71,7 +86,7 @@ const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '
 
 function upcoming() {
   const now = new Date(), bkk = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  const L = [...UPCOMING, ...weekendEvents()]
+  const L = [...UPCOMING, ...weekendEvents(), ...fridayEvents()]
     .filter(e => new Date(e.end) > now && (!e.show || new Date(e.show) <= now))
     .sort((a, b) => new Date(a.start) - new Date(b.start));
   $('upEmpty').hidden = !!L.length;
