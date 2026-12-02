@@ -7,7 +7,7 @@
 
 ## อัปเดตข้อมูล (อัตโนมัติ)
 
-GitHub Actions (`.github/workflows/update.yml`) รันทุกชั่วโมง 07:00–00:00 น. (เที่ยงคืน) เวลาไทย:
+GitHub Actions (`.github/workflows/update.yml`) รันทุกชั่วโมง 06:00–00:00 น. (เที่ยงคืน) เวลาไทย:
 
 1. `scripts/fetch_thaifit.py` ดึงข้อมูลจาก API ของ thai.fit
 2. `scripts/build_data.py --api` สร้าง `data.json` (ใช้ secret `AIR_STATIC_JSON` สำหรับชื่อเล่น/รายชื่อนักกีฬา)
