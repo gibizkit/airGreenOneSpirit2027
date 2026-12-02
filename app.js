@@ -53,8 +53,8 @@ const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '
 function upcoming() {
   const now = new Date(), bkk = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
   const L = UPCOMING.filter(e => new Date(e.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start));
-  $('upcoming').hidden = !L.length;
-  if (!L.length) return;
+  $('upEmpty').hidden = !!L.length;
+  if (!L.length) { $('upList').innerHTML = ''; return; }
   const tmr = new Date(now.getTime() + 864e5);
   $('upList').innerHTML = L.map(e => {
     const s = new Date(e.start), live = s <= now;
@@ -95,19 +95,38 @@ function join() {
 function virtualRun(vr) {
   const T = vr.teams, me = T.find(t => t.key === 'air');
   const total = vr.airTotal || me.members, ns = vr.noStrava || [];
-  const nsList = ns.length
-    ? `<details class="ns-box"><summary>ดูรายชื่อ</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || mask(p.name))}${p.nick ? ` <span>: ${esc(mask(p.name))}</span>` : ''}</li>`).join('')}</ul></details>`
-    : '<em>ครบทุกคนแล้ว 🎉</em>';
-  $('kpis').innerHTML = [
-    ['สมาชิกสีเขียวทั้งหมด', total, '<em>คน</em>'],
-    ['สมัคร Virtual Run', me.members, `<em>${Math.round(me.members / total * 100)}% ของทีม</em>`],
-    ['ยังไม่ได้ Link Strava', me.members - me.strava, nsList],
-    ['ระยะรวม', fmt(me.total), `<em>อนุมัติ ${fmt(me.approved)} · รอ ${fmt(me.pending)} km</em>`, 'hl'],
-  ].map(([l, v, e, c]) => `<div class="card kpi ${c || ''}"><small>${l}</small><b>${v}</b>${e}</div>`).join('');
-
   const mx = Math.max(1, ...T.map(t => t.total));
   const ranked = [...T].sort((a, b) => b.total - a.total);
   const rank = t => 1 + T.filter(o => o.total > t.total).length;   // เสมอกันได้อันดับเดียวกัน
+  const myRank = rank(me), ahead = ranked.filter(t => t.total > me.total).pop();   // ทีมที่อยู่เหนือเราใกล้สุด
+  const behind = ranked.find(t => t.total < me.total);
+  const gap = ahead ? ahead.total - me.total : 0;
+  const name = t => esc(t.label.split(' ')[0]);
+  const gapTxt = ahead ? `ห่าง ${name(ahead)} (อันดับ ${rank(ahead)}) แค่ ${fmt(gap)} km` : behind ? `นำ ${name(behind)} อยู่ ${fmt(me.total - behind.total)} km` : '';
+
+  // ส่วนบนของหน้า Virtual Run
+  $('heroKpi').innerHTML = `<div class="card big"><small>ระยะรวมทีม Air</small><b>${fmt(me.total)} <span>km</span></b>
+      <em>${myRank === 1 ? '🏆 ' : ''}อันดับ ${myRank} จาก ${T.length} สี${gapTxt ? ' · ' + gapTxt : ''}</em></div>
+    <div class="card"><small>ส่งผลแล้ว</small><b>${me.submitted}</b><em>จาก ${me.members} คนที่สมัคร</em></div>
+    <div class="card"><small>สมัคร Virtual Run</small><b>${me.members}</b><em>${Math.round(me.members / total * 100)}% ของทีม ${total} คน</em></div>`;
+
+  // แซงอันดับถัดไป: ต้องเพิ่มอีกเท่าไหร่ (ปัดขึ้น 0.1 km)
+  const need = Math.ceil((gap + 0.01) * 10) / 10;
+  $('gapBox').hidden = !ahead;
+  if (ahead) $('gapBox').innerHTML = `🎯 ขอเพิ่มอีก <b>${need.toLocaleString('th-TH')} km</b> แซง ${name(ahead)} ขึ้นอันดับ ${rank(ahead)}`
+    + (me.submitted ? ` — ถ้าคนที่ส่งผลแล้ว ${me.submitted} คน วิ่งเพิ่มคนละ ${fmt(need / me.submitted)} km ก็ทัน!` : '');
+
+  const nsList = ns.length
+    ? `<details class="ns-box"><summary>${ns.length} คน</summary><ul class="ns">${ns.map(p => `<li>${esc(p.nick || mask(p.name))}${p.nick ? ` <span>: ${esc(mask(p.name))}</span>` : ''}</li>`).join('')}</ul></details>`
+    : '<b>ครบแล้ว 🎉</b>';
+  $('ovMini').innerHTML = [
+    ['เฉลี่ยต่อคนที่ส่งผล', `<b>${me.submitted ? fmt(me.total / me.submitted) : '–'} km</b>`],
+    ['อนุมัติแล้ว', `<b>${fmt(me.approved)} km</b>`],
+    ['รออนุมัติ', `<b>${fmt(me.pending)} km</b>`],
+    ['ยังไม่เริ่มวิ่ง', `<b>${me.members - me.submitted} คน</b>`],
+    ['ยังไม่ Link Strava', nsList],
+    ['ยังไม่สมัคร Virtual Run', `<b>${Math.max(0, total - me.members)} คน</b>`],
+  ].map(([l, v]) => `<li><span>${l}</span>${v}</li>`).join('');
   $('bars').innerHTML = ranked.map(t => `<div class="row ${t.key === 'air' ? 'me' : ''}">
     <span class="lbl"><i class="rk">${rank(t)}</i><span>${esc(t.label)}${t.key === 'air' ? `<em class="rank-badge">${rank(t) === 1 ? '🏆 ' : ''}อันดับ ${rank(t)}</em>` : ''}</span></span>
     <div class="track" title="อนุมัติ ${fmt(t.approved)} · รอ ${fmt(t.pending)} km">
@@ -132,6 +151,7 @@ function virtualRun(vr) {
   const tot = Math.round((VR_END - VR_START) / 864e5);
   const day = Math.min(tot, Math.max(0, Math.floor((new Date() - VR_START) / 864e5) + 1));
   $('vrday').textContent = new Date() < VR_START ? 'ยังไม่เริ่ม' : day >= tot && new Date() > VR_END ? 'จบกิจกรรมแล้ว' : `วันที่ ${day} / ${tot}`;
+  $('vrleft').textContent = new Date() > VR_END ? '' : `เหลือ ${Math.max(0, tot - day)} วัน`;
   $('vrprog').style.width = (day / tot * 100) + '%';
 }
 
@@ -142,6 +162,9 @@ const thWhen = s => { const d = bkkDate(s); return `${d.toLocaleDateString('th-T
 const daysTo = s => Math.max(1, Math.ceil((bkkDate(s) - new Date()) / 864e5));
 const pname = p => p.nick || mask(p.name);
 const nf = n => Number(n).toLocaleString('th-TH', { maximumFractionDigits: 1 });
+
+// รูปเหรียญจริง (assets/badges/<id>.png) · ใส่ id ที่มีไฟล์แล้วลงในนี้ ที่เหลือใช้เหรียญวาดด้วย CSS
+const BADGE_IMG = new Set([]);
 
 // หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
 const distFace = l => `<span class="gc-num">${l.km >= 21 ? '21.1' : l.km + 'K'}</span><span class="gc-unit">${l.km >= 21 ? 'HALF' : 'RUN'}</span>`;
@@ -194,34 +217,38 @@ function challenges(C) {
   const fs = by('first_km'), tk = by('per_person_km'), wk = by('weekend_team_km'), ms = by('team_ladder');
   // กดที่เหรียญ = ดูรายชื่อทุกคนที่ได้ (เหรียญส่วนตัว) หรือสถานะของทีม (เหรียญทีม)
   const WHO = [];
-  const medal = (icon, label, rule, cnt, { team, locked, people, note, tier } = {}) => {
-    const i = WHO.push({ icon: tier ? `<span class="gc-medal sm ${tier}">${icon}</span>` : icon, label, rule, team, people, note }) - 1;
-    return `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${team && !tier ? 'gold' : ''} ${tier || ''} ${locked ? 'locked' : ''}">${icon}<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span></div>
-    <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div><span class="gc-see">${team ? 'ดูสถานะ' : 'ดูรายชื่อ'} ›</span></button>`; };
+  const medal = (icon, label, rule, cnt, { team, locked, people, note, tier, id } = {}) => {
+    const pic = id && BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.png" alt="">` : '';
+    const face = pic ? `<span class="gc-medal sm pic">${pic}</span>` : tier ? `<span class="gc-medal sm ${tier}">${icon}</span>` : icon;
+    const i = WHO.push({ icon: face, label, rule, team, people, note }) - 1;
+    const html = `<button type="button" class="gc-bd" data-w="${i}" aria-expanded="false"><div class="gc-medal ${pic ? 'pic' : `${team && !tier ? 'gold' : ''} ${tier || ''}`} ${locked ? 'locked' : ''}">${pic || icon}${pic ? '' : `<span class="tag">${team ? 'ทีม' : 'ส่วนตัว'}</span>`}</div>
+    <b>${esc(label)}</b><small>${esc(rule)}</small><div class="cnt">${cnt}</div><span class="gc-see">${team ? 'ดูสถานะ' : 'ดูรายชื่อ'} ›</span></button>`;
+    return { html, team }; };
   const B = [];
-  if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { locked: !fs.done, people: fs.winners || [] }));
+  if (fs.badge) B.push(medal(fs.badge.icon, fs.badge.label, fs.badge.rule, `${fs.done} คนได้แล้ว`, { id: 'first-step', locked: !fs.done, people: fs.winners || [] }));
   const sr = by('single_run');
   (sr.levels || []).forEach((l, i) => B.push(medal(distFace(l), l.title, `วิ่งรวดเดียว ≥ ${l.km} km`, sr.hasData ? `${l.done} คนได้แล้ว` : 'รอข้อมูล',
-    { locked: !l.done, tier: `d${i + 1}`, people: l.winners || [], note: sr.hasData ? `วิ่งครั้งเดียวให้ได้ ${l.km} km ขึ้นไป ชื่อจะขึ้นที่นี่` : 'รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' })));
+    { id: l.id, locked: !l.done, tier: `d${i + 1}`, people: l.winners || [], note: sr.hasData ? `วิ่งครั้งเดียวให้ได้ ${l.km} km ขึ้นไป ชื่อจะขึ้นที่นี่` : 'รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' })));
   if (tk.badge) B.push(medal(tk.badge.icon, tk.badge.label, tk.badge.rule, tk.status === 'soon' ? `เปิด ${tk.when.split(' – ')[0]}` : `${tk.done} คนได้แล้ว`,
-    { locked: !tk.done, people: tk.winners || [], note: tk.status === 'soon' ? `ชาเลนจ์เริ่ม ${tk.when.split(' – ')[0]} · วิ่งครบ ${tk.km} กม. ในช่วงนี้ชื่อจะขึ้นที่นี่` : '' }));
+    { id: 'two-km', locked: !tk.done, people: tk.winners || [], note: tk.status === 'soon' ? `ชาเลนจ์เริ่ม ${tk.when.split(' – ')[0]} · วิ่งครบ ${tk.km} กม. ในช่วงนี้ชื่อจะขึ้นที่นี่` : '' }));
   if (wk.badge) B.push(medal(wk.badge.icon, wk.badge.label, wk.badge.rule, `${wk.warriors} คนได้แล้ว`,
-    { locked: !wk.warriors, people: wk.winners || [], note: `วิ่งช่วงเสาร์–อาทิตย์ให้ได้ ${wk.personalWeekends} สุดสัปดาห์ขึ้นไป ชื่อจะขึ้นที่นี่` }));
+    { id: 'weekend-warrior', locked: !wk.warriors, people: wk.winners || [], note: `วิ่งช่วงเสาร์–อาทิตย์ให้ได้ ${wk.personalWeekends} สุดสัปดาห์ขึ้นไป ชื่อจะขึ้นที่นี่` }));
   if (wk.teamBadge) B.push(medal(wk.teamBadge.icon, wk.teamBadge.label, wk.teamBadge.rule, `${wk.stars} / ${wk.starsForBadge} ดาว`,
-    { team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
+    { id: 'cyclone-star', team: 1, locked: wk.stars < wk.starsForBadge, note: (wk.weekends || []).map(w => `${w.star ? '⭐' : w.status === 'soon' ? '○' : '·'} ${w.label}${w.status === 'soon' ? '' : ` — ${nf(w.km)} km`}`).join('\n') }));
   // เหรียญ Mission: ตัวเลขบนเหรียญ + สีตามระดับ (ทองแดง → เงิน → ทอง → มรกต → เพชร) + ดาวตามขั้น
   const TIER = ['ทองแดง', 'เงิน', 'ทอง', 'มรกต', 'เพชร'];
   (ms.steps || []).forEach((s, i) => B.push(medal(
     `<span class="gc-stars">${'★'.repeat(i + 1)}</span><span class="gc-num">${s.km >= 1000 ? s.km / 1000 + 'K' : s.km}</span><span class="gc-unit">KM</span>`,
     `Mission ${s.km.toLocaleString()}`, `เหรียญ${TIER[i] || ''} · ทีมสะสมครบ ${s.km.toLocaleString()} km`,
     s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`,
-    { team: 1, locked: !s.reached, tier: `m${Math.min(i + 1, 5)}`, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้เหรียญนี้ 💚`
+    { id: `mission-${s.km}`, team: 1, locked: !s.reached, tier: `m${Math.min(i + 1, 5)}`, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้เหรียญนี้ 💚`
       : `ตอนนี้ ${nf(ms.total)} km · อีก ${nf(s.km - ms.total)} km ทีมจะปลดล็อก` })));
-  $('gcBadges').innerHTML = B.join('');
+  $('gcBadgesMe').innerHTML = B.filter(b => !b.team).map(b => b.html).join('');
+  $('gcBadgesTeam').innerHTML = B.filter(b => b.team).map(b => b.html).join('');
   const who = $('gcWho');
   const showWho = (btn) => {
     const w = WHO[btn.dataset.w], open = btn.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('#gcBadges .gc-bd').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('on'); });
+    document.querySelectorAll('#badge .gc-bd').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('on'); });
     if (open) { who.hidden = true; return; }
     btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
     const P = w.people || [];
@@ -239,7 +266,7 @@ function challenges(C) {
       who.querySelectorAll('.ppl .p').forEach(el => { el.hidden = v && !el.textContent.toLowerCase().includes(v); }); };
     who.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
-  document.querySelectorAll('#gcBadges .gc-bd').forEach(b => b.addEventListener('click', () => showWho(b)));
+  document.querySelectorAll('#badge .gc-bd').forEach(b => b.addEventListener('click', () => showWho(b)));
 
   // กระดานแสดงความยินดี
   const F = C.feed || [];
@@ -327,6 +354,50 @@ function games(A) {
   });
 }
 
+// ===== สลับงาน: VIRTUAL RUN (หน้าหลัก) | ONE SPIRIT GAMES DAY · จำแท็บด้วย #hash =====
+const ALIAS = { vr: 'ov', challenge: 'chal', gd: 'games' };   // ลิงก์เก่า
+const TOPS = { ov: 1, games: 1 };                               // section แรกของแต่ละงาน = เลื่อนขึ้นบนสุด
+let curView = 'vr', first = true;
+function route() {
+  const raw = decodeURIComponent(location.hash.slice(1));
+  const id = ALIAS[raw] || raw || 'ov';
+  const el = document.getElementById(id);
+  const view = el && el.closest('#view-gd') ? 'gd' : el && el.closest('#view-vr') ? 'vr' : curView;
+  const changed = view !== curView;
+  curView = view;
+  $('view-vr').hidden = view !== 'vr';
+  $('view-gd').hidden = view !== 'gd';
+  document.querySelectorAll('.subnav').forEach(n => { n.hidden = n.dataset.for !== view; });
+  document.querySelectorAll('.events button').forEach(b => {
+    const on = b.dataset.view === view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+  });
+  document.title = view === 'gd' ? 'ONE SPIRIT GAMES DAY · AIR Green Cyclone' : 'VIRTUAL RUN 2027 · AIR Green Cyclone';
+  // เปลี่ยนแท็บ = ต้องเลื่อนเอง (ก่อนหน้านี้ section ถูกซ่อนอยู่) · แท็บเดิม = ให้เบราว์เซอร์เลื่อนตามลิงก์ตามปกติ
+  if (TOPS[id] || !raw || !el) window.scrollTo({ top: 0, behavior: changed ? 'instant' : 'smooth' });
+  else if (changed || first) el.scrollIntoView({ behavior: 'instant' });
+  first = false;
+  spy();
+}
+document.querySelectorAll('.events button').forEach(b => b.addEventListener('click', () => {
+  if (location.hash === '#' + b.dataset.go) route(); else location.hash = b.dataset.go;
+}));
+window.addEventListener('hashchange', route);
+
+// ไฮไลต์เมนูย่อยตาม section ที่กำลังดูอยู่
+function spy() {
+  const nav = document.querySelector(`.subnav[data-for="${curView}"]`);
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a')], line = document.querySelector('.site-head').offsetHeight + 60;
+  let cur = links[0];
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  links.forEach(a => { const el = document.getElementById(a.hash.slice(1)); if (el && el.getBoundingClientRect().top <= line) cur = a; });
+  if (atEnd && scrollY > 0) cur = links[links.length - 1];
+  links.forEach(a => a.classList.toggle('on', a === cur));
+  if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
+}
+window.addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+
+route();
 upcoming();
 setInterval(upcoming, 60000);
 countdown();

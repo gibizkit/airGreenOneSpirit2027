@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIR Green Cyclone · One Spirit Games</title>
-<meta name="description" content="ทีมสีเขียว AIR – Green Cyclone · Virtual Run และตารางแข่ง One Spirit Games 16 ม.ค. 2570">
+<title>AIR Green Cyclone · Virtual Run & One Spirit Games</title>
+<meta name="description" content="ทีมสีเขียว AIR – Green Cyclone · Virtual Run 2027 (1 ธ.ค. – 12 ม.ค.) และ One Spirit Games Day 16 ม.ค. 2570">
 <meta property="og:title" content="AIR Green Cyclone · ทีมสีเขียว">
 <meta property="og:image" content="assets/air-logo.jpg">
 <meta name="theme-color" content="#f3faf5">
@@ -14,21 +14,133 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <b>🌪️ AIR · GREEN CYCLONE</b>
-  <a href="#vr">Virtual Run</a><a href="#challenge">Challenges</a><a href="#games">วันแข่ง</a><a href="#rules">กติกากลาง</a>
-  <span class="live" id="siteUpdated" title="ข้อมูล Virtual Run ดึงจาก thai.fit"></span>
-  <a class="join" href="#join">เข้ากลุ่ม</a>
-</div></nav>
-
-<header class="hero">
-  <img class="logo" src="assets/air-logo.jpg" alt="โลโก้ AIR Green Cyclone">
-  <h1>ONE SPIRIT GAMES 2027<br><span>GREEN AIR</span></h1>
-  <p>WE ARE THE WIND · BREATHE AS ONE</p>
-  <div class="count" id="count" aria-label="นับถอยหลังถึงวันแข่ง"></div>
-  <div class="pill">เสาร์ที่ 16 มกราคม 2570 · เริ่ม 12:00 น.</div>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#ov"><img src="assets/air-logo.jpg" alt=""><span>AIR · GREEN CYCLONE</span></a>
+    <div class="events" role="tablist" aria-label="เลือกงาน">
+      <button type="button" role="tab" data-view="vr" data-go="ov">VIRTUAL RUN<small>EVENTS · 1 ธ.ค. – 12 ม.ค.</small></button>
+      <button type="button" role="tab" data-view="gd" data-go="games">ONE SPIRIT<small>GAMES DAY · 16 ม.ค.</small></button>
+    </div>
+    <span class="live" id="siteUpdated" title="ข้อมูล Virtual Run ดึงจาก thai.fit"></span>
+  </div>
+  <div class="subnav" data-for="vr"><div class="wrap">
+    <a href="#ov">📊 ภาพรวม</a><a href="#act">📅 กิจกรรม</a><a href="#chal">🎯 Challenges</a><a href="#badge">🏅 เหรียญ</a><a href="#leaders">🔥 ตัวตึง</a><a href="#join" class="sub-join">💚 เข้ากลุ่ม</a>
+  </div></div>
+  <div class="subnav" data-for="gd" hidden><div class="wrap">
+    <a href="#games">🗓️ ตารางแข่ง</a><a href="#rules">📋 กติกา</a><a href="#join" class="sub-join">💚 เข้ากลุ่ม</a>
+  </div></div>
 </header>
 
+<!-- ================= VIRTUAL RUN (หน้าหลัก) ================= -->
+<main class="view" id="view-vr">
+  <div class="wrap vr-hero">
+    <div>
+      <div class="eyebrow">VIRTUAL RUN 2027 · TEAM AIR</div>
+      <h1>วิ่งด้วยกัน<br><span>เก็บทุกกิโลให้ทีมเขียว</span></h1>
+      <p>1 ธ.ค. 2569 – 12 ม.ค. 2570 · วิ่ง/เดิน นับหมดทุกกิโล</p>
+      <div class="dayline"><div class="meta"><span id="vrday"></span><span id="vrleft"></span></div><div class="prog"><i id="vrprog"></i></div></div>
+      <div class="links">
+        <a class="btn-ghost" href="https://thai.fit/c/AIVR27" target="_blank" rel="noopener">📋 รายละเอียดโครงการ ↗</a>
+        <a class="btn-ghost" href="https://thai.fit/c/AIVR27/dashboard?category=GONLMko6y5aCTYVYJL00S" target="_blank" rel="noopener">ข้อมูลทางการบน thai.fit ↗</a>
+        <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScixi4bao9huoav6qn3uG5isc-Ddz-XADY5d4aTRDF6Ax5GjA/viewform" target="_blank" rel="noopener" title="กรณีลา ให้บันทึกการลาไว้ที่นี่ แล้วจะวิ่งเวลาไหนก็ได้">📝 กรณีลา บันทึกการลาที่นี่ ↗</a>
+      </div>
+    </div>
+    <div class="hero-kpi" id="heroKpi"></div>
+  </div>
+
+  <section id="ov" class="wrap">
+    <h2>ภาพรวม</h2>
+    <p class="sub">เทียบระยะรวมทุกสี · อนุมัติแล้ว + รออนุมัติ</p>
+    <div class="ov-two">
+      <div class="card">
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span><i></i>อนุมัติแล้ว</span><span><i class="pend"></i>รออนุมัติ</span></div>
+        <div class="gap-box" id="gapBox" hidden></div>
+      </div>
+      <div class="card">
+        <b>💚 ทีม Air วันนี้</b>
+        <ul class="ov-mini" id="ovMini"></ul>
+      </div>
+    </div>
+    <details class="card ov-table">
+      <summary>ดูตารางเต็มทุกสี</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>สี</th><th>สมาชิก</th><th class="hide-m">ยังไม่ได้ Link Strava</th><th>ส่งผล</th><th class="hide-m">อนุมัติแล้ว</th><th class="hide-m">รออนุมัติ</th><th>ระยะรวม<span class="hide-m"> (km)</span></th><th title="ระยะรวม ÷ จำนวนคนที่ส่งผลแล้ว">เฉลี่ย/คน<span class="hide-m"> (km)</span></th></tr></thead>
+        <tbody id="vrt"></tbody><tfoot id="vrf"></tfoot>
+      </table></div>
+    </details>
+  </section>
+
+  <section id="act" class="wrap">
+    <h2>กิจกรรม</h2>
+    <p class="sub">นัดวิ่ง/เดินด้วยกัน · มาเก็บระยะให้ทีมเขียว!</p>
+    <div class="up-list" id="upList"></div>
+    <p class="empty" id="upEmpty" hidden>ยังไม่มีนัดใหม่ — ติดตามในกลุ่มทีมเขียวนะ 💚</p>
+  </section>
+
+  <section id="chal" class="wrap">
+    <h2>Challenges</h2>
+    <p class="sub">ภารกิจทีมเขียว · อัปเดตพร้อมข้อมูลทุก 10:00 และ 21:00</p>
+    <div class="gc-cheer" id="gcCheer" hidden></div>
+    <div class="gc-grid" id="gcCards"><p class="empty">กำลังโหลด…</p></div>
+    <div class="card gc-feed-card"><b>🎊 กระดานแสดงความยินดี</b><ul class="gc-feed" id="gcFeed"></ul></div>
+    <p class="gc-note" id="gcNote"></p>
+  </section>
+
+  <section id="badge" class="wrap">
+    <h2>เหรียญ</h2>
+    <p class="sub">กดที่เหรียญเพื่อดูรายชื่อคนที่ได้</p>
+    <div class="card">
+      <div class="gc-group">ส่วนตัว <small>ได้คนละอัน</small></div>
+      <div class="gc-badges" id="gcBadgesMe"></div>
+      <div class="gc-group">ทีม <small>ทั้งทีมได้พร้อมกัน</small></div>
+      <div class="gc-badges" id="gcBadgesTeam"></div>
+      <div class="gc-who" id="gcWho" hidden></div>
+    </div>
+  </section>
+
+  <section id="leaders" class="wrap">
+    <h2>ตัวตึงทีมเขียว</h2>
+    <p class="sub">ขอบคุณทุกแรงขา 💚</p>
+    <div class="top-two">
+      <div class="card top">
+        <div class="card-title"><b>🔥 Top 10 ระยะรวม</b><small>ตั้งแต่ 1 ธ.ค.</small></div>
+        <ol id="top"></ol>
+      </div>
+      <div class="card"><div class="card-title"><b>🌪️ ตัวตึงสุดสัปดาห์</b><small id="gcBoardLbl"></small></div><ol class="gc-lb" id="gcBoard"></ol></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ONE SPIRIT GAMES DAY ================= -->
+<main class="view" id="view-gd" hidden>
+  <header class="hero">
+    <img class="logo" src="assets/air-logo.jpg" alt="โลโก้ AIR Green Cyclone">
+    <h1>ONE SPIRIT GAMES 2027<br><span>GREEN AIR</span></h1>
+    <p>WE ARE THE WIND · BREATHE AS ONE</p>
+    <div class="count" id="count" aria-label="นับถอยหลังถึงวันแข่ง"></div>
+    <div class="pill">เสาร์ที่ 16 มกราคม 2570 · เริ่ม 12:00 น.</div>
+  </header>
+
+  <section id="games" class="wrap">
+    <h2>ตารางแข่ง · 16 ม.ค. 2570</h2>
+    <p class="sub">กดที่การ์ดกีฬาเพื่อดูรายชื่อนักกีฬา · ต้องการนักกีฬารวม 139 คน</p>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="rules" class="wrap">
+    <h2>กติกากลาง</h2>
+    <div class="card chips" style="margin:0">
+      <span>👤 พนักงาน Arise / Infinitas / Clicx เท่านั้น</span>
+      <span>📋 ส่งรายชื่อล่วงหน้า 3 วัน</span>
+      <span>⏱️ รายงานตัวก่อนแข่ง 15 นาที</span>
+      <span>👟 ใส่รองเท้ากีฬา ห้ามเครื่องประดับ</span>
+      <span>✊ คะแนนเสมอ → เป่ายิงฉุบ 2 ใน 3</span>
+    </div>
+  </section>
+</main>
+
+<!-- เข้ากลุ่ม: แสดงทั้ง 2 แท็บ -->
 <section id="join" class="wrap">
   <div class="card join-card">
     <div class="qr" id="qr" aria-label="QR code เข้ากลุ่มทีมสีเขียว"></div>
@@ -38,72 +150,6 @@
       <a class="btn" id="joinBtn" target="_blank" rel="noopener">เข้ากลุ่มทีมสีเขียว →</a>
       <span class="url" id="joinUrl"></span>
     </div>
-  </div>
-</section>
-
-<section id="vr" class="wrap">
-  <h2>Virtual Run 2027</h2>
-  <p class="sub">1 ธ.ค. 2569 – 12 ม.ค. 2570</p>
-  <div class="links">
-    <a class="btn-ghost" href="https://thai.fit/c/AIVR27" target="_blank" rel="noopener">📋 ดูรายละเอียดโครงการ ↗</a>
-    <a class="btn-ghost" href="https://thai.fit/c/AIVR27/dashboard?category=GONLMko6y5aCTYVYJL00S" target="_blank" rel="noopener">ดูข้อมูลทางการบน thai.fit ↗</a>
-    <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScixi4bao9huoav6qn3uG5isc-Ddz-XADY5d4aTRDF6Ax5GjA/viewform" target="_blank" rel="noopener" title="กรณีลา ให้บันทึกการลาไว้ที่นี่ แล้วจะวิ่งเวลาไหนก็ได้">📝 กรณีลา บันทึกการลาที่นี่ แล้ววิ่งเวลาไหนก็ได้ ↗</a>
-  </div>
-  <div class="up" id="upcoming" hidden>
-    <div class="up-head"><b>📅 นัดวิ่ง Upcoming</b><small>มาวิ่งด้วยกัน เก็บระยะให้ทีมเขียว!</small></div>
-    <div class="up-list" id="upList"></div>
-  </div>
-  <div class="kpis" id="kpis"></div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-      <b>ระยะรวม เทียบทุกสี</b><small style="color:var(--muted)">km</small>
-    </div>
-    <div class="bars" id="bars"></div>
-    <div class="legend"><span><i></i>อนุมัติแล้ว</span><span><i class="pend"></i>รออนุมัติ</span></div>
-    <div class="meta"><span>ระยะเวลากิจกรรม</span><span id="vrday"></span></div>
-    <div class="prog"><i id="vrprog"></i></div>
-    <div class="tbl"><table>
-      <thead><tr><th>สี</th><th>สมาชิก</th><th class="hide-m">ยังไม่ได้ Link Strava</th><th>ส่งผล</th><th class="hide-m">อนุมัติแล้ว</th><th class="hide-m">รออนุมัติ</th><th>ระยะรวม<span class="hide-m"> (km)</span></th><th title="ระยะรวม ÷ จำนวนคนที่ส่งผลแล้ว">เฉลี่ย/คน<span class="hide-m"> (km)</span></th></tr></thead>
-      <tbody id="vrt"></tbody><tfoot id="vrf"></tfoot>
-    </table></div>
-  </div>
-  <div class="card top">
-    <div class="card-title"><b>🔥 นักวิ่งตัวตึง ทีมเขียว</b><small>Top 10 ตามระยะรวม</small></div>
-    <ol id="top"></ol>
-  </div>
-</section>
-
-<section id="challenge" class="wrap">
-  <h2>Green Challenges</h2>
-  <p class="sub">ภารกิจทีมเขียว ช่วง Virtual Run · อัปเดตพร้อมข้อมูลทุก 10:00 และ 21:00</p>
-  <div class="gc-cheer" id="gcCheer" hidden></div>
-  <div class="gc-grid" id="gcCards"><p class="empty">กำลังโหลด…</p></div>
-  <div class="card" style="margin-top:14px">
-    <div class="card-title"><b>🏅 เหรียญ Badge</b><small>กดที่เหรียญเพื่อดูรายชื่อคนที่ได้</small></div>
-    <div class="gc-badges" id="gcBadges" style="margin-top:12px"></div>
-    <div class="gc-who" id="gcWho" hidden></div>
-  </div>
-  <div class="gc-two">
-    <div class="card"><b>🎊 กระดานแสดงความยินดี</b><ul class="gc-feed" id="gcFeed"></ul></div>
-    <div class="card"><div class="card-title"><b>🌪️ ตัวตึงสุดสัปดาห์</b><small id="gcBoardLbl"></small></div><ol class="gc-lb" id="gcBoard"></ol></div>
-  </div>
-  <p class="gc-note" id="gcNote"></p>
-</section>
-
-<section id="games" class="wrap">
-  <h2>วันแข่ง · 16 ม.ค. 2570</h2>
-  <p class="sub">กดที่การ์ดกีฬาเพื่อดูรายชื่อนักกีฬา · ต้องการนักกีฬารวม 139 คน</p>
-  <div class="tl" id="tl"></div>
-</section>
-
-<section id="rules" class="wrap">
-  <h2>กติกากลาง</h2>
-  <div class="card chips" style="margin:0">
-    <span>👤 พนักงาน Arise / Infinitas / Clicx เท่านั้น</span>
-    <span>📋 ส่งรายชื่อล่วงหน้า 3 วัน</span>
-    <span>⏱️ รายงานตัวก่อนแข่ง 15 นาที</span>
-    <span>👟 ใส่รองเท้ากีฬา ห้ามเครื่องประดับ</span>
-    <span>✊ คะแนนเสมอ → เป่ายิงฉุบ 2 ใน 3</span>
   </div>
 </section>
 
