@@ -1,26 +1,38 @@
 #!/usr/bin/env python3
-"""อ่านไฟล์ Excel 2 ไฟล์ แล้วสร้าง data.json ให้หน้าเว็บ
+"""สร้าง data.json ให้หน้าเว็บ — เลือกแหล่งข้อมูลได้ 2 แบบ
 
-ใช้:  python3 scripts/build_data.py [Air_VirtualRun_ThaiFit.xlsx] [รายชื่อนักกีฬา.xlsx]
-ค่าเริ่มต้นจะหาไฟล์ในโฟลเดอร์แม่ของ site/
+ใช้:
+  python3 scripts/build_data.py --api
+      อ่าน $AIR_WORK_DIR/private/thaifit.json (จาก fetch_thaifit.py)
+         + $AIR_WORK_DIR/private/air_static.json (จาก export_static.py / GitHub Secret)
+      ใช้บน GitHub Actions — ไม่ต้องมี Excel
+  python3 scripts/build_data.py [Air_VirtualRun_ThaiFit.xlsx] [รายชื่อนักกีฬา.xlsx]
+      แบบเดิม อ่านจาก Excel (ค่าเริ่มต้นหาไฟล์ในโฟลเดอร์แม่ของ site/)
 
+AIR_WORK_DIR ไม่ตั้ง = โฟลเดอร์แม่ของ site/ · snapshot ประวัติอยู่ที่ $AIR_WORK_DIR/snapshots/
 ไม่มีการเขียนอีเมลหรือรหัสพนักงานลง data.json
 """
 import json
+import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
-import openpyxl
 
 import challenges as ch
 
 SITE = Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
-VR_FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Air_VirtualRun_ThaiFit.xlsx"
-ATH_FILE = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "รายชื่อนักกีฬา.xlsx"
-SNAP_FILE = ROOT / "snapshots" / "air_km.json"   # นอก site/ ไม่ขึ้น git
+WORK = Path(os.environ.get("AIR_WORK_DIR") or ROOT)
+API_MODE = "--api" in sys.argv
+_ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+VR_FILE = Path(_ARGS[0]) if len(_ARGS) > 0 else ROOT / "Air_VirtualRun_ThaiFit.xlsx"
+ATH_FILE = Path(_ARGS[1]) if len(_ARGS) > 1 else ROOT / "รายชื่อนักกีฬา.xlsx"
+SNAP_DIR = WORK / "snapshots"                    # นอก site/ ไม่ขึ้น git
+SNAP_FILE = SNAP_DIR / "air_km.json"
+RUNS_FILE = SNAP_DIR / "air_runs.json"
+THAIFIT_FILE = WORK / "private" / "thaifit.json"
+STATIC_FILE = WORK / "private" / "air_static.json"
 CHALLENGE_FILE = SITE / "challenges.json"
 
 TEAMS = [("Air", "Air (เขียว)", "air"), ("Aqua", "Aqua (น้ำเงิน)", "aqua"),
@@ -47,6 +59,11 @@ NICK_OVERRIDES = {
 }
 
 
+def now_bkk():
+    """เวลาไทยแบบ naive — เครื่อง GitHub Actions ใช้ UTC จึงห้ามใช้ datetime.now() ตรงๆ"""
+    return datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=7)
+
+
 def num(v):
     try:
         return float(v or 0)
@@ -54,7 +71,12 @@ def num(v):
         return 0.0
 
 
-def virtual_run():
+# ---------- แหล่งข้อมูล: ทั้งสองแบบคืนโครงเดียวกัน ----------
+# {"updated": "2 ธ.ค. 2026 21:04 น.", "rows": [{ticket, team, tf, strava, approved, pending, completed}],
+#  "nick": {ticket: (ชื่อเล่น, ชื่ออังกฤษ)}, "runs": {...} | None}
+
+def excel_source():
+    import openpyxl
     wb = openpyxl.load_workbook(VR_FILE, data_only=True)
     updated = None
     try:
@@ -63,94 +85,129 @@ def virtual_run():
         updated = m.group(1).strip() if m else None
     except KeyError:
         pass
+    rows = []
+    for sheet, _, _ in TEAMS:
+        for r in wb[sheet].iter_rows(min_row=2, values_only=True):
+            if r[0] is None:
+                continue
+            rows.append({"ticket": str(r[1] or "").strip(), "team": sheet, "tf": str(r[2] or "").strip(),
+                         "strava": r[3] == "Y", "approved": num(r[4]), "pending": num(r[5]),
+                         "completed": r[7] == "Y"})
+    nick = {}
+    for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
+        if r[14] not in (None, ""):
+            nick[str(r[14]).strip()] = (str(r[9] or "").strip(), str(r[7] or "").strip())
+    runs = json.loads(RUNS_FILE.read_text(encoding="utf-8")) if RUNS_FILE.exists() else None
+    return {"updated": updated, "rows": rows, "nick": nick, "runs": runs}
+
+
+def _utc_to_bkk(iso):
+    return datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S") + timedelta(hours=7)
+
+
+def api_source(static):
+    raw = json.loads(THAIFIT_FILE.read_text(encoding="utf-8"))
+    at = _utc_to_bkk(raw["fetched"])
+    updated = f"{at.day} {ch.TH_MON_S[at.month]} {at.year} {at:%H:%M} น."
+    rows = [{"ticket": p["ticket"], "team": p["team"], "tf": p["name"], "strava": p["strava"],
+             "approved": p["approved"], "pending": p["pending"], "completed": p["completed"]}
+            for p in raw["people"]]
+    # แต่ละครั้งที่วิ่งของทีม Air (เหรียญ My First …) · นับเฉพาะ approved/waiting · key = ticket
+    runs = {}
+    for p in raw["people"]:
+        if p["team"] != "Air":
+            continue
+        runs[p["ticket"]] = sorted([[round(float(km or 0), 2), _utc_to_bkk(d).strftime(ch.FMT), st]
+                                  for km, d, st in p.get("runs", []) if st in ("approved", "waiting") and d],
+                                 key=lambda x: x[1])
+    runs = {"fetched": at.strftime(ch.FMT), "runs": runs}
+    SNAP_DIR.mkdir(parents=True, exist_ok=True)
+    RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=0), encoding="utf-8")
+    nick = {t: tuple(v) for t, v in static["air"].items()}
+    return {"updated": updated, "rows": rows, "nick": nick, "runs": runs}
+
+
+def _who(src, r):
+    nk, en = src["nick"].get(r["ticket"], ("", ""))
+    return nk, en or " ".join(r["tf"].split())
+
+
+def virtual_run(src):
     teams = []
     for sheet, label, key in TEAMS:
-        rows = [r for r in wb[sheet].iter_rows(min_row=2, values_only=True) if r[0] is not None]
-        approved = sum(num(r[4]) for r in rows)
-        pending = sum(num(r[5]) for r in rows)
+        rows = [r for r in src["rows"] if r["team"] == sheet]
+        approved = sum(r["approved"] for r in rows)
+        pending = sum(r["pending"] for r in rows)
         teams.append({
             "key": key,
             "label": label,
             "members": len(rows),
-            "strava": sum(1 for r in rows if r[3] == "Y"),
-            "submitted": sum(1 for r in rows if num(r[4]) + num(r[5]) > 0),
+            "strava": sum(1 for r in rows if r["strava"]),
+            "submitted": sum(1 for r in rows if r["approved"] + r["pending"] > 0),
             "pending": round(pending, 2),
             "approved": round(approved, 2),
-            "finished": sum(1 for r in rows if r[7] == "Y"),
+            "finished": sum(1 for r in rows if r["completed"]),
             "total": round(approved + pending, 2),
         })
-    return {"updated": updated, "airTotal": AIR_TOTAL, "teams": teams,
-            "noStrava": no_strava(wb), "top": top_runners(wb)}
+    return {"updated": src["updated"], "airTotal": AIR_TOTAL, "teams": teams,
+            "noStrava": no_strava(src), "top": top_runners(src)}
 
 
-def no_strava(wb):
-    """สมาชิก Air ที่สมัคร thai.fit แล้วแต่ยังไม่ Link Strava · ชื่อเล่น + ชื่ออังกฤษจากชีต ThaiFit"""
-    by_ticket = {}
-    for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
-        if r[14] not in (None, ""):
-            by_ticket[str(r[14]).strip()] = (str(r[9] or "").strip(), str(r[7] or "").strip())
+def air_rows(src):
+    return [r for r in src["rows"] if r["team"] == "Air"]
+
+
+def no_strava(src):
+    """สมาชิก Air ที่สมัคร thai.fit แล้วแต่ยังไม่ Link Strava · ชื่อเล่น + ชื่ออังกฤษ"""
     out = []
-    for r in wb["Air"].iter_rows(min_row=2, values_only=True):
-        if r[0] is None or r[3] == "Y":
+    for r in air_rows(src):
+        if r["strava"]:
             continue
-        nk, en = by_ticket.get(str(r[1]).strip(), ("", ""))
-        out.append({"nick": nk, "name": en or " ".join(str(r[2] or "").split())})
+        nk, name = _who(src, r)
+        out.append({"nick": nk, "name": name})
     out.sort(key=lambda p: p["name"].lower())
     return out
 
 
-def top_runners(wb, n=10):
-    """นักวิ่งตัวตึงทีม Air เรียงตามระยะรวม · จับคู่ชื่อเล่นจากชีต ThaiFit"""
-    nick = {}
-    if "ThaiFit" in wb.sheetnames:
-        for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
-            if r[15]:
-                nick[str(r[15]).strip().lower()] = (r[9] or "", r[7] or "")
-    rows = [r for r in wb["Air"].iter_rows(min_row=2, values_only=True) if r[0] is not None]
+def top_runners(src, n=10):
+    """นักวิ่งตัวตึงทีม Air เรียงตามระยะรวม"""
     out = []
-    for r in rows:
-        km = num(r[4]) + num(r[5])
+    for r in air_rows(src):
+        km = r["approved"] + r["pending"]
         if km <= 0:
             continue
-        tf = str(r[2] or "").strip()
-        nk, en = nick.get(tf.lower(), ("", ""))
-        out.append({"nick": str(nk).strip(), "name": str(en).strip() or tf, "km": round(km, 2),
-                    "approved": round(num(r[4]), 2), "pending": round(num(r[5]), 2)})
+        nk, name = _who(src, r)
+        out.append({"nick": nk, "name": name, "km": round(km, 2),
+                    "approved": round(r["approved"], 2), "pending": round(r["pending"], 2)})
     out.sort(key=lambda p: -p["km"])
     return out[:n]
 
 
-def air_people():
-    """สมาชิก Air ทุกคน: key = ชื่อบน ThaiFit, ชื่อเล่น, ชื่ออังกฤษ, ระยะรวม (สำหรับ Green Challenges)"""
-    wb = openpyxl.load_workbook(VR_FILE, data_only=True)
-    nick = {}
-    for r in wb["ThaiFit"].iter_rows(min_row=2, values_only=True):
-        if r[15]:
-            nick[str(r[15]).strip().lower()] = (str(r[9] or "").strip(), str(r[7] or "").strip())
+def air_people(src):
+    """สมาชิก Air ทุกคน: key = ticket, ชื่อเล่น, ชื่ออังกฤษ, ระยะรวม (สำหรับ Green Challenges)"""
     out = []
-    for r in wb["Air"].iter_rows(min_row=2, values_only=True):
-        if r[0] is None or not r[2]:
+    for r in air_rows(src):
+        if not r["tf"]:
             continue
-        tf = str(r[2]).strip()
-        nk, en = nick.get(tf.lower(), ("", ""))
-        out.append({"key": tf, "nick": nk, "name": en or tf, "km": round(num(r[4]) + num(r[5]), 2),
-                    "approved": round(num(r[4]), 2)})
+        nk, en = src["nick"].get(r["ticket"], ("", ""))
+        # key = เลข ticket (ไม่เปลี่ยนแม้คนจะแก้ชื่อบน thai.fit) · tf = ชื่อบน ThaiFit ไว้ค้นหา
+        out.append({"key": r["ticket"], "tf": r["tf"], "nick": nk, "name": en or r["tf"],
+                    "km": round(r["approved"] + r["pending"], 2), "approved": round(r["approved"], 2)})
     return out
 
 
-def green_challenges(updated):
-    people = air_people()
-    at = ch.parse_updated(updated) or datetime.now()
+def green_challenges(src):
+    people = air_people(src)
+    at = ch.parse_updated(src["updated"]) or now_bkk()
     snaps = ch.record_snapshot(SNAP_FILE, at.strftime(ch.FMT), {p["key"]: p["km"] for p in people})
     config = json.loads(CHALLENGE_FILE.read_text(encoding="utf-8"))
-    runs_file = ROOT / "snapshots" / "air_runs.json"   # แต่ละครั้งที่วิ่ง (scripts/save_runs.py)
-    runs = json.loads(runs_file.read_text(encoding="utf-8")) if runs_file.exists() else None
-    return ch.build(config, people, snaps, datetime.now(), runs)
+    return ch.build(config, people, snaps, now_bkk(), src["runs"])
 
 
 def people_lookup(wb):
     """email -> (ชื่อเล่น, เพศ, ชื่ออังกฤษ) จากชีตกีฬาอื่น + ชีต ThaiFit ใช้เติมข้อมูลให้ Parade"""
     look = {}
+    import openpyxl
     try:
         vr = openpyxl.load_workbook(VR_FILE, data_only=True)["ThaiFit"]
         for r in vr.iter_rows(min_row=2, values_only=True):
@@ -193,6 +250,7 @@ def parade(wb, sheet, look):
 
 
 def athletes():
+    import openpyxl
     wb = openpyxl.load_workbook(ATH_FILE, data_only=True)
     look = people_lookup(wb)
     out = {}
@@ -237,15 +295,20 @@ def mask_all(obj):
 
 
 def main():
+    if API_MODE:
+        static = json.loads(STATIC_FILE.read_text(encoding="utf-8"))
+        src, ath = api_source(static), static["athletes"]
+    else:
+        src, ath = excel_source(), athletes()
     data = {
-        "generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "virtualRun": virtual_run(),
-        "athletes": athletes(),
+        "generated": now_bkk().strftime("%Y-%m-%d %H:%M"),
+        "virtualRun": virtual_run(src),
+        "athletes": ath,
     }
     vr_out = data["virtualRun"]
     vr_out["noStrava"], vr_out["top"] = mask_all(vr_out["noStrava"]), mask_all(vr_out["top"])
     data["athletes"] = mask_all(data["athletes"])
-    data["challenges"] = mask_all(green_challenges(vr_out["updated"]))
+    data["challenges"] = mask_all(green_challenges(src))
     dest = SITE / "data.json"
     dest.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     vr = data["virtualRun"]["teams"][0]

@@ -1,7 +1,7 @@
 """Green Challenges — เก็บ snapshot ระยะรายคนของทีม Air ทุกรอบอัปเดต แล้วคำนวณความคืบหน้าแต่ละชาเลนจ์
 
 ThaiFit ให้แค่ระยะสะสมรายคน จึงต้องเก็บ snapshot ไว้แล้วเอามาลบกัน เพื่อรู้ว่าใครวิ่งช่วงไหน
-- snapshot เก็บที่ ../snapshots/air_km.json (นอก site/ ไม่ขึ้น git) · key = ชื่อบน ThaiFit, ค่า = ระยะรวม km
+- snapshot เก็บที่ ../snapshots/air_km.json (นอก site/ ไม่ขึ้น git) · key = เลข ticket, ค่า = ระยะรวม km
 - ตั้งค่าชาเลนจ์ที่ site/challenges.json
 - ผลลัพธ์มีแค่ชื่อเล่น + ชื่อ (ถูกปิดด้วย mask_all ใน build_data.py) + ระยะ ไม่มีอีเมล/รหัสพนักงาน
 """
@@ -96,7 +96,7 @@ def ok_runs(H, key):
 
 
 def who(p):
-    return {"nick": p["nick"], "name": p["name"], "k": name_keys(p["name"], p["key"])}
+    return {"nick": p["nick"], "name": p["name"], "k": name_keys(p["name"], p.get("tf", p["key"]))}
 
 
 # ---------- challenges ----------
