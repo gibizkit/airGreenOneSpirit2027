@@ -402,7 +402,8 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 /* รูปเหรียญจริงจาก assets/badges/ */
 .gc-medal.pic{background:none;border:0;box-shadow:none;border-radius:0}
 .gc-medal.pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
-.gc-medal.pic.locked{filter:grayscale(1);opacity:.4}
+.gc-medal.pic.locked{filter:grayscale(.7);opacity:.45}
+.gc-bd .gc-medal.pic{width:84px;height:84px;margin-bottom:6px}
 #join{padding-top:8px}
 
 @media(max-width:860px){
