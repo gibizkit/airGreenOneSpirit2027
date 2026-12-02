@@ -411,7 +411,7 @@ function route() {
   });
   document.title = view === 'gd' ? 'ONE SPIRIT GAMES DAY · AIR Green Cyclone' : 'VIRTUAL RUN 2027 · AIR Green Cyclone';
   // เปลี่ยนแท็บ = ต้องเลื่อนเอง (ก่อนหน้านี้ section ถูกซ่อนอยู่) · แท็บเดิม = ให้เบราว์เซอร์เลื่อนตามลิงก์ตามปกติ
-  if (TOPS[id] || !raw || !el) window.scrollTo({ top: 0, behavior: changed ? 'instant' : 'smooth' });
+  if (TOPS[id] || !raw || !el) window.scrollTo({ top: 0, behavior: changed || first ? 'instant' : 'smooth' });
   else if (changed || first) el.scrollIntoView({ behavior: 'instant' });
   first = false;
   spy();
@@ -444,7 +444,11 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => { spyQueued = false; spy(); });
 }, { passive: true });
 
+// เปิดเว็บทุกครั้ง = เริ่มที่ VIRTUAL RUN บนสุดเสมอ (ไม่จำตำแหน่ง/แท็บเดิม)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 route();
+window.addEventListener('load', () => { if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' }); }, { once: true });
 upcoming();
 setInterval(upcoming, 60000);
 countdown();
