@@ -222,7 +222,19 @@ def single_run(c, H, P, now, grace):
     return out, feed
 
 
-TYPES = {"single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
+def single_run_goal(c, H, P, now, grace):
+    """การ์ดชวนทั้งทีม: นับคนที่มีการเดิน/วิ่งครั้งเดียว ≥ km ในช่วงวัน (ใช้เหรียญเดียวกับ single_run ระดับนั้น)"""
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    a, b = start.strftime(FMT), end.strftime(FMT)
+    R = H.runs or {}
+    done = [p for p in P if any(a <= r[1] < b and r[0] >= c["km"] - EPS for r in R.get(p["key"], []))]
+    moving = [p for p in P if p not in done and any(a <= r[1] < b for r in R.get(p["key"], []))]
+    return {"status": status(now, start, end + grace), "km": c["km"], "of": len(P), "goal": c.get("goalPeople"),
+            "done": len(done), "moving": len(moving), "hasRuns": H.runs is not None,
+            "badgeTitle": c.get("badgeTitle", "")}, []
+
+
+TYPES = {"single_run_goal": single_run_goal, "single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
          "weekend_team_km": weekend_team_km, "team_ladder": team_ladder}
 
 

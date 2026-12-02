@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 12:22",
+ "generated": "2026-12-02 12:27",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
@@ -1177,91 +1177,19 @@
     "id": "two-km",
     "icon": "🔥",
     "title": "Green 2 KM Challenge",
-    "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
-    "type": "per_person_km",
-    "start": "2026-12-02",
-    "end": "2026-12-20",
-    "badge": {
-     "icon": "🔥",
-     "label": "2 KM Hero",
-     "rule": "วิ่งครบ 2 กม. ใน 2–20 ธ.ค."
-    },
-    "when": "2 ธ.ค. – 20 ธ.ค.",
+    "desc": "ชวนทุกคนเดิน/วิ่งครั้งเดียวให้ถึง 2 km รับเหรียญ My First 2K",
+    "type": "single_run_goal",
+    "start": "2026-12-01",
+    "end": "2027-01-12",
+    "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
     "of": 151,
     "goal": 100,
-    "done": 13,
-    "moving": 24,
-    "partial": false,
-    "baseAt": "2026-12-01 22:13",
-    "winners": [
-     {
-      "nick": "แบงค์",
-      "name": "The* Naw*",
-      "km": 17.06
-     },
-     {
-      "nick": "ชนม์",
-      "name": "Cho* Kae*",
-      "km": 11.98
-     },
-     {
-      "nick": "น้อย",
-      "name": "Jee* Jan*",
-      "km": 10.57
-     },
-     {
-      "nick": "เอก",
-      "name": "Aka* Tan*",
-      "km": 7.35
-     },
-     {
-      "nick": "ข้าวโพด",
-      "name": "Anu* Nea*",
-      "km": 7.28
-     },
-     {
-      "nick": "บุ๊ค",
-      "name": "Tha* Kum*",
-      "km": 6.21
-     },
-     {
-      "nick": "ต่อ",
-      "name": "Tor* Kas*",
-      "km": 6.06
-     },
-     {
-      "nick": "ฟ้า",
-      "name": "Jun* Kum*",
-      "km": 5.27
-     },
-     {
-      "nick": "กิ่ง",
-      "name": "Tha* Mat*",
-      "km": 5.05
-     },
-     {
-      "nick": "เบียร์",
-      "name": "Kor* Ron*",
-      "km": 4.09
-     },
-     {
-      "nick": "คีม",
-      "name": "Nat* Kan*",
-      "km": 2.78
-     },
-     {
-      "nick": "ตั๊ก",
-      "name": "Thi* Kit*",
-      "km": 2.49
-     },
-     {
-      "nick": "ใหม่",
-      "name": "Pat* Mar*",
-      "km": 2.03
-     }
-    ]
+    "done": 45,
+    "moving": 21,
+    "hasRuns": true,
+    "badgeTitle": "My First 2K"
    },
    {
     "id": "weekend",
@@ -1279,11 +1207,11 @@
     "teamBadge": {
      "icon": "🌀",
      "label": "Cyclone Star",
-     "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"
+     "rule": "ทีมทำเป้า 150 km ครบ 5 สุดสัปดาห์"
     },
     "when": "5 ธ.ค. – 10 ม.ค.",
     "status": "soon",
-    "teamKm": 80,
+    "teamKm": 150,
     "weekends": [
      {
       "n": 1,
@@ -1347,7 +1275,7 @@
      }
     ],
     "stars": 0,
-    "starsForBadge": 4,
+    "starsForBadge": 5,
     "runKm": 5,
     "hasRuns": true,
     "board": null
@@ -1355,7 +1283,7 @@
    {
     "id": "first-distance",
     "icon": "🏅",
-    "title": "My First 5K · 10K · Half",
+    "title": "My First 2K · 5K · 10K · Half",
     "desc": "วิ่งรวดเดียวให้ถึงระยะ ครั้งแรกในกิจกรรมนี้ รับเหรียญประจำตัว",
     "type": "single_run",
     "start": "2026-12-01",
@@ -1363,6 +1291,286 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "levels": [
+     {
+      "id": "first-2k",
+      "km": 2,
+      "label": "2K",
+      "icon": "🌬️",
+      "title": "My First 2K",
+      "done": 45,
+      "winners": [
+       {
+        "nick": "กิ๊บ",
+        "name": "Pai* Kur*",
+        "km": 5.04,
+        "at": "2026-12-01 05:29"
+       },
+       {
+        "nick": "โจ",
+        "name": "Sam* Uta*",
+        "km": 15.05,
+        "at": "2026-12-01 05:37"
+       },
+       {
+        "nick": "นัท",
+        "name": "Piy* Sim*",
+        "km": 10.16,
+        "at": "2026-12-01 06:10"
+       },
+       {
+        "nick": "กิ่ง",
+        "name": "Tha* Mat*",
+        "km": 8.0,
+        "at": "2026-12-01 07:04"
+       },
+       {
+        "nick": "แม็ค",
+        "name": "Kor* Suk*",
+        "km": 6.02,
+        "at": "2026-12-01 07:11"
+       },
+       {
+        "nick": "ยุ",
+        "name": "Yuw* Thu*",
+        "km": 3.83,
+        "at": "2026-12-01 07:58"
+       },
+       {
+        "nick": "อาร์ต",
+        "name": "Tre* Won*",
+        "km": 5.28,
+        "at": "2026-12-01 08:17"
+       },
+       {
+        "nick": "",
+        "name": "Cha* Ati*",
+        "km": 3.07,
+        "at": "2026-12-01 12:11"
+       },
+       {
+        "nick": "ตุล",
+        "name": "Nic* Kar*",
+        "km": 2.45,
+        "at": "2026-12-01 12:20"
+       },
+       {
+        "nick": "",
+        "name": "Pho* Git*",
+        "km": 2.02,
+        "at": "2026-12-01 12:22"
+       },
+       {
+        "nick": "ป๋อม",
+        "name": "Pit* Jum*",
+        "km": 5.34,
+        "at": "2026-12-01 17:53"
+       },
+       {
+        "nick": "กิ๊ฟ",
+        "name": "Kan* Sri*",
+        "km": 4.36,
+        "at": "2026-12-01 18:05"
+       },
+       {
+        "nick": "บิงโก",
+        "name": "Pon* Suk*",
+        "km": 6.0,
+        "at": "2026-12-01 18:10"
+       },
+       {
+        "nick": "นุ๊ก",
+        "name": "Pat* Tun*",
+        "km": 3.41,
+        "at": "2026-12-01 18:15"
+       },
+       {
+        "nick": "ชุ",
+        "name": "Chu* Tan*",
+        "km": 6.39,
+        "at": "2026-12-01 18:17"
+       },
+       {
+        "nick": "",
+        "name": "Wak* Yee*",
+        "km": 6.26,
+        "at": "2026-12-01 18:17"
+       },
+       {
+        "nick": "เพชร",
+        "name": "Tha* Wiw*",
+        "km": 7.64,
+        "at": "2026-12-01 18:18"
+       },
+       {
+        "nick": "โจ",
+        "name": "Wor* Kit*",
+        "km": 4.93,
+        "at": "2026-12-01 18:19"
+       },
+       {
+        "nick": "เฟิร์น",
+        "name": "Kan* Kaj*",
+        "km": 5.02,
+        "at": "2026-12-01 18:23"
+       },
+       {
+        "nick": "ตั๊ก",
+        "name": "Thi* Kit*",
+        "km": 2.79,
+        "at": "2026-12-01 18:35"
+       },
+       {
+        "nick": "กิ๊ฟท์",
+        "name": "Phi* Won*",
+        "km": 3.29,
+        "at": "2026-12-01 18:43"
+       },
+       {
+        "nick": "มุกกี้",
+        "name": "Cha* Jir*",
+        "km": 3.55,
+        "at": "2026-12-01 18:45"
+       },
+       {
+        "nick": "ดล",
+        "name": "Tha* Tho*",
+        "km": 6.03,
+        "at": "2026-12-01 18:48"
+       },
+       {
+        "nick": "จู",
+        "name": "Man* Yan*",
+        "km": 4.28,
+        "at": "2026-12-01 18:53"
+       },
+       {
+        "nick": "บุ๊ค",
+        "name": "Tha* Kum*",
+        "km": 6.21,
+        "at": "2026-12-01 18:56"
+       },
+       {
+        "nick": "เก่ง",
+        "name": "War* Mon*",
+        "km": 6.3,
+        "at": "2026-12-01 18:58"
+       },
+       {
+        "nick": "แบงค์",
+        "name": "The* Naw*",
+        "km": 17.06,
+        "at": "2026-12-01 18:58"
+       },
+       {
+        "nick": "ป้อ",
+        "name": "Uts* Rat*",
+        "km": 3.0,
+        "at": "2026-12-01 19:03"
+       },
+       {
+        "nick": "อ๊อฟ",
+        "name": "Cha* Tab*",
+        "km": 4.16,
+        "at": "2026-12-01 19:03"
+       },
+       {
+        "nick": "เอ็ม",
+        "name": "Wit* Muk*",
+        "km": 4.32,
+        "at": "2026-12-01 19:07"
+       },
+       {
+        "nick": "กุ๊ก",
+        "name": "Run* Kun*",
+        "km": 3.13,
+        "at": "2026-12-01 19:08"
+       },
+       {
+        "nick": "อิ๋ม",
+        "name": "Pra* Pru*",
+        "km": 10.92,
+        "at": "2026-12-01 19:13"
+       },
+       {
+        "nick": "กุ้ง",
+        "name": "Kan* Muk*",
+        "km": 3.16,
+        "at": "2026-12-01 19:21"
+       },
+       {
+        "nick": "ว่าน",
+        "name": "Pee* Sri*",
+        "km": 5.0,
+        "at": "2026-12-01 19:25"
+       },
+       {
+        "nick": "ข้าวโพด",
+        "name": "Anu* Nea*",
+        "km": 6.01,
+        "at": "2026-12-01 19:48"
+       },
+       {
+        "nick": "โฟร์โมสต์",
+        "name": "Avi* Sth*",
+        "km": 4.56,
+        "at": "2026-12-01 19:50"
+       },
+       {
+        "nick": "ดรีม",
+        "name": "Pat* Rat*",
+        "km": 4.07,
+        "at": "2026-12-01 20:21"
+       },
+       {
+        "nick": "นิก",
+        "name": "Tan* Jit*",
+        "km": 3.15,
+        "at": "2026-12-01 20:32"
+       },
+       {
+        "nick": "เบียร์",
+        "name": "Kor* Ron*",
+        "km": 4.09,
+        "at": "2026-12-01 23:07"
+       },
+       {
+        "nick": "ต่อ",
+        "name": "Tor* Kas*",
+        "km": 6.06,
+        "at": "2026-12-02 05:46"
+       },
+       {
+        "nick": "เอก",
+        "name": "Aka* Tan*",
+        "km": 5.28,
+        "at": "2026-12-02 05:58"
+       },
+       {
+        "nick": "น้อย",
+        "name": "Jee* Jan*",
+        "km": 5.31,
+        "at": "2026-12-02 06:51"
+       },
+       {
+        "nick": "ใหม่",
+        "name": "Pat* Mar*",
+        "km": 2.03,
+        "at": "2026-12-02 08:26"
+       },
+       {
+        "nick": "ฟ้า",
+        "name": "Jun* Kum*",
+        "km": 5.27,
+        "at": "2026-12-02 08:34"
+       },
+       {
+        "nick": "ชนม์",
+        "name": "Cho* Kae*",
+        "km": 11.98,
+        "at": "2026-12-02 09:23"
+       }
+      ]
+     },
      {
       "id": "first-5k",
       "km": 5,
@@ -1573,7 +1781,7 @@
    {
     "id": "mission",
     "icon": "🎯",
-    "title": "Mission 100 KM",
+    "title": "Team Mission",
     "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
     "type": "team_ladder",
     "start": "2026-12-01",
@@ -1611,6 +1819,21 @@
       "km": 2000,
       "reached": false,
       "at": null
+     },
+     {
+      "km": 3000,
+      "reached": false,
+      "at": null
+     },
+     {
+      "km": 4000,
+      "reached": false,
+      "at": null
+     },
+     {
+      "km": 5000,
+      "reached": false,
+      "at": null
      }
     ],
     "next": 500
@@ -1632,18 +1855,6 @@
      }
     ],
     "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
-   },
-   {
-    "at": "2026-12-02 10:51",
-    "icon": "🔥",
-    "kind": "two-km",
-    "people": [
-     {
-      "nick": "ชนม์",
-      "name": "Cho* Kae*"
-     }
-    ],
-    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
    },
    {
     "at": "2026-12-02 10:05",
@@ -1678,10 +1889,14 @@
     "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
    },
    {
-    "at": "2026-12-02 09:46",
-    "icon": "🔥",
-    "kind": "two-km",
+    "at": "2026-12-02 09:23",
+    "icon": "🌬️",
+    "kind": "first-2k",
     "people": [
+     {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*"
+     },
      {
       "nick": "เอก",
       "name": "Aka* Tan*"
@@ -1691,27 +1906,19 @@
       "name": "Jee* Jan*"
      },
      {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*"
+     },
+     {
       "nick": "ฟ้า",
       "name": "Jun* Kum*"
      },
      {
-      "nick": "กิ่ง",
-      "name": "Tha* Mat*"
-     },
-     {
-      "nick": "ตั๊ก",
-      "name": "Thi* Kit*"
-     },
-     {
-      "nick": "ต่อ",
-      "name": "Tor* Kas*"
-     },
-     {
-      "nick": "ใหม่",
-      "name": "Pat* Mar*"
+      "nick": "ชนม์",
+      "name": "Cho* Kae*"
      }
     ],
-    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
+    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
    },
    {
     "at": "2026-12-02 09:23",
@@ -1774,32 +1981,168 @@
     "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
    },
    {
-    "at": "2026-12-02 06:18",
-    "icon": "🔥",
-    "kind": "two-km",
+    "at": "2026-12-01 23:07",
+    "icon": "🌬️",
+    "kind": "first-2k",
     "people": [
      {
-      "nick": "ข้าวโพด",
-      "name": "Anu* Nea*"
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*"
      },
      {
-      "nick": "คีม",
-      "name": "Nat* Kan*"
+      "nick": "โจ",
+      "name": "Sam* Uta*"
      },
      {
-      "nick": "เบียร์",
-      "name": "Kor* Ron*"
+      "nick": "นัท",
+      "name": "Piy* Sim*"
+     },
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*"
+     },
+     {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*"
+     },
+     {
+      "nick": "ยุ",
+      "name": "Yuw* Thu*"
+     },
+     {
+      "nick": "อาร์ต",
+      "name": "Tre* Won*"
+     },
+     {
+      "nick": "",
+      "name": "Cha* Ati*"
+     },
+     {
+      "nick": "ตุล",
+      "name": "Nic* Kar*"
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*"
+     },
+     {
+      "nick": "ป๋อม",
+      "name": "Pit* Jum*"
+     },
+     {
+      "nick": "กิ๊ฟ",
+      "name": "Kan* Sri*"
+     },
+     {
+      "nick": "บิงโก",
+      "name": "Pon* Suk*"
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*"
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*"
+     },
+     {
+      "nick": "",
+      "name": "Wak* Yee*"
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tha* Wiw*"
+     },
+     {
+      "nick": "โจ",
+      "name": "Wor* Kit*"
+     },
+     {
+      "nick": "เฟิร์น",
+      "name": "Kan* Kaj*"
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*"
+     },
+     {
+      "nick": "กิ๊ฟท์",
+      "name": "Phi* Won*"
+     },
+     {
+      "nick": "มุกกี้",
+      "name": "Cha* Jir*"
+     },
+     {
+      "nick": "ดล",
+      "name": "Tha* Tho*"
+     },
+     {
+      "nick": "จู",
+      "name": "Man* Yan*"
      },
      {
       "nick": "บุ๊ค",
       "name": "Tha* Kum*"
      },
      {
+      "nick": "เก่ง",
+      "name": "War* Mon*"
+     },
+     {
       "nick": "แบงค์",
       "name": "The* Naw*"
+     },
+     {
+      "nick": "ป้อ",
+      "name": "Uts* Rat*"
+     },
+     {
+      "nick": "อ๊อฟ",
+      "name": "Cha* Tab*"
+     },
+     {
+      "nick": "เอ็ม",
+      "name": "Wit* Muk*"
+     },
+     {
+      "nick": "กุ๊ก",
+      "name": "Run* Kun*"
+     },
+     {
+      "nick": "อิ๋ม",
+      "name": "Pra* Pru*"
+     },
+     {
+      "nick": "กุ้ง",
+      "name": "Kan* Muk*"
+     },
+     {
+      "nick": "ว่าน",
+      "name": "Pee* Sri*"
+     },
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*"
+     },
+     {
+      "nick": "โฟร์โมสต์",
+      "name": "Avi* Sth*"
+     },
+     {
+      "nick": "ดรีม",
+      "name": "Pat* Rat*"
+     },
+     {
+      "nick": "นิก",
+      "name": "Tan* Jit*"
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*"
      }
     ],
-    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
+    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
    },
    {
     "at": "2026-12-01 21:55",

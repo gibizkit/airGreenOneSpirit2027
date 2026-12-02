@@ -7,29 +7,29 @@
    "start": "2026-12-01", "end": "2027-01-12", "goalPeople": 120,
    "badge": {"icon": "💚", "label": "First Step", "rule": "ส่งผลวิ่งครั้งแรก"}},
 
-  {"id": "two-km", "icon": "🔥", "title": "Green 2 KM Challenge", "type": "per_person_km",
-   "desc": "ทุกคนวิ่งให้ได้ 2 กม. ภายในช่วงชาเลนจ์",
-   "km": 2, "start": "2026-12-02", "end": "2026-12-20", "goalPeople": 100,
-   "badge": {"icon": "🔥", "label": "2 KM Hero", "rule": "วิ่งครบ 2 กม. ใน 2–20 ธ.ค."}},
+  {"id": "two-km", "icon": "🔥", "title": "Green 2 KM Challenge", "type": "single_run_goal",
+   "desc": "ชวนทุกคนเดิน/วิ่งครั้งเดียวให้ถึง 2 km รับเหรียญ My First 2K",
+   "km": 2, "start": "2026-12-01", "end": "2027-01-12", "goalPeople": 100, "badgeTitle": "My First 2K"},
 
   {"id": "weekend", "icon": "🌪️", "title": "Cyclone Weekend", "type": "weekend_team_km",
    "desc": "รวมพลังเก็บระยะช่วงเสาร์–อาทิตย์",
-   "start": "2026-12-05", "end": "2027-01-10", "teamKm": 80, "starsForBadge": 4, "runKm": 5,
+   "start": "2026-12-05", "end": "2027-01-10", "teamKm": 150, "starsForBadge": 5, "runKm": 5,
    "badge": {"icon": "🌪️", "label": "Cyclone Weekend", "rule": "เดิน/วิ่งครั้งเดียว ≥ 5 km ในเสาร์–อาทิตย์นั้น"},
-   "teamBadge": {"icon": "🌀", "label": "Cyclone Star", "rule": "ทีมทำเป้าครบ 4 สุดสัปดาห์"}},
+   "teamBadge": {"icon": "🌀", "label": "Cyclone Star", "rule": "ทีมทำเป้า 150 km ครบ 5 สุดสัปดาห์"}},
 
-  {"id": "first-distance", "icon": "🏅", "title": "My First 5K · 10K · Half", "type": "single_run",
+  {"id": "first-distance", "icon": "🏅", "title": "My First 2K · 5K · 10K · Half", "type": "single_run",
    "desc": "วิ่งรวดเดียวให้ถึงระยะ ครั้งแรกในกิจกรรมนี้ รับเหรียญประจำตัว",
    "start": "2026-12-01", "end": "2027-01-12",
    "levels": [
+    {"id": "first-2k", "km": 2, "label": "2K", "icon": "🌬️", "title": "My First 2K"},
     {"id": "first-5k", "km": 5, "label": "5K", "icon": "👟", "title": "My First 5K"},
     {"id": "first-10k", "km": 10, "label": "10K", "icon": "⚡", "title": "My First 10K"},
     {"id": "first-half", "km": 21.1, "label": "Half (21.1 km)", "icon": "👑", "title": "My First Half"}
    ]},
 
-  {"id": "mission", "icon": "🎯", "title": "Mission 100 KM", "type": "team_ladder",
+  {"id": "mission", "icon": "🎯", "title": "Team Mission", "type": "team_ladder",
    "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
-   "start": "2026-12-01", "end": "2027-01-12", "steps": [100, 250, 500, 1000, 2000],
+   "start": "2026-12-01", "end": "2027-01-12", "steps": [100, 250, 500, 1000, 2000, 3000, 4000, 5000],
    "teamBadge": {"icon": "🎯", "label": "Mission", "rule": "ทีมสะสมระยะถึงแต่ละขั้น"}}
  ]
 }

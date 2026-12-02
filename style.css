@@ -431,3 +431,29 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-medal.w6{background:radial-gradient(circle at 35% 28%,#fff3c4,#e2b23f 55%,#2a9d68);border-color:#1b6b47}
 .gc-medal.locked[class*=" w"]{filter:grayscale(.45);opacity:.45;border-style:dashed}
 .gc-medal.sm[class*=" w"] .gc-unit{display:none}
+/* Mission ขั้น 6–8 (ใช้จนกว่าจะมีรูปถ้วย) */
+.gc-medal.m6,.gc-medal.m7,.gc-medal.m8{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;border-width:4px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.15)}
+.gc-medal.m6{background:radial-gradient(circle at 35% 28%,#ffc2c8,#d7263d 60%,#8e1424);border-color:#6d0f1b}
+.gc-medal.m7{background:radial-gradient(circle at 35% 28%,#c8dcff,#2f5fd0 60%,#1b3a8a);border-color:#132a66}
+.gc-medal.m8{background:conic-gradient(from 200deg,#ff6b6b,#ffd93d,#6bcB77,#4d96ff,#9b5de5,#ff6b6b);border-color:#3a2a10}
+.gc-medal.locked.m6,.gc-medal.locked.m7,.gc-medal.locked.m8{filter:grayscale(.45);opacity:.45;border-style:dashed}
+.gc-medal.m6 .gc-stars,.gc-medal.m7 .gc-stars,.gc-medal.m8 .gc-stars{font-size:6px;letter-spacing:0}
+
+/* เหรียญของฉัน + นักล่าเหรียญ */
+.gc-mine{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.gc-mine input{width:100%;font:inherit;font-size:15px;padding:9px 16px;border:1.5px solid var(--accent);border-radius:99px;background:#fff;color:var(--text)}
+.gc-mine input:focus{outline:2px solid var(--strong);outline-offset:1px}
+.gc-mine ul,.gc-mine ol{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.gc-mine li{display:flex;align-items:center;gap:10px;background:#f6fbf8;border-radius:12px;padding:6px 10px}
+.gc-mine li .rk{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--deep);flex:none}
+.gc-mine li:first-child .rk{background:#e9b949;color:#fff}
+.gc-mine .who{min-width:84px;display:flex;flex-direction:column;line-height:1.2}
+.gc-mine .who small{color:var(--muted);font-size:11.5px}
+.gc-mine .icons{flex:1;display:flex;flex-wrap:wrap;gap:2px}
+.gc-mine .icons .gc-medal.sm{width:26px;height:26px;margin:0}
+.gc-mine .icons .gc-medal.sm:not(.pic){border-width:2px;font-size:8px}
+.gc-mine em{font-style:normal;font-weight:600;color:var(--strong);font-size:14px;white-space:nowrap}
+.gc-mine .empty{margin-top:8px;font-size:13px}
+.gc-hunters b{color:var(--deep)}
+@media(max-width:760px){.gc-mine{grid-template-columns:1fr}}
