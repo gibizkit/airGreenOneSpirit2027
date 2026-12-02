@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 11:40",
+ "generated": "2026-12-02 11:41",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 10:51 น.",
   "airTotal": 360,
@@ -825,7 +825,7 @@
  },
  "challenges": {
   "asOf": "2026-12-02 10:51",
-  "trackingSince": "2026-12-02 10:51",
+  "trackingSince": "2026-12-01 09:55",
   "items": [
    {
     "id": "first-step",
@@ -1191,11 +1191,77 @@
     "km": 2,
     "of": 151,
     "goal": 100,
-    "done": 0,
-    "moving": 0,
-    "partial": true,
-    "baseAt": "2026-12-02 10:51",
-    "winners": []
+    "done": 13,
+    "moving": 24,
+    "partial": false,
+    "baseAt": "2026-12-01 22:13",
+    "winners": [
+     {
+      "nick": "แบงค์",
+      "name": "The* Naw*",
+      "km": 17.06
+     },
+     {
+      "nick": "ชนม์",
+      "name": "Cho* Kae*",
+      "km": 11.98
+     },
+     {
+      "nick": "น้อย",
+      "name": "Jee* Jan*",
+      "km": 10.57
+     },
+     {
+      "nick": "เอก",
+      "name": "Aka* Tan*",
+      "km": 7.35
+     },
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*",
+      "km": 7.28
+     },
+     {
+      "nick": "บุ๊ค",
+      "name": "Tha* Kum*",
+      "km": 6.21
+     },
+     {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*",
+      "km": 6.06
+     },
+     {
+      "nick": "ฟ้า",
+      "name": "Jun* Kum*",
+      "km": 5.27
+     },
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*",
+      "km": 5.05
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*",
+      "km": 4.09
+     },
+     {
+      "nick": "คีม",
+      "name": "Nat* Kan*",
+      "km": 2.78
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "km": 2.49
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "km": 2.03
+     }
+    ]
    },
    {
     "id": "weekend",
@@ -1289,12 +1355,12 @@
      {
       "km": 100,
       "reached": true,
-      "at": null
+      "at": "2026-12-01 20:18"
      },
      {
       "km": 250,
       "reached": true,
-      "at": null
+      "at": "2026-12-01 21:55"
      },
      {
       "km": 500,
@@ -1315,6 +1381,427 @@
     "next": 500
    }
   ],
-  "feed": []
+  "feed": [
+   {
+    "at": "2026-12-02 10:51",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "ชนม์",
+      "name": "Cho* Kae*"
+     },
+     {
+      "nick": "แนท",
+      "name": "Suw* Kos*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-02 10:51",
+    "icon": "🔥",
+    "kind": "two-km",
+    "people": [
+     {
+      "nick": "ชนม์",
+      "name": "Cho* Kae*"
+     }
+    ],
+    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
+   },
+   {
+    "at": "2026-12-02 10:05",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "",
+      "name": "Sar* K*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-02 09:46",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "น้อย",
+      "name": "Jee* Jan*"
+     },
+     {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*"
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-02 09:46",
+    "icon": "🔥",
+    "kind": "two-km",
+    "people": [
+     {
+      "nick": "เอก",
+      "name": "Aka* Tan*"
+     },
+     {
+      "nick": "น้อย",
+      "name": "Jee* Jan*"
+     },
+     {
+      "nick": "ฟ้า",
+      "name": "Jun* Kum*"
+     },
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*"
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*"
+     },
+     {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*"
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*"
+     }
+    ],
+    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
+   },
+   {
+    "at": "2026-12-02 06:18",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "คีม",
+      "name": "Nat* Kan*"
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*"
+     },
+     {
+      "nick": "แบงค์",
+      "name": "The* Naw*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-02 06:18",
+    "icon": "🔥",
+    "kind": "two-km",
+    "people": [
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*"
+     },
+     {
+      "nick": "คีม",
+      "name": "Nat* Kan*"
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*"
+     },
+     {
+      "nick": "บุ๊ค",
+      "name": "Tha* Kum*"
+     },
+     {
+      "nick": "แบงค์",
+      "name": "The* Naw*"
+     }
+    ],
+    "text": "พิชิต 2 กม. ในช่วงชาเลนจ์แล้ว!"
+   },
+   {
+    "at": "2026-12-01 21:55",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*"
+     },
+     {
+      "nick": "โรส",
+      "name": "Wim* Cho*"
+     },
+     {
+      "nick": "ป้อ",
+      "name": "Uts* Rat*"
+     },
+     {
+      "nick": "",
+      "name": "Wak* Yee*"
+     },
+     {
+      "nick": "จุ๊บ",
+      "name": "Mee* The*"
+     },
+     {
+      "nick": "โฟร์โมสต์",
+      "name": "Avi* Sth*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-01 21:55",
+    "icon": "🎯",
+    "kind": "mission",
+    "text": "ทีมเขียวทะลุ 250 km! ปลดล็อกเหรียญ Mission 250"
+   },
+   {
+    "at": "2026-12-01 21:05",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "ป๊อป",
+      "name": "Jar* Cha*"
+     },
+     {
+      "nick": "แป้ง",
+      "name": "Kod* Lap*"
+     },
+     {
+      "nick": "พัด",
+      "name": "Pon* Baw*"
+     },
+     {
+      "nick": "อิ๋ม",
+      "name": "Pra* Pru*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-01 20:18",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "กานต์",
+      "name": "Ana* Kul*"
+     },
+     {
+      "nick": "มุกกี้",
+      "name": "Cha* Jir*"
+     },
+     {
+      "nick": "บัว",
+      "name": "Jit* Nga*"
+     },
+     {
+      "nick": "เฟิร์น",
+      "name": "Kan* Kaj*"
+     },
+     {
+      "nick": "ตาล",
+      "name": "Mat* Anu*"
+     },
+     {
+      "nick": "หนูนา",
+      "name": "Nap* Ket*"
+     },
+     {
+      "nick": "ไผ่",
+      "name": "Pan* Kon*"
+     },
+     {
+      "nick": "ว่าน",
+      "name": "Pee* Sri*"
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pha* Chu*"
+     },
+     {
+      "nick": "ป๋อม",
+      "name": "Pit* Jum*"
+     },
+     {
+      "nick": "บิงโก",
+      "name": "Pon* Suk*"
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tan* Sak*"
+     },
+     {
+      "nick": "เก่ง",
+      "name": "War* Mon*"
+     },
+     {
+      "nick": "กิ๊ฟ",
+      "name": "Kan* Sri*"
+     },
+     {
+      "nick": "ดล",
+      "name": "Tha* Tho*"
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tha* Wiw*"
+     },
+     {
+      "nick": "บุ๊ค",
+      "name": "Tha* Kum*"
+     },
+     {
+      "nick": "โก้",
+      "name": "Par* Pan*"
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*"
+     },
+     {
+      "nick": "กิ๊ฟท์",
+      "name": "Phi* Won*"
+     },
+     {
+      "nick": "เอ็ม",
+      "name": "Wit* Muk*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-01 20:18",
+    "icon": "🎯",
+    "kind": "mission",
+    "text": "ทีมเขียวทะลุ 100 km! ปลดล็อกเหรียญ Mission 100"
+   },
+   {
+    "at": "2026-12-01 14:01",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "",
+      "name": "Cha* Ati*"
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*"
+     },
+     {
+      "nick": "จู",
+      "name": "Man* Yan*"
+     },
+     {
+      "nick": "บีม",
+      "name": "Nat* Roo*"
+     },
+     {
+      "nick": "ตุล",
+      "name": "Nic* Kar*"
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*"
+     },
+     {
+      "nick": "ดรีม",
+      "name": "Pat* Rat*"
+     },
+     {
+      "nick": "นิก",
+      "name": "Tan* Jit*"
+     },
+     {
+      "nick": "ต้น",
+      "name": "Tha* Saw*"
+     },
+     {
+      "nick": "อ๊อฟ",
+      "name": "Cha* Tab*"
+     },
+     {
+      "nick": "ปุย",
+      "name": "Nut* Sat*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-01 10:48",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "เอก",
+      "name": "Aka* Tan*"
+     },
+     {
+      "nick": "อาร์ต",
+      "name": "Tre* Won*"
+     },
+     {
+      "nick": "ฟ้า",
+      "name": "Jun* Kum*"
+     },
+     {
+      "nick": "กุ้ง",
+      "name": "Kan* Muk*"
+     },
+     {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*"
+     },
+     {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*"
+     },
+     {
+      "nick": "นัท",
+      "name": "Piy* Sim*"
+     },
+     {
+      "nick": "กุ๊ก",
+      "name": "Run* Kun*"
+     },
+     {
+      "nick": "โจ",
+      "name": "Sam* Uta*"
+     },
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*"
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*"
+     },
+     {
+      "nick": "เอ๋ย",
+      "name": "Pat* Suk*"
+     },
+     {
+      "nick": "ยุ",
+      "name": "Yuw* Thu*"
+     },
+     {
+      "nick": "โจ",
+      "name": "Wor* Kit*"
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   }
+  ]
  }
 }

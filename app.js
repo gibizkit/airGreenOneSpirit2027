@@ -237,11 +237,12 @@ function challenges(C) {
   // แบนเนอร์ยินดี: ความสำเร็จของรอบล่าสุด ภายใน 36 ชม.
   const last = F[0], cheer = $('gcCheer');
   if (last && new Date() - bkkDate(last.at) < 36 * 36e5) {
-    const G = F.filter(e => e.at === last.at), P = G.flatMap(e => e.people || []);
-    const head = P.length ? `ยินดีด้วย! ${P.length} คนทำสำเร็จรอบล่าสุด` : `ยินดีด้วย! ${G[0].text}`;
+    const G = F.filter(e => e.at === last.at), P = G.flatMap(e => (e.people || []).map(p => ({ ...p, icon: e.icon })));
+    const uniq = new Set(P.map(p => p.nick + '|' + p.name)).size;
+    const head = P.length ? `ยินดีด้วย! ${uniq} คนทำสำเร็จรอบล่าสุด` : `ยินดีด้วย! ${G[0].text}`;
     const sub = P.length ? G.map(e => `${e.icon} ${e.text}`).join(' · ') : 'ขอบคุณทุกแรงขาของทีมเขียว 💚';
     cheer.innerHTML = `<div class="gc-conf"></div><div class="big">🎉</div><div><b>${esc(head)}</b><p>${esc(sub)}</p>
-      ${P.length ? `<div class="gc-names">${P.slice(0, 20).map(p => `<span class="gc-chip">💚 ${esc(pname(p))}</span>`).join('')}${P.length > 20 ? `<span class="gc-chip">+${P.length - 20}</span>` : ''}</div>` : ''}</div>`;
+      ${P.length ? `<div class="gc-names">${P.slice(0, 20).map(p => `<span class="gc-chip">${p.icon} ${esc(pname(p))}</span>`).join('')}${P.length > 20 ? `<span class="gc-chip">+${P.length - 20}</span>` : ''}</div>` : ''}</div>`;
     const col = ['#8ccfa5', '#2f7f52', '#e9b949', '#f2a99e', '#a3cdf0'], cf = cheer.querySelector('.gc-conf');
     for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${col[i % 5]};animation-delay:${Math.random() * 3}s`; cf.appendChild(e); }
     cheer.hidden = false;
