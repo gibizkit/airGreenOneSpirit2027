@@ -515,3 +515,14 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-find .gc-mine input{max-width:520px}
 .gc-find .gc-hunters ol{max-width:720px}
 .gc-mine .icons .gc-medal.sm{width:30px;height:30px}
+/* ภาพรวม: กระชับพื้นที่ */
+.ov-two{align-items:start}
+.ov-two .card{padding:16px 18px}
+.ov-two .bars .row{padding:5px 8px}
+.ov-two .gap-box{margin-top:10px;padding:7px 12px;font-size:13.5px}
+.ov-mini{margin-top:4px}
+.ov-mini li{padding:5px 0}
+.ov-upd{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.ov-upd b{color:var(--deep);font-weight:600}
+#ov .sub{margin-bottom:14px}
+#ov details.ov-table{padding:12px 18px}
