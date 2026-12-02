@@ -133,7 +133,8 @@ def air_people():
             continue
         tf = str(r[2]).strip()
         nk, en = nick.get(tf.lower(), ("", ""))
-        out.append({"key": tf, "nick": nk, "name": en or tf, "km": round(num(r[4]) + num(r[5]), 2)})
+        out.append({"key": tf, "nick": nk, "name": en or tf, "km": round(num(r[4]) + num(r[5]), 2),
+                    "approved": round(num(r[4]), 2)})
     return out
 
 

@@ -533,3 +533,4 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .ov-sub .ov-upd:empty{display:none}
 .ov-sub h2{margin:0}
 #ov .ov-table{padding:14px 18px}.ov-table-h{display:block;color:var(--deep);margin-bottom:4px}
+.gc-ok{font-size:11.5px;color:var(--muted);font-weight:400}

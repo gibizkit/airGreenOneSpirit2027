@@ -277,7 +277,7 @@ function challenges(C) {
       const face = l => BADGE_IMG.has(l.id) ? ['pic', `<img src="assets/badges/${l.id}.webp?v=${BADGE_V}" alt="">`] : [`d${L.indexOf(l) + 1}`, distFace(l)];
       const rows = L.map(l => `<div class="gc-dist"><span class="gc-medal sm ${face(l)[0]} ${l.done ? '' : 'locked'}">${face(l)[1]}</span>
         <span><b>${esc(l.title)}</b><small>วิ่งรวดเดียว ≥ ${l.km} km</small></span><em>${l.done} คน</em></div>`).join('');
-      const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับทุกครั้งที่วิ่งตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บ Badge ไว้ตลอด';
+      const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับเฉพาะผลที่<b>อนุมัติแล้ว</b> ตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บ Badge ไว้ตลอด';
       return card(c, `<div class="gc-dists">${rows}</div><div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'team_ladder') {
@@ -295,7 +295,7 @@ function challenges(C) {
       const tro = S.map(s => { const id = `mission-${s.km}`, st = s.reached ? 'ok' : s.km === c.next ? 'now' : 'lock';
         const face = BADGE_IMG.has(id) ? `<img src="assets/badges/${id}.webp?v=${BADGE_V}" alt="">` : `<span>${k(s.km)}</span>`;
         return `<div class="gc-tro ${st}" title="${s.reached ? 'ปลดล็อกแล้ว' : 'อีก ' + nf(s.km - c.total) + ' km'}">${face}<b>${k(s.km)}</b></div>`; }).join('');
-      return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km</span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
+      return card(c, `<div class="gc-nums"><span><b>${nf(c.total)}</b> km <small class="gc-ok">อนุมัติแล้ว${c.pending ? ` · รออีก ${nf(c.pending)}` : ''}</small></span><span>${c.next ? `ขั้นต่อไป ${c.next.toLocaleString()} km` : 'ครบทุกขั้น!'}</span></div>
         ${c.next ? scale(c, S) : ''}<div class="gc-tros">${tro}</div><div class="gc-cta">${c.next ? `🚀 อีก <b>${nf(c.next - c.total)} km</b> ถึงขั้น ${c.next.toLocaleString()} — ปลดล็อก Trophy ทีม` : '🏆 ทีมเขียวพิชิตทุกขั้นแล้ว!'}</div>`);
     }
     return '';
@@ -522,7 +522,11 @@ fetch('data.json', { cache: 'no-cache' })
     virtualRun(d.virtualRun);
     games(d.athletes);
     if (d.challenges) challenges(d.challenges);
-    const g = new Date(d.generated.replace(' ', 'T') + ':00+07:00');
+    // ใช้เวลาที่ดึงข้อมูลจาก thai.fit จริง (virtualRun.updated) ถ้าไม่มีค่อยใช้เวลาที่สร้างไฟล์
+    const m = /(\d{1,2}) (\S+) (\d{4}) (\d{1,2}):(\d{2})/.exec(d.virtualRun.updated || '');
+    const mi = m ? TH_M.indexOf(m[2]) : -1;
+    const g = mi >= 0 ? new Date(`${+m[3] > 2400 ? m[3] - 543 : m[3]}-${String(mi + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}T${m[4].padStart(2, '0')}:${m[5]}:00+07:00`)
+      : new Date(d.generated.replace(' ', 'T') + ':00+07:00');
     const opt = { timeZone: 'Asia/Bangkok' };
     const txt = isNaN(g) ? d.generated
       : g.toLocaleString('th-TH', { ...opt, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
