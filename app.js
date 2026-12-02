@@ -13,7 +13,7 @@ const UPCOMING = [
     dress: 'Dress code: ใส่อะไรก็ได้ ที่มีสีเขียว 💚',
     link: 'https://www.google.com/maps/search/?api=1&query=Meeting+Point+Benjakitti', linkText: 'เปิดแผนที่' },
   { start: '2026-12-03T00:00:00+07:00', end: '2026-12-03T23:59:59+07:00', icon: '🚶',
-    title: '#เดินพอดี~วิ่งพอได้', when: 'ทั้งวัน · เช้า กลางวัน เย็น',
+    title: 'เดินยังไงให้ได้ 2 โล', when: 'ทั้งวัน · เช้า กลางวัน เย็น',
     detail: 'เช้า กลางวัน เย็น ขอคนละ 2 km จุ๊บจิ๊บ 💚',
     link: JOIN_URL, linkText: 'เข้าห้องทีมเขียว' },
 ];
