@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-02 21:10",
+ "generated": "2026-12-02 22:28",
  "virtualRun": {
-  "updated": "2 ธ.ค. 2026 21:04 น.",
+  "updated": "2 ธ.ค. 2026 22:27 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,44 +9,44 @@
     "label": "Air (เขียว)",
     "members": 156,
     "strava": 156,
-    "submitted": 88,
-    "pending": 274.49,
+    "submitted": 89,
+    "pending": 290.32,
     "approved": 328.98,
     "finished": 51,
-    "total": 603.47
+    "total": 619.3
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 148,
     "strava": 137,
-    "submitted": 74,
-    "pending": 167.87,
+    "submitted": 75,
+    "pending": 191.53,
     "approved": 386.12,
     "finished": 53,
-    "total": 553.99
+    "total": 577.65
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 202,
-    "strava": 177,
-    "submitted": 113,
-    "pending": 169.75,
+    "strava": 178,
+    "submitted": 116,
+    "pending": 239.53,
     "approved": 478.32,
     "finished": 75,
-    "total": 648.07
+    "total": 717.85
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 149,
     "strava": 137,
-    "submitted": 87,
-    "pending": 232.12,
+    "submitted": 89,
+    "pending": 308.07,
     "approved": 350.85,
     "finished": 62,
-    "total": 582.97
+    "total": 658.92
    }
   ],
   "noStrava": [],
@@ -82,9 +82,9 @@
    {
     "nick": "ตั๊ก",
     "name": "Thi* Kit*",
-    "km": 18.63,
+    "km": 19.76,
     "approved": 7.09,
-    "pending": 11.54
+    "pending": 12.67
    },
    {
     "nick": "อาร์ต",
@@ -101,25 +101,25 @@
     "pending": 11.12
    },
    {
+    "nick": "นิก",
+    "name": "Tan* Jit*",
+    "km": 16.95,
+    "approved": 5.22,
+    "pending": 11.73
+   },
+   {
     "nick": "โจ",
     "name": "Sam* Uta*",
-    "km": 15.89,
+    "km": 16.54,
     "approved": 15.71,
-    "pending": 0.18
+    "pending": 0.83
    },
    {
-    "nick": "รัน",
-    "name": "Sar* Pol*",
-    "km": 14.39,
-    "approved": 0.0,
-    "pending": 14.39
-   },
-   {
-    "nick": "",
-    "name": "Pho* Git*",
-    "km": 13.69,
-    "approved": 4.03,
-    "pending": 9.66
+    "nick": "อิ๋ม",
+    "name": "Pra* Pru*",
+    "km": 15.93,
+    "approved": 10.92,
+    "pending": 5.01
    }
   ]
  },
@@ -811,13 +811,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-02 21:04",
+  "asOf": "2026-12-02 22:27",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-02",
    "since": "2026-12-01 22:13",
-   "asOf": "2026-12-02 21:04",
-   "count": 33,
+   "asOf": "2026-12-02 22:27",
+   "count": 34,
    "people": [
     {
      "nick": "แบงค์",
@@ -975,6 +975,17 @@
       "5f9527d0bfff"
      ],
      "km": 4.07
+    },
+    {
+     "nick": "บลิ้ง",
+     "name": "Sut* Tha*",
+     "k": [
+      "16b8d18cdee3",
+      "4b860cccc2ec",
+      "836da3735e67",
+      "c7ba1ef3b757"
+     ],
+     "km": 3.25
     },
     {
      "nick": "",
@@ -1138,10 +1149,11 @@
      "km": 0.04
     },
     {
-     "nick": "",
-     "name": "Sar* K*",
+     "nick": "นุ้ย",
+     "name": "Sar* Kon*",
      "k": [
-      "63cbbf8c21f8"
+      "63cbbf8c21f8",
+      "b7565a2db69c"
      ],
      "km": 0.03
     }
@@ -1158,9 +1170,9 @@
    {
     "date": "2026-12-02",
     "approved": 39.65,
-    "pending": 274.49,
-    "people": 68,
-    "runs": 135
+    "pending": 290.32,
+    "people": 70,
+    "runs": 141
    }
   ],
   "items": [
@@ -1358,7 +1370,7 @@
       "km": 7.03
      },
      {
-      "nick": "",
+      "nick": "เกว",
       "name": "Wak* Yee*",
       "k": [
        "368769e28ba1",
@@ -1583,7 +1595,7 @@
       "km": 3.1
      },
      {
-      "nick": "",
+      "nick": "จ๊ะเอ๋ย",
       "name": "Cha* Ati*",
       "k": [
        "5f2c41c5de6a",
@@ -1763,10 +1775,11 @@
       "km": 0.31
      },
      {
-      "nick": "",
-      "name": "Sar* K*",
+      "nick": "นุ้ย",
+      "name": "Sar* Kon*",
       "k": [
-       "63cbbf8c21f8"
+       "63cbbf8c21f8",
+       "b7565a2db69c"
       ],
       "km": 0.03
      }
@@ -1786,7 +1799,7 @@
     "of": 156,
     "goal": 100,
     "done": 42,
-    "moving": 46,
+    "moving": 47,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -1965,7 +1978,7 @@
         "at": "2026-12-01 08:17"
        },
        {
-        "nick": "",
+        "nick": "จ๊ะเอ๋ย",
         "name": "Cha* Ati*",
         "k": [
          "5f2c41c5de6a",
@@ -2050,7 +2063,7 @@
         "at": "2026-12-01 18:17"
        },
        {
-        "nick": "",
+        "nick": "เกว",
         "name": "Wak* Yee*",
         "k": [
          "368769e28ba1",
@@ -2431,7 +2444,7 @@
         "at": "2026-12-01 18:17"
        },
        {
-        "nick": "",
+        "nick": "เกว",
         "name": "Wak* Yee*",
         "k": [
          "368769e28ba1",
@@ -2646,7 +2659,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-02 21:04"
+    "runsAt": "2026-12-02 22:27"
    },
    {
     "id": "mission",
@@ -2664,7 +2677,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 274.49,
+    "pending": 290.32,
     "steps": [
      {
       "km": 100,
@@ -2717,6 +2730,14 @@
     "kind": "first-step",
     "people": [
      {
+      "nick": "ต่อ",
+      "name": "Tor* Kas*",
+      "k": [
+       "2eb7a7138772",
+       "d6b156c2ec8a"
+      ]
+     },
+     {
       "nick": "น้อย",
       "name": "Jee* Jan*",
       "k": [
@@ -2725,18 +2746,11 @@
       ]
      },
      {
-      "nick": "",
-      "name": "Sar* K*",
+      "nick": "นุ้ย",
+      "name": "Sar* Kon*",
       "k": [
-       "63cbbf8c21f8"
-      ]
-     },
-     {
-      "nick": "ต่อ",
-      "name": "Tor* Kas*",
-      "k": [
-       "2eb7a7138772",
-       "d6b156c2ec8a"
+       "63cbbf8c21f8",
+       "b7565a2db69c"
       ]
      }
     ],
@@ -2814,110 +2828,37 @@
     "kind": "first-step",
     "people": [
      {
-      "nick": "เอก",
-      "name": "Aka* Tan*",
+      "nick": "โจ",
+      "name": "Sam* Uta*",
       "k": [
-       "a39ac00cf3af",
-       "c9b02ac00571",
-       "e808f5a0e064"
+       "8c8b1f059e09",
+       "b948171f81c1"
       ]
      },
      {
-      "nick": "กานต์",
-      "name": "Ana* Kul*",
+      "nick": "ป๋อม",
+      "name": "Pit* Jum*",
       "k": [
-       "be30545f8dc4",
-       "f6e137e77083"
+       "5dd38c8ef911",
+       "8c6ba1bb6bdb"
       ]
      },
      {
-      "nick": "ข้าวโพด",
-      "name": "Anu* Nea*",
+      "nick": "โจ",
+      "name": "Wor* Kit*",
       "k": [
-       "d0194fe9b17f",
-       "d6a97e06cc89"
+       "2952fc5e5063",
+       "2fb8b8b2a861",
+       "763713d4a865",
+       "c5f19f00235c"
       ]
      },
      {
-      "nick": "อาร์ต",
-      "name": "Tre* Won*",
+      "nick": "เพชร",
+      "name": "Tan* Sak*",
       "k": [
-       "0e4629e5ad47",
-       "45195c2c4a6f",
-       "c354babf7c03",
-       "cbbc75f454e3"
-      ]
-     },
-     {
-      "nick": "",
-      "name": "Cha* Ati*",
-      "k": [
-       "5f2c41c5de6a",
-       "b290584e5b22"
-      ]
-     },
-     {
-      "nick": "มุกกี้",
-      "name": "Cha* Jir*",
-      "k": [
-       "2b9e59b21898",
-       "733b9123211d"
-      ]
-     },
-     {
-      "nick": "ชุ",
-      "name": "Chu* Tan*",
-      "k": [
-       "33692ec01e1f",
-       "34cb51eb2dbe"
-      ]
-     },
-     {
-      "nick": "ป๊อป",
-      "name": "Jar* Cha*",
-      "k": [
-       "205c6bb03b82",
-       "aeca51b36c84"
-      ]
-     },
-     {
-      "nick": "บัว",
-      "name": "Jit* Nga*",
-      "k": [
-       "0143f4978543",
-       "f7dcf07a4c8c"
-      ]
-     },
-     {
-      "nick": "กุ้ง",
-      "name": "Kan* Muk*",
-      "k": [
-       "272d84a2b822",
-       "570171c3420d"
-      ]
-     },
-     {
-      "nick": "เฟิร์น",
-      "name": "Kan* Kaj*",
-      "k": [
-       "c3b6f05ce983",
-       "ce1baf7a14cf"
-      ]
-     },
-     {
-      "nick": "แป้ง",
-      "name": "Kod* Lap*",
-      "k": [
-       "88e95783483c",
-       "f417b41f6b44"
-      ]
-     },
-     {
-      "nick": "แม็ค",
-      "name": "Kor* Suk*",
-      "k": [
-       "5878d91317b9",
-       "eebef7e9a993"
+       "c3441bb8fdbe",
+       "e1de52d0b8f4"
       ]
      },
      {
@@ -2929,35 +2870,43 @@
       ]
      },
      {
-      "nick": "ตาล",
-      "name": "Mat* Anu*",
+      "nick": "อิ๋ม",
+      "name": "Pra* Pru*",
       "k": [
-       "0b049a7b79a3",
-       "aef10aa0439c"
+       "bf9c2d29be4c",
+       "ca677c00fc31"
       ]
      },
      {
-      "nick": "หนูนา",
-      "name": "Nap* Ket*",
+      "nick": "ป้อ",
+      "name": "Uts* Rat*",
       "k": [
-       "a66706b4bc94",
-       "c8cef1efc5c5"
+       "a30106003f7a",
+       "c9bc6d4cd952"
       ]
      },
      {
-      "nick": "บีม",
-      "name": "Nat* Roo*",
+      "nick": "เฟิร์น",
+      "name": "Kan* Kaj*",
       "k": [
-       "194a5b7017dd",
-       "8981f0f7462e"
+       "c3b6f05ce983",
+       "ce1baf7a14cf"
       ]
      },
      {
-      "nick": "คีม",
-      "name": "Nat* Kan*",
+      "nick": "บัว",
+      "name": "Jit* Nga*",
       "k": [
-       "569ceeced68a",
-       "849450262706"
+       "0143f4978543",
+       "f7dcf07a4c8c"
+      ]
+     },
+     {
+      "nick": "เก่ง",
+      "name": "War* Mon*",
+      "k": [
+       "04f4799186e9",
+       "c90b4e9ad43a"
       ]
      },
      {
@@ -2969,45 +2918,46 @@
       ]
      },
      {
-      "nick": "นุ๊ก",
-      "name": "Pat* Tun*",
-      "k": [
-       "0b1579751581",
-       "27093a3bf7f9",
-       "4335ebbf91fc"
-      ]
-     },
-     {
-      "nick": "พัด",
-      "name": "Pon* Baw*",
-      "k": [
-       "926d58f19ed1",
-       "d2d147facff5",
-       "fcec103a862b"
-      ]
-     },
-     {
-      "nick": "กิ๊บ",
-      "name": "Pai* Kur*",
-      "k": [
-       "1868581737a4",
-       "5ebe2d485cf3"
-      ]
-     },
-     {
-      "nick": "ไผ่",
-      "name": "Pan* Kon*",
-      "k": [
-       "7ef9c32192cf",
-       "ffd342846225"
-      ]
-     },
-     {
       "nick": "ดรีม",
       "name": "Pat* Rat*",
       "k": [
        "3a1644525e16",
        "5e2c078fc285"
+      ]
+     },
+     {
+      "nick": "เบียร์",
+      "name": "Kor* Ron*",
+      "k": [
+       "24847561d0db",
+       "3ea6020f5486",
+       "4733bd13fa36",
+       "92d51782f65e"
+      ]
+     },
+     {
+      "nick": "เอก",
+      "name": "Aka* Tan*",
+      "k": [
+       "a39ac00cf3af",
+       "c9b02ac00571",
+       "e808f5a0e064"
+      ]
+     },
+     {
+      "nick": "กิ่ง",
+      "name": "Tha* Mat*",
+      "k": [
+       "61c89af1c2f4",
+       "ffde386f0b94"
+      ]
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "k": [
+       "1105f7617a98",
+       "ecf751773696"
       ]
      },
      {
@@ -3027,273 +2977,11 @@
       ]
      },
      {
-      "nick": "ป๋อม",
-      "name": "Pit* Jum*",
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
       "k": [
-       "5dd38c8ef911",
-       "8c6ba1bb6bdb"
-      ]
-     },
-     {
-      "nick": "นัท",
-      "name": "Piy* Sim*",
-      "k": [
-       "972d984dda10",
-       "d253cec64b53"
-      ]
-     },
-     {
-      "nick": "บิงโก",
-      "name": "Pon* Suk*",
-      "k": [
-       "d212c6a5058d",
-       "e0799ee24a17"
-      ]
-     },
-     {
-      "nick": "อิ๋ม",
-      "name": "Pra* Pru*",
-      "k": [
-       "bf9c2d29be4c",
-       "ca677c00fc31"
-      ]
-     },
-     {
-      "nick": "โรส",
-      "name": "Wim* Cho*",
-      "k": [
-       "0ea58c9c053f",
-       "422df9ae60c1",
-       "8f02da7ddb60"
-      ]
-     },
-     {
-      "nick": "กุ๊ก",
-      "name": "Run* Kun*",
-      "k": [
-       "094b350f9c0f",
-       "5741dc92d3a6"
-      ]
-     },
-     {
-      "nick": "โจ",
-      "name": "Sam* Uta*",
-      "k": [
-       "8c8b1f059e09",
-       "b948171f81c1"
-      ]
-     },
-     {
-      "nick": "เพชร",
-      "name": "Tan* Sak*",
-      "k": [
-       "c3441bb8fdbe",
-       "e1de52d0b8f4"
-      ]
-     },
-     {
-      "nick": "นิก",
-      "name": "Tan* Jit*",
-      "k": [
-       "060fe4443a62",
-       "5298fbca7d31"
-      ]
-     },
-     {
-      "nick": "กิ่ง",
-      "name": "Tha* Mat*",
-      "k": [
-       "61c89af1c2f4",
-       "ffde386f0b94"
-      ]
-     },
-     {
-      "nick": "ต้น",
-      "name": "Tha* Saw*",
-      "k": [
-       "1d822c41b74b",
-       "5cc1621d2b69"
-      ]
-     },
-     {
-      "nick": "ตั๊ก",
-      "name": "Thi* Kit*",
-      "k": [
-       "1105f7617a98",
-       "ecf751773696"
-      ]
-     },
-     {
-      "nick": "ป้อ",
-      "name": "Uts* Rat*",
-      "k": [
-       "a30106003f7a",
-       "c9bc6d4cd952"
-      ]
-     },
-     {
-      "nick": "",
-      "name": "Wak* Yee*",
-      "k": [
-       "368769e28ba1",
-       "ad42dec002ae"
-      ]
-     },
-     {
-      "nick": "เก่ง",
-      "name": "War* Mon*",
-      "k": [
-       "04f4799186e9",
-       "c90b4e9ad43a"
-      ]
-     },
-     {
-      "nick": "กิ๊ฟ",
-      "name": "Kan* Sri*",
-      "k": [
-       "287818c6982b",
-       "3caa13c62915",
-       "69edfc4d29ca",
-       "7386dad3c9a7"
-      ]
-     },
-     {
-      "nick": "เบียร์",
-      "name": "Kor* Ron*",
-      "k": [
-       "24847561d0db",
-       "3ea6020f5486",
-       "4733bd13fa36",
-       "92d51782f65e"
-      ]
-     },
-     {
-      "nick": "อ๊อฟ",
-      "name": "Cha* Tab*",
-      "k": [
-       "4c5f5624fa00",
-       "5aa355890457",
-       "b5134a5526fc",
-       "beef065ee39f"
-      ]
-     },
-     {
-      "nick": "ดล",
-      "name": "Tha* Tho*",
-      "k": [
-       "39d60bf8f317",
-       "5dd110a9a4f1",
-       "b60f5134cedc",
-       "ecb24fc8bbb9"
-      ]
-     },
-     {
-      "nick": "เพชร",
-      "name": "Tha* Wiw*",
-      "k": [
-       "16d8c4f7ebd0",
-       "51baf639cb75",
-       "b60f5134cedc",
-       "ca3200cc5817"
-      ]
-     },
-     {
-      "nick": "บุ๊ค",
-      "name": "Tha* Kum*",
-      "k": [
-       "50d09b3f905f",
-       "66e5601b0702",
-       "7890e1139d74",
-       "b93c2782f361"
-      ]
-     },
-     {
-      "nick": "ปุย",
-      "name": "Nut* Sat*",
-      "k": [
-       "9e2bce0eade5",
-       "a7f3f0c61669",
-       "cd13e447734a"
-      ]
-     },
-     {
-      "nick": "โก้",
-      "name": "Par* Pan*",
-      "k": [
-       "095e588587dd",
-       "1cc92880fda6",
-       "7b22b40791cd",
-       "7d566aa7fcca"
-      ]
-     },
-     {
-      "nick": "",
-      "name": "Pho* Git*",
-      "k": [
-       "11c75e0f5bc5",
-       "2d609cab77dc",
-       "9a825b9f7115",
-       "dc6353588b9b"
-      ]
-     },
-     {
-      "nick": "เอ๋ย",
-      "name": "Pat* Suk*",
-      "k": [
-       "4704b7518240",
-       "5e2c078fc285",
-       "cd427c17257d",
-       "ddd99743a978"
-      ]
-     },
-     {
-      "nick": "กิ๊ฟท์",
-      "name": "Phi* Won*",
-      "k": [
-       "2759b8bdb13a",
-       "4ef2e16d6f7a",
-       "73b38060b257",
-       "c6a3c938e350"
-      ]
-     },
-     {
-      "nick": "จุ๊บ",
-      "name": "Mee* The*",
-      "k": [
-       "46cf2b452d4e",
-       "6f2836d4fb94",
-       "e4da3a4c6e4e",
-       "ede166d2955d"
-      ]
-     },
-     {
-      "nick": "ยุ",
-      "name": "Yuw* Thu*",
-      "k": [
-       "297377799de3",
-       "d1595ac0e88f",
-       "ec7e9871ccd8",
-       "ee23bb346cec"
-      ]
-     },
-     {
-      "nick": "โจ",
-      "name": "Wor* Kit*",
-      "k": [
-       "2952fc5e5063",
-       "2fb8b8b2a861",
-       "763713d4a865",
-       "c5f19f00235c"
-      ]
-     },
-     {
-      "nick": "เอ็ม",
-      "name": "Wit* Muk*",
-      "k": [
-       "15bd8ad6903a",
-       "70877915542b",
-       "83493978b6df",
-       "939978506713"
+       "1868581737a4",
+       "5ebe2d485cf3"
       ]
      },
      {
@@ -3307,6 +2995,30 @@
       ]
      },
      {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*",
+      "k": [
+       "5878d91317b9",
+       "eebef7e9a993"
+      ]
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*",
+      "k": [
+       "33692ec01e1f",
+       "34cb51eb2dbe"
+      ]
+     },
+     {
+      "nick": "เกว",
+      "name": "Wak* Yee*",
+      "k": [
+       "368769e28ba1",
+       "ad42dec002ae"
+      ]
+     },
+     {
       "nick": "แบงค์",
       "name": "The* Naw*",
       "k": [
@@ -3314,6 +3026,308 @@
        "c1325e09cda3",
        "d14c70c4d69d",
        "d4c073e738c8"
+      ]
+     },
+     {
+      "nick": "นัท",
+      "name": "Piy* Sim*",
+      "k": [
+       "972d984dda10",
+       "d253cec64b53"
+      ]
+     },
+     {
+      "nick": "อ๊อฟ",
+      "name": "Cha* Tab*",
+      "k": [
+       "4c5f5624fa00",
+       "5aa355890457",
+       "b5134a5526fc",
+       "beef065ee39f"
+      ]
+     },
+     {
+      "nick": "กุ้ง",
+      "name": "Kan* Muk*",
+      "k": [
+       "272d84a2b822",
+       "570171c3420d"
+      ]
+     },
+     {
+      "nick": "อาร์ต",
+      "name": "Tre* Won*",
+      "k": [
+       "0e4629e5ad47",
+       "45195c2c4a6f",
+       "c354babf7c03",
+       "cbbc75f454e3"
+      ]
+     },
+     {
+      "nick": "เอ๋ย",
+      "name": "Pat* Suk*",
+      "k": [
+       "4704b7518240",
+       "5e2c078fc285",
+       "cd427c17257d",
+       "ddd99743a978"
+      ]
+     },
+     {
+      "nick": "ตาล",
+      "name": "Mat* Anu*",
+      "k": [
+       "0b049a7b79a3",
+       "aef10aa0439c"
+      ]
+     },
+     {
+      "nick": "ยุ",
+      "name": "Yuw* Thu*",
+      "k": [
+       "297377799de3",
+       "d1595ac0e88f",
+       "ec7e9871ccd8",
+       "ee23bb346cec"
+      ]
+     },
+     {
+      "nick": "กานต์",
+      "name": "Ana* Kul*",
+      "k": [
+       "be30545f8dc4",
+       "f6e137e77083"
+      ]
+     },
+     {
+      "nick": "เพชร",
+      "name": "Tha* Wiw*",
+      "k": [
+       "16d8c4f7ebd0",
+       "51baf639cb75",
+       "b60f5134cedc",
+       "ca3200cc5817"
+      ]
+     },
+     {
+      "nick": "ปุย",
+      "name": "Nut* Sat*",
+      "k": [
+       "9e2bce0eade5",
+       "a7f3f0c61669",
+       "cd13e447734a"
+      ]
+     },
+     {
+      "nick": "ข้าวโพด",
+      "name": "Anu* Nea*",
+      "k": [
+       "d0194fe9b17f",
+       "d6a97e06cc89"
+      ]
+     },
+     {
+      "nick": "มุกกี้",
+      "name": "Cha* Jir*",
+      "k": [
+       "2b9e59b21898",
+       "733b9123211d"
+      ]
+     },
+     {
+      "nick": "เอ็ม",
+      "name": "Wit* Muk*",
+      "k": [
+       "15bd8ad6903a",
+       "70877915542b",
+       "83493978b6df",
+       "939978506713"
+      ]
+     },
+     {
+      "nick": "คีม",
+      "name": "Nat* Kan*",
+      "k": [
+       "569ceeced68a",
+       "849450262706"
+      ]
+     },
+     {
+      "nick": "ต้น",
+      "name": "Tha* Saw*",
+      "k": [
+       "1d822c41b74b",
+       "5cc1621d2b69"
+      ]
+     },
+     {
+      "nick": "บุ๊ค",
+      "name": "Tha* Kum*",
+      "k": [
+       "50d09b3f905f",
+       "66e5601b0702",
+       "7890e1139d74",
+       "b93c2782f361"
+      ]
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*",
+      "k": [
+       "11c75e0f5bc5",
+       "2d609cab77dc",
+       "9a825b9f7115",
+       "dc6353588b9b"
+      ]
+     },
+     {
+      "nick": "หนูนา",
+      "name": "Nap* Ket*",
+      "k": [
+       "a66706b4bc94",
+       "c8cef1efc5c5"
+      ]
+     },
+     {
+      "nick": "บีม",
+      "name": "Nat* Roo*",
+      "k": [
+       "194a5b7017dd",
+       "8981f0f7462e"
+      ]
+     },
+     {
+      "nick": "แป้ง",
+      "name": "Kod* Lap*",
+      "k": [
+       "88e95783483c",
+       "f417b41f6b44"
+      ]
+     },
+     {
+      "nick": "จ๊ะเอ๋ย",
+      "name": "Cha* Ati*",
+      "k": [
+       "5f2c41c5de6a",
+       "b290584e5b22"
+      ]
+     },
+     {
+      "nick": "กิ๊ฟท์",
+      "name": "Phi* Won*",
+      "k": [
+       "2759b8bdb13a",
+       "4ef2e16d6f7a",
+       "73b38060b257",
+       "c6a3c938e350"
+      ]
+     },
+     {
+      "nick": "กุ๊ก",
+      "name": "Run* Kun*",
+      "k": [
+       "094b350f9c0f",
+       "5741dc92d3a6"
+      ]
+     },
+     {
+      "nick": "ดล",
+      "name": "Tha* Tho*",
+      "k": [
+       "39d60bf8f317",
+       "5dd110a9a4f1",
+       "b60f5134cedc",
+       "ecb24fc8bbb9"
+      ]
+     },
+     {
+      "nick": "ไผ่",
+      "name": "Pan* Kon*",
+      "k": [
+       "7ef9c32192cf",
+       "ffd342846225"
+      ]
+     },
+     {
+      "nick": "ป๊อป",
+      "name": "Jar* Cha*",
+      "k": [
+       "205c6bb03b82",
+       "aeca51b36c84"
+      ]
+     },
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*",
+      "k": [
+       "0b1579751581",
+       "27093a3bf7f9",
+       "4335ebbf91fc"
+      ]
+     },
+     {
+      "nick": "บิงโก",
+      "name": "Pon* Suk*",
+      "k": [
+       "d212c6a5058d",
+       "e0799ee24a17"
+      ]
+     },
+     {
+      "nick": "กิ๊ฟ",
+      "name": "Kan* Sri*",
+      "k": [
+       "287818c6982b",
+       "3caa13c62915",
+       "69edfc4d29ca",
+       "7386dad3c9a7"
+      ]
+     },
+     {
+      "nick": "โก้",
+      "name": "Par* Pan*",
+      "k": [
+       "095e588587dd",
+       "1cc92880fda6",
+       "7b22b40791cd",
+       "7d566aa7fcca"
+      ]
+     },
+     {
+      "nick": "นิก",
+      "name": "Tan* Jit*",
+      "k": [
+       "060fe4443a62",
+       "5298fbca7d31"
+      ]
+     },
+     {
+      "nick": "โรส",
+      "name": "Wim* Cho*",
+      "k": [
+       "0ea58c9c053f",
+       "422df9ae60c1",
+       "8f02da7ddb60"
+      ]
+     },
+     {
+      "nick": "จุ๊บ",
+      "name": "Mee* The*",
+      "k": [
+       "46cf2b452d4e",
+       "6f2836d4fb94",
+       "e4da3a4c6e4e",
+       "ede166d2955d"
+      ]
+     },
+     {
+      "nick": "พัด",
+      "name": "Pon* Baw*",
+      "k": [
+       "926d58f19ed1",
+       "d2d147facff5",
+       "fcec103a862b"
       ]
      }
     ],
@@ -3385,7 +3399,7 @@
       ]
      },
      {
-      "nick": "",
+      "nick": "จ๊ะเอ๋ย",
       "name": "Cha* Ati*",
       "k": [
        "5f2c41c5de6a",
@@ -3454,7 +3468,7 @@
       ]
      },
      {
-      "nick": "",
+      "nick": "เกว",
       "name": "Wak* Yee*",
       "k": [
        "368769e28ba1",
@@ -3738,7 +3752,7 @@
       ]
      },
      {
-      "nick": "",
+      "nick": "เกว",
       "name": "Wak* Yee*",
       "k": [
        "368769e28ba1",
