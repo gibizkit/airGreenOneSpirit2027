@@ -31,8 +31,8 @@ function weekendEvents() {
       show: new Date(sat.getTime() - WEEKEND_LEAD_DAYS * 864e5).toISOString(),
       dateBox: ['ส.–อา.', `${day(sat)}–${day(sun)}`, mo], icon: '🌪️',
       title: `Cyclone Weekend #${n}`, when: `เสาร์–อาทิตย์ ${day(sat)}–${day(sun)} ${mo} · เวลาไหนก็ได้`,
-      detail: `เดินหรือวิ่ง "ครั้งเดียว" ให้ถึง ${WEEKEND_KM} km ในวันหยุดนี้ รับ Batch Weekend #${n} 🌪️ ชวนเพื่อนไปด้วยกันได้นะ`,
-      img: `weekend-${n}`, link: '#badge', linkText: `ดู Batch Weekend #${n}` });
+      detail: `เดินหรือวิ่ง "ครั้งเดียว" ให้ถึง ${WEEKEND_KM} km ในวันหยุดนี้ รับ Badge Weekend #${n} 🌪️ ชวนเพื่อนไปด้วยกันได้นะ`,
+      img: `weekend-${n}`, link: '#badge', linkText: `ดู Badge Weekend #${n}` });
   }
   return out;
 }
@@ -208,7 +208,7 @@ async function nameKey(t) {
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 12);
 }
 
-// ===== Batch ของฉัน: ค้นชื่อแล้วเห็นเหรียญส่วนตัวที่สะสมได้ + นักล่า Batch Top 5 =====
+// ===== Badge ของฉัน: ค้นชื่อแล้วเห็นเหรียญส่วนตัวที่สะสมได้ + นักล่า Badge Top 5 =====
 function myBadges(MINE) {
   const total = MINE.length, ppl = new Map();
   MINE.forEach(w => (w.people || []).forEach(p => {
@@ -219,7 +219,7 @@ function myBadges(MINE) {
   const L = [...ppl.values()].sort((a, b) => b.got.length - a.got.length || pname(a.p).localeCompare(pname(b.p), 'th'));
   const row = (x, rank) => `<li>${rank ? `<i class="rk">${rank}</i>` : ''}<span class="who"><b>${esc(pname(x.p))}</b>${x.p.nick ? `<small>${esc(mask(x.p.name))}</small>` : ''}</span>
     <span class="icons">${x.got.map(w => `<span title="${esc(w.label)}">${w.icon}</span>`).join('')}</span><em>${x.got.length}/${total}</em></li>`;
-  $('gcHunters').innerHTML = L.length ? `<b>🏅 นักล่า Batch</b><ol>${L.slice(0, 5).map((x, i) => row(x, i + 1)).join('')}</ol>` : '';
+  $('gcHunters').innerHTML = L.length ? `<b>🏅 นักล่า Badge</b><ol>${L.slice(0, 5).map((x, i) => row(x, i + 1)).join('')}</ol>` : '';
   const q = $('gcMeQ'), out = $('gcMeOut');
   let seq = 0;
   q.oninput = async () => {
@@ -232,7 +232,7 @@ function myBadges(MINE) {
     const byName = x => hs.length && x.p.k && hs.every(h => x.p.k.includes(h));
     const M = L.filter(x => (x.p.nick + ' ' + x.p.name).toLowerCase().includes(v) || byName(x)).slice(0, 8);
     out.innerHTML = M.length ? `<ul>${M.map(x => row(x)).join('')}</ul>`
-      : `<p class="empty">ยังไม่เจอชื่อนี้ในรายชื่อคนที่ได้ Batch — ส่งผลครั้งแรกรับ 1st Step ได้เลย 💚</p>`;
+      : `<p class="empty">ยังไม่เจอชื่อนี้ในรายชื่อคนที่ได้ Badge — ส่งผลครั้งแรกรับ 1st Step ได้เลย 💚</p>`;
   };
   q.oninput();
 }
@@ -247,17 +247,17 @@ function challenges(C) {
 
   const html = I.map(c => {
     if (c.type === 'first_km') return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>
-      ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับ Batchทันที`}</div>`);
+      ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับ Badgeทันที`}</div>`);
     if (c.type === 'single_run_goal') {
       const cta = !c.hasRuns ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป'
-        : c.done >= c.goal ? `🎉 ถึงเป้าแล้ว! ${c.done} คนได้ Batch ${esc(c.badgeTitle)}`
-        : `🏃 เดิน/วิ่งครั้งเดียวให้ถึง ${c.km} km รับ Batch <b>${esc(c.badgeTitle)}</b>${c.moving ? ` · อีก <b>${c.moving} คน</b> เริ่มแล้วแต่ยังไม่ถึง` : ''}`;
+        : c.done >= c.goal ? `🎉 ถึงเป้าแล้ว! ${c.done} คนได้ Badge ${esc(c.badgeTitle)}`
+        : `🏃 เดิน/วิ่งครั้งเดียวให้ถึง ${c.km} km รับ Badge <b>${esc(c.badgeTitle)}</b>${c.moving ? ` · อีก <b>${c.moving} คน</b> เริ่มแล้วแต่ยังไม่ถึง` : ''}`;
       return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'per_person_km') {
       const cta = c.status === 'soon' ? `⏳ อีก <b>${daysTo(c.start)} วัน</b> เริ่ม · นับเฉพาะระยะที่วิ่งในช่วงนี้`
         : c.status === 'live' ? (c.moving ? `🏃 กำลังเก็บระยะอยู่ <b>${c.moving} คน</b> · อีกนิดเดียวก็ครบ ${c.km} กม.!`
-          : `🏃 เริ่มแล้ว! วิ่งให้ครบ ${c.km} กม. ภายใน ${c.when.split(' – ')[1]} รับ Batch ${esc(c.badge ? c.badge.label : '')}`)
+          : `🏃 เริ่มแล้ว! วิ่งให้ครบ ${c.km} กม. ภายใน ${c.when.split(' – ')[1]} รับ Badge ${esc(c.badge ? c.badge.label : '')}`)
         : `🏁 จบแล้ว · พิชิต ${c.km} กม. ทั้งหมด <b>${c.done} คน</b>`;
       const since = c.partial && c.baseAt ? `<div class="gc-when">⏱️ นับระยะตั้งแต่ ${thWhen(c.baseAt)}</div>` : '';
       return card(c, `${since}<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
@@ -265,19 +265,19 @@ function challenges(C) {
     if (c.type === 'weekend_team_km') {
       const W = c.weekends || [], nx = W.find(w => w.status !== 'done');
       const chip = nx ? (nx.status === 'live' ? ['live', 'วันหยุดนี้!'] : ['soon', `ถัดไป ${nx.label}`]) : ['done', 'จบแล้ว'];
-      // แต่ละช่อง = 1 สุดสัปดาห์ · โชว์จำนวนคนที่ได้ Batchของสุดสัปดาห์นั้น
-      const cells = W.map(w => `<div class="${w.winners.length ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : w.winners.length + ' คนได้ Batch'}">
+      // แต่ละช่อง = 1 สุดสัปดาห์ · โชว์จำนวนคนที่ได้ Badgeของสุดสัปดาห์นั้น
+      const cells = W.map(w => `<div class="${w.winners.length ? 'star' : ''} ${w === nx ? 'next' : ''}" title="${w.status === 'soon' ? 'ยังไม่ถึง' : w.winners.length + ' คนได้ Badge'}">
         <b>#${w.n} ${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · 🏅${w.winners.length}` : ''}</div>`).join('');
       const got = W.reduce((n, w) => n + w.winners.length, 0);
-      return card(c, `<div class="gc-nums"><span><b>${got}</b> Batch</span><span>${W.length} สุดสัปดาห์ · ${W.length} Batch</span></div>
-        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ เดิน/วิ่ง<b>ครั้งเดียว ≥ ${c.runKm} km</b> ในเสาร์–อาทิตย์ไหน รับ Batch ประจำสุดสัปดาห์นั้น · สะสมให้ครบ ${W.length} Batch!</div>`, chip);
+      return card(c, `<div class="gc-nums"><span><b>${got}</b> Badge</span><span>${W.length} สุดสัปดาห์ · ${W.length} Badge</span></div>
+        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ เดิน/วิ่ง<b>ครั้งเดียว ≥ ${c.runKm} km</b> ในเสาร์–อาทิตย์ไหน รับ Badge ประจำสุดสัปดาห์นั้น · สะสมให้ครบ ${W.length} Badge!</div>`, chip);
     }
     if (c.type === 'single_run') {
       const L = c.levels || [];
       const face = l => BADGE_IMG.has(l.id) ? ['pic', `<img src="assets/badges/${l.id}.webp?v=${BADGE_V}" alt="">`] : [`d${L.indexOf(l) + 1}`, distFace(l)];
       const rows = L.map(l => `<div class="gc-dist"><span class="gc-medal sm ${face(l)[0]} ${l.done ? '' : 'locked'}">${face(l)[1]}</span>
         <span><b>${esc(l.title)}</b><small>วิ่งรวดเดียว ≥ ${l.km} km</small></span><em>${l.done} คน</em></div>`).join('');
-      const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับทุกครั้งที่วิ่งตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บ Batch ไว้ตลอด';
+      const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป' : '🏅 นับทุกครั้งที่วิ่งตั้งแต่ 1 ธ.ค. · ได้ครั้งแรกแล้วเก็บ Badge ไว้ตลอด';
       return card(c, `<div class="gc-dists">${rows}</div><div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'team_ladder') {
@@ -330,7 +330,7 @@ function challenges(C) {
     `<span class="gc-stars">${'★'.repeat(i + 1)}</span><span class="gc-num">${s.km >= 1000 ? s.km / 1000 + 'K' : s.km}</span><span class="gc-unit">KM</span>`,
     `Mission ${s.km.toLocaleString()}`, `ถ้วย${TIER[i] || ''} · ทีมสะสมครบ ${s.km.toLocaleString()} km`,
     s.reached ? (s.at ? `✓ ${thWhen(s.at)}` : '✓ ปลดล็อกแล้ว') : `อีก ${nf(s.km - ms.total)} km`,
-    { id: `mission-${s.km}`, team: 1, locked: !s.reached, tier: `m${Math.min(i + 1, 8)}`, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้ Batchนี้ 💚`
+    { id: `mission-${s.km}`, team: 1, locked: !s.reached, tier: `m${Math.min(i + 1, 8)}`, note: s.reached ? `ทีมเขียวปลดล็อกแล้ว${s.at ? ` เมื่อ ${thWhen(s.at)}` : ' (ก่อนเริ่มเก็บข้อมูลรายรอบ)'} · ทุกคนในทีมได้ Badgeนี้ 💚`
       : `ตอนนี้ ${nf(ms.total)} km · อีก ${nf(s.km - ms.total)} km ทีมจะปลดล็อก` })));
   $('gcBadgesMe').innerHTML = B.filter(b => !b.team).map(b => b.html).join('');
   myBadges(WHO.filter(w => !w.team));
@@ -346,7 +346,7 @@ function challenges(C) {
     const body = w.team ? `<p class="gc-who-note">${esc(w.note).replace(/\n/g, '<br>')}</p>`
       : P.length ? `<div class="gc-who-tools"><input type="search" placeholder="ค้นหาชื่อ…" aria-label="ค้นหาชื่อ"></div>
         <div class="ppl">${P.map(p => person({ ...p, role: sub(p) })).join('')}</div>`
-      : `<p class="gc-who-note">ยังไม่มีใครได้ Batchนี้${w.note ? ` · ${esc(w.note)}` : ''}</p>`;
+      : `<p class="gc-who-note">ยังไม่มีใครได้ Badgeนี้${w.note ? ` · ${esc(w.note)}` : ''}</p>`;
     who.innerHTML = `<div class="gc-who-hd"><span class="ic">${w.icon}</span><div><b>${esc(w.label)}</b><small>${esc(w.rule)}${w.team ? '' : ` · ${P.length} คน`}</small></div>
       <button type="button" class="gc-x" aria-label="ปิด">✕</button></div>${body}`;
     who.hidden = false;

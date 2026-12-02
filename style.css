@@ -461,7 +461,7 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .gc-find h3{font-size:18px;color:var(--deep);margin-bottom:10px}
 .gc-find .gc-mine{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .gc-find .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
-/* จัดแถว Batch: My First 5 อัน / Weekend 6 อัน / Trophy แถวละ 4 */
+/* จัดแถว Badge: My First 5 อัน / Weekend 6 อัน / Trophy แถวละ 4 */
 @media(min-width:900px){
   #gcBadgesMe{grid-template-columns:repeat(6,1fr)}
   #gcBadgesMe .gc-bd[data-id="weekend-1"]{grid-column-start:1}
@@ -510,7 +510,7 @@ button.gc-bd:focus-visible{outline:2px solid var(--strong);outline-offset:2px}
 .ns-chip b{font-weight:600;color:var(--text)}
 .ns-chip small{font-size:11.5px;color:var(--muted)}
 .ns-tip{font-size:12px;color:var(--muted);margin-top:8px}
-/* ค้นหา Batch ของฉัน + นักล่า Batch: เรียง 1 คอลัมน์ */
+/* ค้นหา Badge ของฉัน + นักล่า Badge: เรียง 1 คอลัมน์ */
 .gc-find .gc-mine{grid-template-columns:1fr;gap:18px}
 .gc-find .gc-mine input{max-width:520px}
 .gc-find .gc-hunters ol{max-width:720px}

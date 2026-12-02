@@ -162,7 +162,7 @@ def weekend_team_km(c, H, P, now, grace):
         for dday in sorted({at[:10] for at, _, _ in got}):
             L = [(at, p) for at, p, _ in got if at[:10] == dday]
             feed.append({"at": max(x for x, _ in L), "icon": "🌪️", "kind": w["id"], "people": [who(p) for _, p in L],
-                         "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับ Batch Cyclone Weekend #{n}!"})
+                         "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับ Badge Cyclone Weekend #{n}!"})
         if w["status"] != "soon":
             base, last, partial = H.window(start, cutoff)
             if base is not None:

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 12:57",
+ "generated": "2026-12-02 15:54",
  "virtualRun": {
   "updated": "2 ธ.ค. 2026 12:55 น.",
   "airTotal": 360,
@@ -1509,7 +1509,7 @@
     "id": "two-km",
     "icon": "🔥",
     "title": "Green 2 KM Challenge",
-    "desc": "ชวนทุกคนเดิน/วิ่งครั้งเดียวให้ถึง 2 km รับ Batch My First 2K",
+    "desc": "ชวนทุกคนเดิน/วิ่งครั้งเดียวให้ถึง 2 km รับ Badge My First 2K",
     "type": "single_run_goal",
     "start": "2026-12-01",
     "end": "2027-01-12",
@@ -1527,7 +1527,7 @@
     "id": "weekend",
     "icon": "🌪️",
     "title": "Cyclone Weekend",
-    "desc": "เดิน/วิ่งครั้งเดียวให้ถึง 5 km ในวันหยุด สะสม Batchครบ 6 สุดสัปดาห์",
+    "desc": "เดิน/วิ่งครั้งเดียวให้ถึง 5 km ในวันหยุด สะสม Badge ครบ 6 สุดสัปดาห์",
     "type": "weekend_team_km",
     "start": "2026-12-05",
     "end": "2027-01-10",
@@ -1608,7 +1608,7 @@
     "id": "first-distance",
     "icon": "🏅",
     "title": "My First 2K · 5K · 10K · Half",
-    "desc": "วิ่งรวดเดียวให้ถึงระยะ ครั้งแรกในกิจกรรมนี้ รับ Batch ประจำตัว",
+    "desc": "วิ่งรวดเดียวให้ถึงระยะ ครั้งแรกในกิจกรรมนี้ รับ Badge ประจำตัว",
     "type": "single_run",
     "start": "2026-12-01",
     "end": "2027-01-12",
