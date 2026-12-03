@@ -211,7 +211,7 @@ const BADGE_V = 3;   // เปลี่ยนรูปเหรียญเม�
 const BADGE_IMG = new Set(['first-step', 'first-2k', 'first-5k', 'first-10k', 'first-half',
   'weekend-1', 'weekend-2', 'weekend-3', 'weekend-4', 'weekend-5', 'weekend-6',
   'mission-100', 'mission-250', 'mission-500', 'mission-1000', 'mission-2000',
-  'mission-3000', 'mission-4000', 'mission-5000']);
+  'mission-3000', 'mission-4000', 'mission-5000', 'lunch-walker']);
 
 // หน้าเหรียญระยะวิ่งรวดเดียว: ตัวเลขใหญ่ + RUN
 const distFace = l => `<span class="gc-num">${l.km >= 21 ? '21.1' : l.km + 'K'}</span><span class="gc-unit">${l.km >= 21 ? 'HALF' : 'RUN'}</span>`;
@@ -333,7 +333,7 @@ function challenges(C) {
       const bid = (c.badge || {}).id, [mk, pic] = BADGE_IMG.has(bid) ? ['pic', bImg(bid)] : ['lw', '<span class="gc-num">🍚</span>'];
       const cta = !c.hasData ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป'
         : `${c.icon} เดินไปกินข้าวครั้งเดียว <b>≥ ${c.km * 1000} m</b> เริ่ม ${c.from}–12:59 น. วันจันทร์–ศุกร์ รับ Badge <b>${esc(c.title)}</b> · นับเฉพาะผลที่<b>อนุมัติแล้ว</b>`;
-      return card(c, `<div class="gc-lunch"><span class="gc-medal sm ${mk} ${c.done ? '' : 'locked'}">${pic}</span><div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คนได้ Badge</span>
+      return card(c, `<div class="gc-lunch">${mk === 'pic' ? '' : `<span class="gc-medal sm ${mk} ${c.done ? '' : 'locked'}">${pic}</span>`}<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คนได้ Badge</span>
         <span>${c.today ? `วันนี้ <b>${c.today}</b> คน` : `รวม ${c.times} ครั้ง`}</span></div></div><div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'per_person_km') {
