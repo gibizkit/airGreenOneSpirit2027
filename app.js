@@ -37,17 +37,27 @@ function weekendEvents() {
   return out;
 }
 
-// Mission ทุกวันศุกร์ · วิ่งสู่ชีวิตใหม่ · โชว์ล่วงหน้า FRIDAY_LEAD_DAYS วัน
+// Mission วิ่งสู่ชีวิตใหม่ · ศุกร์ = 5K, เสาร์–อาทิตย์ = 10K · โชว์ล่วงหน้า FRIDAY_LEAD_DAYS วัน
 const FRIDAY_FIRST = '2026-12-04', FRIDAY_LEAD_DAYS = 2;
 const FRIDAY_PLAN_URL = 'https://www.pacedee.com/training-plans/5k-first';
+const WEEKEND10K_PLAN_URL = 'https://www.pacedee.com/training-plans/10k-sub-60';
 function fridayEvents() {
   const out = [];
   for (let d = new Date(FRIDAY_FIRST + 'T00:00:00+07:00'); d <= VR_END; d = new Date(d.getTime() + 7 * 864e5)) {
     out.push({ start: d.toISOString(), end: new Date(d.getTime() + 864e5 - 1000).toISOString(),
       show: new Date(d.getTime() - FRIDAY_LEAD_DAYS * 864e5).toISOString(), icon: '🏃',
-      title: 'วิ่งสู่ชีวิตใหม่', when: 'Mission ทุกวันศุกร์ · ทั้งวัน',
+      title: 'วิ่งสู่ชีวิตใหม่ 5K', img: 'first-5k', when: 'Mission ทุกวันศุกร์ · ทั้งวัน',
       detail: 'ใครยังวิ่งไม่ไหว เดินกับเราก่อนก็ได้นะ 💚',
       link: FRIDAY_PLAN_URL, linkText: 'ดูแผนซ้อม 5K แรก' });
+    const sat = new Date(d.getTime() + 864e5), sun = new Date(d.getTime() + 2 * 864e5);
+    if (sat > VR_END) continue;
+    const dd = x => x.toLocaleDateString('th-TH', { day: 'numeric', timeZone: 'Asia/Bangkok' });
+    out.push({ start: sat.toISOString(), end: new Date(sun.getTime() + 864e5 - 1000).toISOString(),
+      show: new Date(sat.getTime() - FRIDAY_LEAD_DAYS * 864e5).toISOString(), icon: '🏃',
+      dateBox: ['ส.–อา.', `${dd(sat)}–${dd(sun)}`, sun.toLocaleDateString('th-TH', { month: 'short', timeZone: 'Asia/Bangkok' })],
+      title: 'วิ่งสู่ชีวิตใหม่ 10K', img: 'first-10k', when: 'Mission วันหยุดเสาร์–อาทิตย์ · ทั้งวัน',
+      detail: 'วันหยุดนี้ลองขยับเป็น 10K กัน ค่อยๆ ไปก็ถึงนะ 💚',
+      link: WEEKEND10K_PLAN_URL, linkText: 'ดูแผนซ้อม 10K Sub 60' });
   }
   return out;
 }
