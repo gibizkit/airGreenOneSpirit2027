@@ -583,6 +583,13 @@ document.querySelectorAll('.events button').forEach(b => b.addEventListener('cli
   if (location.hash === '#' + b.dataset.go) route(); else location.hash = b.dataset.go;
 }));
 window.addEventListener('hashchange', route);
+// เมนูย่อยที่ชี้ section แรก (ภาพรวม/ตารางแข่ง) = เลื่อนขึ้นบนสุดเสมอ แม้กดซ้ำ
+document.querySelectorAll('.subnav a').forEach(a => a.addEventListener('click', e => {
+  if (!TOPS[a.hash.slice(1)]) return;
+  e.preventDefault();
+  if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  route();
+}));
 
 // ไฮไลต์เมนูย่อยตาม section ที่กำลังดูอยู่
 function spy() {
