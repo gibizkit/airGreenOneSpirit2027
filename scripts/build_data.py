@@ -150,7 +150,22 @@ def virtual_run(src):
             "total": round(approved + pending, 2),
         })
     return {"updated": src["updated"], "airTotal": AIR_TOTAL, "teams": teams,
+            "daily": daily_totals(teams),
             "noStrava": no_strava(src), "top": top_runners(src)}
+
+
+def daily_totals(teams):
+    """ยอดรวมล่าสุดของแต่ละวัน ทุกสี {"YYYY-MM-DD": {"air": km, ...}} — เก็บต่อเนื่องใน data.json เอง
+    (อ่านของเดิมจาก site/data.json แล้วทับยอดของวันนี้) ใช้คำนวณ วิ่งเพิ่มวันนี้ / เฉลี่ยต่อวัน บนเว็บ"""
+    old = {}
+    f = SITE / "data.json"
+    if f.exists():
+        try:
+            old = json.loads(f.read_text(encoding="utf-8")).get("virtualRun", {}).get("daily", {}) or {}
+        except (ValueError, AttributeError):
+            old = {}
+    old[now_bkk().strftime("%Y-%m-%d")] = {t["key"]: t["total"] for t in teams}
+    return dict(sorted(old.items()))
 
 
 def air_rows(src):

@@ -3,6 +3,7 @@
 #
 # ต้องมี secret: AIR_STATIC_JSON = เนื้อหาไฟล์ private/air_static.json (จาก scripts/export_static.py)
 # ประวัติ snapshot เก็บที่ branch data-history
+# ยอดปลายวันของทุกสี (คอลัมน์ เฉลี่ย/วัน บนเว็บ) เก็บต่อเนื่องใน data.json → virtualRun.daily (build_data.py อ่านของเดิมแล้วทับวันนี้)
 name: Update virtual run data
 
 on:

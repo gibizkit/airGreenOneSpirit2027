@@ -189,11 +189,25 @@ function virtualRun(vr) {
 
   // ระยะเฉลี่ยต่อคนที่ส่งผลแล้ว
   const avg = (km, n) => n ? fmt(km / n) : '–';
+  // วิ่งเพิ่มเฉลี่ยต่อวัน: จากยอดปลายวันใน vr.daily เฉพาะวันที่จบแล้ว (ไม่นับวันนี้)
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // วันที่ไทย
+  const days = Object.keys(vr.daily || {}).sort().filter(k => k < today);
+  const perDay = key => {
+    if (!days.length) return null;
+    const lastDay = days[days.length - 1];
+    // นับเป็นวันตามปฏิทิน (กันกรณีบางวันไม่มีรอบอัปเดต) · วันแรกเริ่มจาก 0 จึงเท่ากับเฉลี่ยของส่วนต่างรายวัน
+    const n = Math.round((Date.parse(lastDay) - Date.parse(days[0])) / 864e5) + 1;
+    return (vr.daily[lastDay][key] || 0) / n;
+  };
+  const f1 = v => v.toLocaleString('th-TH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const pd = (key) => { const v = perDay(key); return v == null ? '–' : f1(v); };
+  const pdp = (key, n) => { const v = perDay(key); return v == null || !n ? '–' : fmt(v / n); };
   $('vrt').innerHTML = ranked.map(t => `<tr class="${t.key === 'air' ? 'me' : ''}"><td>${esc(t.label)}</td><td>${t.members}</td>
-    <td class="hide-m">${t.members - t.strava}</td><td>${t.submitted}</td><td class="hide-m">${fmt(t.approved)}</td><td class="hide-m">${fmt(t.pending)}</td><td>${fmt(t.total)}</td><td>${avg(t.total, t.submitted)}</td></tr>`).join('');
+    <td class="hide-m">${t.members - t.strava}</td><td>${t.submitted}</td><td class="hide-m">${fmt(t.approved)}</td><td class="hide-m">${fmt(t.pending)}</td><td>${fmt(t.total)}</td><td>${avg(t.total, t.submitted)}</td><td>${pd(t.key)}</td><td class="hide-m">${pdp(t.key, t.members)}</td></tr>`).join('');
   const sum = k => T.reduce((a, t) => a + t[k], 0);
   $('vrf').innerHTML = `<tr><td>รวม</td><td>${sum('members')}</td><td class="hide-m">${sum('members') - sum('strava')}</td><td>${sum('submitted')}</td>
-    <td class="hide-m">${fmt(sum('approved'))}</td><td class="hide-m">${fmt(sum('pending'))}</td><td>${fmt(sum('total'))}</td><td>${avg(sum('total'), sum('submitted'))}</td></tr>`;
+    <td class="hide-m">${fmt(sum('approved'))}</td><td class="hide-m">${fmt(sum('pending'))}</td><td>${fmt(sum('total'))}</td><td>${avg(sum('total'), sum('submitted'))}</td>
+    <td>${days.length ? f1(T.reduce((a, t) => a + perDay(t.key), 0)) : '–'}</td><td class="hide-m">${days.length ? fmt(T.reduce((a, t) => a + perDay(t.key), 0) / sum('members')) : '–'}</td></tr>`;
 
   const top = vr.top || [];
   $('top').innerHTML = top.length ? top.map((p, i) => `<li class="r${i + 1}"><span class="rank">${i + 1}</span>
