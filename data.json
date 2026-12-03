@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03 12:49",
+ "generated": "2026-12-03 13:40",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 12:48 น.",
+  "updated": "3 ธ.ค. 2026 13:38 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,44 +9,44 @@
     "label": "Air (เขียว)",
     "members": 159,
     "strava": 158,
-    "submitted": 90,
-    "pending": 352.32,
-    "approved": 362.67,
-    "finished": 57,
-    "total": 714.99
+    "submitted": 94,
+    "pending": 351.27,
+    "approved": 375.44,
+    "finished": 60,
+    "total": 726.71
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 150,
     "strava": 139,
-    "submitted": 76,
-    "pending": 217.77,
-    "approved": 399.25,
-    "finished": 54,
-    "total": 617.02
+    "submitted": 78,
+    "pending": 217.74,
+    "approved": 400.81,
+    "finished": 56,
+    "total": 618.55
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 202,
     "strava": 178,
-    "submitted": 118,
-    "pending": 327.7,
-    "approved": 511.11,
-    "finished": 80,
-    "total": 838.81
+    "submitted": 119,
+    "pending": 323.13,
+    "approved": 518.9,
+    "finished": 82,
+    "total": 842.03
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 151,
     "strava": 139,
-    "submitted": 89,
+    "submitted": 91,
     "pending": 357.7,
-    "approved": 379.55,
-    "finished": 63,
-    "total": 737.25
+    "approved": 392.44,
+    "finished": 64,
+    "total": 750.14
    }
   ],
   "noStrava": [
@@ -59,8 +59,8 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 38.96,
-    "approved": 21.71,
+    "km": 43.32,
+    "approved": 26.07,
     "pending": 17.25
    },
    {
@@ -108,8 +108,8 @@
    {
     "nick": "ตั๊ก",
     "name": "Thi* Kit*",
-    "km": 19.8,
-    "approved": 8.5,
+    "km": 20.36,
+    "approved": 9.06,
     "pending": 11.3
    },
    {
@@ -816,13 +816,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 12:48",
+  "asOf": "2026-12-03 13:38",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 12:48",
-   "count": 4,
+   "asOf": "2026-12-03 13:38",
+   "count": 8,
    "people": [
     {
      "nick": "อ๊อฟ",
@@ -832,6 +832,17 @@
       "d28d522f72e1"
      ],
      "km": 5.01
+    },
+    {
+     "nick": "บาส",
+     "name": "Pra* Rua*",
+     "k": [
+      "19cd2fa17706",
+      "28dfe9a0e596",
+      "734c5d15e969",
+      "ccfe57fc4958"
+     ],
+     "km": 2.11
     },
     {
      "nick": "",
@@ -852,6 +863,24 @@
      "km": 1.44
     },
     {
+     "nick": "เปียโน",
+     "name": "Nis* Phi*",
+     "k": [
+      "4afbb8fd78be",
+      "f0315efd7e46"
+     ],
+     "km": 1.03
+    },
+    {
+     "nick": "ตาล",
+     "name": "Par* Von*",
+     "k": [
+      "07b265db61cf",
+      "25c6a289b465"
+     ],
+     "km": 0.7
+    },
+    {
      "nick": "ซิน",
      "name": "Sas* Lia*",
      "k": [
@@ -859,30 +888,40 @@
       "e85324b638b0"
      ],
      "km": 0.43
+    },
+    {
+     "nick": "พลอย",
+     "name": "Plo* Pho*",
+     "k": [
+      "a7e508430855",
+      "abdcf1a39ed6",
+      "bc41e97eec10"
+     ],
+     "km": 0.23
     }
    ]
   },
   "daily": [
    {
     "date": "2026-12-01",
-    "approved": 289.33,
+    "approved": 291.44,
     "pending": 0.0,
-    "people": 58,
-    "runs": 115
+    "people": 59,
+    "runs": 116
    },
    {
     "date": "2026-12-02",
-    "approved": 63.2,
-    "pending": 295.44,
+    "approved": 64.25,
+    "pending": 294.39,
     "people": 67,
     "runs": 132
    },
    {
     "date": "2026-12-03",
-    "approved": 10.14,
+    "approved": 19.75,
     "pending": 56.88,
-    "people": 20,
-    "runs": 29
+    "people": 26,
+    "runs": 38
    }
   ],
   "items": [
@@ -901,7 +940,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "done": 69,
+    "done": 76,
     "of": 159,
     "goal": 120,
     "winners": [
@@ -914,7 +953,7 @@
        "d14c70c4d69d",
        "d4c073e738c8"
       ],
-      "km": 21.71
+      "km": 26.07
      },
      {
       "nick": "กิ่ง",
@@ -991,6 +1030,15 @@
       "km": 10.16
      },
      {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "k": [
+       "1105f7617a98",
+       "ecf751773696"
+      ],
+      "km": 9.06
+     },
+     {
       "nick": "เก่ง",
       "name": "War* Mon*",
       "k": [
@@ -1015,15 +1063,6 @@
        "a39ac00cf3af",
        "c9b02ac00571",
        "e808f5a0e064"
-      ],
-      "km": 8.5
-     },
-     {
-      "nick": "ตั๊ก",
-      "name": "Thi* Kit*",
-      "k": [
-       "1105f7617a98",
-       "ecf751773696"
       ],
       "km": 8.5
      },
@@ -1080,6 +1119,15 @@
       "km": 7.64
      },
      {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "k": [
+       "1868581737a4",
+       "5ebe2d485cf3"
+      ],
+      "km": 7.22
+     },
+     {
       "nick": "เฟิร์น",
       "name": "Kan* Kaj*",
       "k": [
@@ -1089,13 +1137,13 @@
       "km": 7.03
      },
      {
-      "nick": "กิ๊บ",
-      "name": "Pai* Kur*",
+      "nick": "แม็ค",
+      "name": "Kor* Suk*",
       "k": [
-       "1868581737a4",
-       "5ebe2d485cf3"
+       "5878d91317b9",
+       "eebef7e9a993"
       ],
-      "km": 6.54
+      "km": 6.85
      },
      {
       "nick": "ว่าน",
@@ -1125,15 +1173,6 @@
        "ecb24fc8bbb9"
       ],
       "km": 6.03
-     },
-     {
-      "nick": "แม็ค",
-      "name": "Kor* Suk*",
-      "k": [
-       "5878d91317b9",
-       "eebef7e9a993"
-      ],
-      "km": 6.02
      },
      {
       "nick": "บิงโก",
@@ -1218,7 +1257,7 @@
        "511051dc5a68",
        "ea03f8c63b63"
       ],
-      "km": 4.57
+      "km": 5.07
      },
      {
       "nick": "โฟร์โมสต์",
@@ -1363,6 +1402,17 @@
       "km": 2.38
      },
      {
+      "nick": "บาส",
+      "name": "Pra* Rua*",
+      "k": [
+       "19cd2fa17706",
+       "28dfe9a0e596",
+       "734c5d15e969",
+       "ccfe57fc4958"
+      ],
+      "km": 2.11
+     },
+     {
       "nick": "คีม",
       "name": "Nat* Kan*",
       "k": [
@@ -1447,6 +1497,26 @@
       "km": 1.09
      },
      {
+      "nick": "ชนม์",
+      "name": "Cho* Kae*",
+      "k": [
+       "1fe5baf87a2e",
+       "28fd205c3a44",
+       "fcd41a9998b2",
+       "fd938a51f3ce"
+      ],
+      "km": 1.08
+     },
+     {
+      "nick": "เปียโน",
+      "name": "Nis* Phi*",
+      "k": [
+       "4afbb8fd78be",
+       "f0315efd7e46"
+      ],
+      "km": 1.03
+     },
+     {
       "nick": "โก้",
       "name": "Par* Pan*",
       "k": [
@@ -1456,6 +1526,17 @@
        "7d566aa7fcca"
       ],
       "km": 1.01
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "k": [
+       "34f8350e632d",
+       "5c000f8cb168",
+       "8c22a64e01d7",
+       "8ff1abd29a39"
+      ],
+      "km": 0.92
      },
      {
       "nick": "จุ๊บ",
@@ -1496,15 +1577,24 @@
       "km": 0.71
      },
      {
-      "nick": "ชนม์",
-      "name": "Cho* Kae*",
+      "nick": "ตาล",
+      "name": "Par* Von*",
       "k": [
-       "1fe5baf87a2e",
-       "28fd205c3a44",
-       "fcd41a9998b2",
-       "fd938a51f3ce"
+       "07b265db61cf",
+       "25c6a289b465"
       ],
-      "km": 0.6
+      "km": 0.7
+     },
+     {
+      "nick": "ไอซ์",
+      "name": "Nar* Tan*",
+      "k": [
+       "5fb512d539c9",
+       "75c877e9adcd",
+       "779ac7fcc7a4",
+       "b2766cee8c72"
+      ],
+      "km": 0.65
      },
      {
       "nick": "เอ๋ย",
@@ -1546,17 +1636,6 @@
       "km": 0.57
      },
      {
-      "nick": "ไอซ์",
-      "name": "Nar* Tan*",
-      "k": [
-       "5fb512d539c9",
-       "75c877e9adcd",
-       "779ac7fcc7a4",
-       "b2766cee8c72"
-      ],
-      "km": 0.35
-     },
-     {
       "nick": "ฟ้า",
       "name": "Jun* Kum*",
       "k": [
@@ -1564,6 +1643,34 @@
        "e7f72ddca9a6"
       ],
       "km": 0.32
+     },
+     {
+      "nick": "พลอย",
+      "name": "Plo* Pho*",
+      "k": [
+       "a7e508430855",
+       "abdcf1a39ed6",
+       "bc41e97eec10"
+      ],
+      "km": 0.23
+     },
+     {
+      "nick": "จอยน์ท",
+      "name": "Pun* Sri*",
+      "k": [
+       "0bd18df66dba",
+       "5fb893b688f4"
+      ],
+      "km": 0.04
+     },
+     {
+      "nick": "น้ำหอม",
+      "name": "Mal* Jut*",
+      "k": [
+       "14a0ffff3a36",
+       "71c842eaf1cc"
+      ],
+      "km": 0.03
      },
      {
       "nick": "นุ้ย",
@@ -1597,10 +1704,10 @@
     "to": "13:00",
     "of": 159,
     "goal": null,
-    "done": 27,
+    "done": 31,
     "hasData": true,
-    "today": 6,
-    "times": 32,
+    "today": 12,
+    "times": 38,
     "winners": [
      {
       "nick": "นุ๊ก",
@@ -1623,7 +1730,7 @@
       ],
       "km": 0.8,
       "at": "2026-12-01 12:01",
-      "times": 2
+      "times": 3
      },
      {
       "nick": "ชุ",
@@ -1738,7 +1845,7 @@
       ],
       "km": 4.65,
       "at": "2026-12-02 12:02",
-      "times": 1
+      "times": 2
      },
      {
       "nick": "ข้าวโพด",
@@ -1861,6 +1968,17 @@
       "times": 1
      },
      {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*",
+      "k": [
+       "5878d91317b9",
+       "eebef7e9a993"
+      ],
+      "km": 0.83,
+      "at": "2026-12-03 12:00",
+      "times": 1
+     },
+     {
       "nick": "บัว",
       "name": "Jit* Nga*",
       "k": [
@@ -1880,6 +1998,17 @@
       ],
       "km": 0.99,
       "at": "2026-12-03 12:02",
+      "times": 1
+     },
+     {
+      "nick": "จู",
+      "name": "Man* Yan*",
+      "k": [
+       "511051dc5a68",
+       "ea03f8c63b63"
+      ],
+      "km": 0.5,
+      "at": "2026-12-03 12:06",
       "times": 1
      },
      {
@@ -1916,6 +2045,30 @@
       "km": 0.5,
       "at": "2026-12-03 12:20",
       "times": 1
+     },
+     {
+      "nick": "เปียโน",
+      "name": "Nis* Phi*",
+      "k": [
+       "4afbb8fd78be",
+       "f0315efd7e46"
+      ],
+      "km": 1.03,
+      "at": "2026-12-03 12:40",
+      "times": 1
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "k": [
+       "34f8350e632d",
+       "5c000f8cb168",
+       "8c22a64e01d7",
+       "8ff1abd29a39"
+      ],
+      "km": 0.92,
+      "at": "2026-12-03 12:50",
+      "times": 1
      }
     ]
    },
@@ -1932,8 +2085,8 @@
     "km": 2,
     "of": 159,
     "goal": 100,
-    "done": 44,
-    "moving": 46,
+    "done": 45,
+    "moving": 49,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -2035,7 +2188,7 @@
       "label": "2K",
       "icon": "🌬️",
       "title": "My First 2K",
-      "done": 44,
+      "done": 45,
       "winners": [
        {
         "nick": "กิ๊บ",
@@ -2349,6 +2502,18 @@
         ],
         "km": 4.16,
         "at": "2026-12-01 19:03"
+       },
+       {
+        "nick": "บาส",
+        "name": "Pra* Rua*",
+        "k": [
+         "19cd2fa17706",
+         "28dfe9a0e596",
+         "734c5d15e969",
+         "ccfe57fc4958"
+        ],
+        "km": 2.11,
+        "at": "2026-12-01 19:07"
        },
        {
         "nick": "เอ็ม",
@@ -2825,7 +2990,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 12:48"
+    "runsAt": "2026-12-03 13:38"
    },
    {
     "id": "mission",
@@ -2842,8 +3007,8 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 362.67,
-    "pending": 352.32,
+    "total": 375.44,
+    "pending": 351.27,
     "steps": [
      {
       "km": 100,
@@ -2891,10 +3056,18 @@
   ],
   "feed": [
    {
-    "at": "2026-12-03 12:48",
+    "at": "2026-12-03 13:38",
     "icon": "💚",
     "kind": "first-step",
     "people": [
+     {
+      "nick": "น้ำหอม",
+      "name": "Mal* Jut*",
+      "k": [
+       "14a0ffff3a36",
+       "71c842eaf1cc"
+      ]
+     },
      {
       "nick": "แนน",
       "name": "Wip* Khu*",
@@ -2910,6 +3083,25 @@
       "k": [
        "8798a0c88d6c",
        "e7f72ddca9a6"
+      ]
+     },
+     {
+      "nick": "บาส",
+      "name": "Pra* Rua*",
+      "k": [
+       "19cd2fa17706",
+       "28dfe9a0e596",
+       "734c5d15e969",
+       "ccfe57fc4958"
+      ]
+     },
+     {
+      "nick": "พลอย",
+      "name": "Plo* Pho*",
+      "k": [
+       "a7e508430855",
+       "abdcf1a39ed6",
+       "bc41e97eec10"
       ]
      },
      {
@@ -2933,6 +3125,16 @@
       ]
      },
      {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "k": [
+       "34f8350e632d",
+       "5c000f8cb168",
+       "8c22a64e01d7",
+       "8ff1abd29a39"
+      ]
+     },
+     {
       "nick": "ชนม์",
       "name": "Cho* Kae*",
       "k": [
@@ -2943,11 +3145,35 @@
       ]
      },
      {
+      "nick": "เปียโน",
+      "name": "Nis* Phi*",
+      "k": [
+       "4afbb8fd78be",
+       "f0315efd7e46"
+      ]
+     },
+     {
       "nick": "พีท",
       "name": "Bun* Hir*",
       "k": [
        "af36b8e6e8d1",
        "d27768896cfb"
+      ]
+     },
+     {
+      "nick": "ตาล",
+      "name": "Par* Von*",
+      "k": [
+       "07b265db61cf",
+       "25c6a289b465"
+      ]
+     },
+     {
+      "nick": "จอยน์ท",
+      "name": "Pun* Sri*",
+      "k": [
+       "0bd18df66dba",
+       "5fb893b688f4"
       ]
      },
      {
@@ -2972,7 +3198,7 @@
     "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
    },
    {
-    "at": "2026-12-03 12:48",
+    "at": "2026-12-03 13:38",
     "icon": "🍚",
     "kind": "lunch-walker",
     "people": [
@@ -3077,6 +3303,14 @@
       ]
      },
      {
+      "nick": "แม็ค",
+      "name": "Kor* Suk*",
+      "k": [
+       "5878d91317b9",
+       "eebef7e9a993"
+      ]
+     },
+     {
       "nick": "บัว",
       "name": "Jit* Nga*",
       "k": [
@@ -3090,6 +3324,14 @@
       "k": [
        "04f4799186e9",
        "c90b4e9ad43a"
+      ]
+     },
+     {
+      "nick": "จู",
+      "name": "Man* Yan*",
+      "k": [
+       "511051dc5a68",
+       "ea03f8c63b63"
       ]
      },
      {
@@ -3117,15 +3359,43 @@
        "b5134a5526fc",
        "beef065ee39f"
       ]
+     },
+     {
+      "nick": "เปียโน",
+      "name": "Nis* Phi*",
+      "k": [
+       "4afbb8fd78be",
+       "f0315efd7e46"
+      ]
+     },
+     {
+      "nick": "ใหม่",
+      "name": "Pat* Mar*",
+      "k": [
+       "34f8350e632d",
+       "5c000f8cb168",
+       "8c22a64e01d7",
+       "8ff1abd29a39"
+      ]
      }
     ],
     "text": "เดินไปกินข้าวกลางวัน รับ Badge Lunch Walker! 🍚👟"
    },
    {
-    "at": "2026-12-03 12:48",
+    "at": "2026-12-03 13:38",
     "icon": "🌬️",
     "kind": "first-2k",
     "people": [
+     {
+      "nick": "บาส",
+      "name": "Pra* Rua*",
+      "k": [
+       "19cd2fa17706",
+       "28dfe9a0e596",
+       "734c5d15e969",
+       "ccfe57fc4958"
+      ]
+     },
      {
       "nick": "บลิ้ง",
       "name": "Sut* Tha*",
