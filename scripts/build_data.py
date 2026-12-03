@@ -201,7 +201,8 @@ def green_challenges(src):
     at = ch.parse_updated(src["updated"]) or now_bkk()
     snaps = ch.record_snapshot(SNAP_FILE, at.strftime(ch.FMT), {p["key"]: p["km"] for p in people})
     config = json.loads(CHALLENGE_FILE.read_text(encoding="utf-8"))
-    return ch.build(config, people, snaps, now_bkk(), src["runs"])
+    seen = ch.record_approvals(SNAP_FILE, src["runs"])
+    return ch.build(config, people, snaps, now_bkk(), src["runs"], seen)
 
 
 def people_lookup(wb):

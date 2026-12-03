@@ -45,6 +45,30 @@ def record_snapshot(path, at, km):
     return snaps
 
 
+def run_key(key, r):
+    return f"{key}|{r[1]}|{r[0]:.2f}"
+
+
+def record_approvals(path, runs):
+    """จำเวลาที่ "เห็นว่าอนุมัติแล้ว" ครั้งแรกของแต่ละครั้งที่วิ่ง (เก็บในไฟล์ประวัติเดียวกับ snapshot)
+    ใช้ลงเวลาในกระดานยินดี: ส่งเมื่อวาน อนุมัติวันนี้ → ขึ้นเป็นรายการของวันนี้ (บนสุด)
+    ครั้งแรกที่ยังไม่มีประวัติ: ใช้วันที่วิ่งแทน (เหมือนเดิม) จะได้ไม่เด้งขึ้นบนสุดพร้อมกันทั้งหมด"""
+    if not runs:
+        return {}
+    store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"snapshots": []}
+    fresh = "approvedSeen" not in store
+    seen = store.setdefault("approvedSeen", {})
+    at = runs.get("fetched")
+    for key, R in (runs.get("runs") or {}).items():
+        for r in R:
+            k = run_key(key, r)
+            if r[2] == "approved" and k not in seen:
+                seen[k] = r[1] if fresh or not at else max(at, r[1])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
+    return seen
+
+
 class Hist:
     def __init__(self, snaps):
         self.s = [dict(s, t=datetime.strptime(s["at"], FMT)) for s in snaps]
@@ -95,6 +119,11 @@ def ok_runs(H, key):
     return [r for r in (H.runs or {}).get(key, []) if r[2] == "approved"]
 
 
+def ok_at(H, key, r):
+    """เวลาที่ใช้ลงกระดานยินดี = เวลาที่เห็นว่าอนุมัติ (ไม่มีประวัติ → วันที่วิ่ง)"""
+    return (getattr(H, "seen", None) or {}).get(run_key(key, r), r[1])
+
+
 def who(p):
     return {"nick": p["nick"], "name": p["name"], "k": name_keys(p["name"], p.get("tf", p["key"]))}
 
@@ -109,7 +138,7 @@ def first_km(c, H, P, now, grace):
     for p in winners:
         R = ok_runs(H, p["key"])
         if R:
-            at = min(r[1] for r in R)
+            at = min(ok_at(H, p["key"], r) for r in R)
             events.setdefault(at[:10], []).append((at, p))
     feed = [{"at": max(a for a, _ in L), "icon": c["icon"], "kind": "first-step", "people": [who(p) for _, p in L],
              "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"} for L in events.values()]
@@ -163,11 +192,12 @@ def weekend_team_km(c, H, P, now, grace):
             hit = next((r for r in OK if a <= r[1] < b and r[0] >= run_km - EPS), None)
             if hit:
                 best = max(r[0] for r in OK if a <= r[1] < b)
-                got.append((hit[1], p, best))
+                seen = min(ok_at(H, p["key"], r) for r in OK if a <= r[1] < b and r[0] >= run_km - EPS)
+                got.append((hit[1], p, best, seen))
         got.sort(key=lambda g: g[0])
-        w["winners"] = [dict(who(p), km=best, at=at) for at, p, best in got]
-        for dday in sorted({at[:10] for at, _, _ in got}):
-            L = [(at, p) for at, p, _ in got if at[:10] == dday]
+        w["winners"] = [dict(who(p), km=best, at=at) for at, p, best, _ in got]
+        for dday in sorted({s[:10] for *_, s in got}):
+            L = [(s, p) for _, p, _, s in got if s[:10] == dday]
             feed.append({"at": max(x for x, _ in L), "icon": "🌪️", "kind": w["id"], "people": [who(p) for _, p in L],
                          "text": f"เดิน/วิ่งครบ {run_km:g} km ในสุดสัปดาห์ {w['label']} รับ Badge Cyclone Weekend #{n}!"})
         if w["status"] != "soon":
@@ -201,7 +231,8 @@ def team_ladder(c, H, P, now, grace):
     # Trophy นับเฉพาะระยะ "อนุมัติแล้ว" · เวลาที่ปลดล็อก = วันที่วิ่งของครั้งที่ทำให้ระยะสะสม (อนุมัติแล้ว) ข้ามขั้น
     total = round(sum(p.get("approved", p["km"]) for p in P), 2)
     pending = round(sum(p["km"] - p.get("approved", p["km"]) for p in P), 2)
-    allok = sorted((r for p in P for r in ok_runs(H, p["key"])), key=lambda r: r[1])
+    # เรียงตามเวลาที่อนุมัติ (ไม่มีประวัติ → วันที่วิ่ง) แล้วสะสมหาครั้งที่ข้ามขั้น
+    allok = sorted(([r[0], ok_at(H, p["key"], r)] for p in P for r in ok_runs(H, p["key"])), key=lambda r: r[1])
     steps, feed = [], []
     for v in c["steps"]:
         acc, at = 0.0, None
@@ -234,16 +265,17 @@ def single_run(c, H, P, now, grace):
             hit = next((r for r in OK if r[0] >= lv["km"] - EPS), None)
             if hit:
                 best = max(r[0] for r in OK)
-                got.append((hit[1], p, best))
+                seen = min(ok_at(H, p["key"], r) for r in OK if r[0] >= lv["km"] - EPS)
+                got.append((hit[1], p, best, seen))
         got.sort(key=lambda g: g[0])
         by_day = {}
-        for at, p, best in got:
-            by_day.setdefault(at[:10], []).append((at, p))
+        for at, p, best, seen in got:
+            by_day.setdefault(seen[:10], []).append((seen, p))
         for d, L in by_day.items():
             feed.append({"at": max(a for a, _ in L), "icon": lv["icon"], "kind": lv["id"],
                          "people": [who(p) for _, p in L], "text": f"วิ่งรวดเดียวครบ {lv['label']} เป็นครั้งแรก!"})
         out["levels"].append({**lv, "done": len(got),
-                              "winners": [dict(who(p), km=best, at=at) for at, p, best in got]})
+                              "winners": [dict(who(p), km=best, at=at) for at, p, best, _ in got]})
     return out, feed
 
 
@@ -275,20 +307,20 @@ def time_window(c, H, P, now, grace):
     for p in P:
         R = [r for r in ok_runs(H, p["key"]) if ok(r)]
         if R:
-            got.append((R[0][1], p, len(R), max(r[0] for r in R), R[-1][1]))
+            got.append((R[0][1], p, len(R), max(r[0] for r in R), R[-1][1], min(ok_at(H, p["key"], r) for r in R)))
     got.sort(key=lambda g: g[0])
     bid = (c.get("badge") or {}).get("id", c["id"])
     feed, by_day = [], {}
-    for at, p, *_ in got:
-        by_day.setdefault(at[:10], []).append((at, p))
+    for at, p, *_, seen in got:
+        by_day.setdefault(seen[:10], []).append((seen, p))
     for L in by_day.values():
         feed.append({"at": max(x for x, _ in L), "icon": c["icon"], "kind": bid, "people": [who(p) for _, p in L],
                      "text": f"{c.get('feedText', 'ได้ Badge ' + c['title'] + ' ครั้งแรก!')}"})
     return {"status": status(now, start, end + grace), "km": c["km"], "from": lo, "to": hi, "of": len(P),
             "goal": c.get("goalPeople"), "done": len(got), "hasData": H.runs is not None,
-            "today": sum(1 for *_, last in got if last[:10] == today),
-            "times": sum(n for _, _, n, _, _ in got),
-            "winners": [dict(who(p), km=best, at=at, times=n) for at, p, n, best, _ in got]}, feed
+            "today": sum(1 for *_, last, _ in got if last[:10] == today),
+            "times": sum(g[2] for g in got),
+            "winners": [dict(who(p), km=best, at=at, times=n) for at, p, n, best, *_ in got]}, feed
 
 
 TYPES = {"single_run_goal": single_run_goal, "time_window": time_window, "single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
@@ -299,9 +331,11 @@ def day(s):
     return datetime.strptime(s, "%Y-%m-%d")
 
 
-def build(config, people, snaps, now, runs=None):
-    """people = [{key, nick, name, km}] ของทีม Air ณ ตอนนี้ · snaps = รายการ snapshot ทั้งหมด"""
+def build(config, people, snaps, now, runs=None, seen=None):
+    """people = [{key, nick, name, km}] ของทีม Air ณ ตอนนี้ · snaps = รายการ snapshot ทั้งหมด
+    seen = {run_key: เวลาที่เห็นว่าอนุมัติ} จาก record_approvals"""
     H = Hist(snaps)
+    H.seen = seen or {}
     H.runs = runs["runs"] if runs else None
     H.runs_at = runs.get("fetched") if runs else None
     grace = timedelta(hours=config.get("graceHours", 12))
