@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-03 15:08",
+ "generated": "2026-12-03 16:09",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 15:07 น.",
+  "updated": "3 ธ.ค. 2026 16:02 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 159,
-    "strava": 158,
+    "members": 160,
+    "strava": 159,
     "submitted": 95,
     "pending": 351.27,
     "approved": 378.4,
@@ -22,9 +22,9 @@
     "strava": 139,
     "submitted": 78,
     "pending": 217.74,
-    "approved": 400.81,
+    "approved": 401.55,
     "finished": 56,
-    "total": 618.55
+    "total": 619.29
    },
    {
     "key": "earth",
@@ -44,9 +44,9 @@
     "strava": 139,
     "submitted": 91,
     "pending": 349.18,
-    "approved": 392.44,
+    "approved": 393.11,
     "finished": 64,
-    "total": 741.62
+    "total": 742.29
    }
   ],
   "noStrava": [
@@ -816,12 +816,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 15:07",
+  "asOf": "2026-12-03 16:02",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 15:07",
+   "asOf": "2026-12-03 16:02",
    "count": 9,
    "people": [
     {
@@ -952,7 +952,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "done": 77,
-    "of": 159,
+    "of": 160,
     "goal": 120,
     "winners": [
      {
@@ -1724,7 +1724,7 @@
     "km": 0.5,
     "from": "12:00",
     "to": "13:00",
-    "of": 159,
+    "of": 160,
     "goal": null,
     "done": 31,
     "hasData": true,
@@ -2105,7 +2105,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
-    "of": 159,
+    "of": 160,
     "goal": 100,
     "done": 46,
     "moving": 50,
@@ -3024,7 +3024,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 15:07"
+    "runsAt": "2026-12-03 16:02"
    },
    {
     "id": "mission",
