@@ -259,7 +259,39 @@ def single_run_goal(c, H, P, now, grace):
             "badgeTitle": c.get("badgeTitle", "")}, []
 
 
-TYPES = {"single_run_goal": single_run_goal, "single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
+def time_window(c, H, P, now, grace):
+    """Badge ช่วงเวลา (เช่น Lunch Walker): เดิน/วิ่งครั้งเดียว ≥ km โดย "เวลาเริ่ม" อยู่ในช่วง from–to
+    ของวันที่กำหนด (weekdays: 0=จันทร์ … 6=อาทิตย์) · นับเฉพาะผลที่อนุมัติแล้ว · ได้ครั้งแรกแล้วเก็บไว้ตลอด"""
+    start, end = day(c["start"]), day(c["end"]) + timedelta(days=1)
+    a, b = start.strftime(FMT), end.strftime(FMT)
+    lo, hi, wd = c.get("from", "12:00"), c.get("to", "13:00"), set(c.get("weekdays", range(7)))
+    today = now.strftime("%Y-%m-%d")
+
+    def ok(r):
+        return (a <= r[1] < b and r[0] >= c["km"] - EPS and lo <= r[1][11:16] < hi
+                and datetime.strptime(r[1][:10], "%Y-%m-%d").weekday() in wd)
+
+    got = []
+    for p in P:
+        R = [r for r in ok_runs(H, p["key"]) if ok(r)]
+        if R:
+            got.append((R[0][1], p, len(R), max(r[0] for r in R), R[-1][1]))
+    got.sort(key=lambda g: g[0])
+    bid = (c.get("badge") or {}).get("id", c["id"])
+    feed, by_day = [], {}
+    for at, p, *_ in got:
+        by_day.setdefault(at[:10], []).append((at, p))
+    for L in by_day.values():
+        feed.append({"at": max(x for x, _ in L), "icon": c["icon"], "kind": bid, "people": [who(p) for _, p in L],
+                     "text": f"{c.get('feedText', 'ได้ Badge ' + c['title'] + ' ครั้งแรก!')}"})
+    return {"status": status(now, start, end + grace), "km": c["km"], "from": lo, "to": hi, "of": len(P),
+            "goal": c.get("goalPeople"), "done": len(got), "hasData": H.runs is not None,
+            "today": sum(1 for *_, last in got if last[:10] == today),
+            "times": sum(n for _, _, n, _, _ in got),
+            "winners": [dict(who(p), km=best, at=at, times=n) for at, p, n, best, _ in got]}, feed
+
+
+TYPES = {"single_run_goal": single_run_goal, "time_window": time_window, "single_run": single_run, "first_km": first_km, "per_person_km": per_person_km,
          "weekend_team_km": weekend_team_km, "team_ladder": team_ladder}
 
 

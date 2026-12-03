@@ -26,6 +26,13 @@
     {"id": "first-half", "km": 21.1, "label": "Half (21.1 km)", "icon": "👑", "title": "My First Half"}
    ]},
 
+  {"id": "lunch", "icon": "🍚", "title": "Lunch Walker", "type": "time_window",
+   "desc": "เดินไปกินข้าวกลางวัน ก็ได้ Badge! เดิน/วิ่งครั้งเดียว ≥ 500 m เริ่ม 12:00–12:59 น. วันจันทร์–ศุกร์",
+   "km": 0.5, "from": "12:00", "to": "13:00", "weekdays": [0, 1, 2, 3, 4],
+   "start": "2026-12-01", "end": "2027-01-12",
+   "feedText": "เดินไปกินข้าวกลางวัน รับ Badge Lunch Walker! 🍚👟",
+   "badge": {"id": "lunch-walker", "icon": "🍚", "label": "Lunch Walker", "rule": "≥ 500 m · เริ่ม 12:00–12:59 น. · จ.–ศ."}},
+
   {"id": "mission", "icon": "🎯", "title": "Team Mission", "type": "team_ladder",
    "desc": "สะสมระยะร่วมกันทั้งทีม ไต่ทีละขั้น",
    "start": "2026-12-01", "end": "2027-01-12", "steps": [100, 250, 500, 1000, 2000, 3000, 4000, 5000],
