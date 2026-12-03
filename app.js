@@ -332,11 +332,11 @@ function challenges(C) {
 
   const html = I.map(c => {
     if (c.type === 'first_km') return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>
-      ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับ Badgeทันที`}</div>`);
+      ${bar(c.done, c.goal)}<div class="gc-cta">${c.done >= c.goal ? '🎉 ถึงเป้าแล้ว! ชวนต่ออีกนิดให้ครบทุกคน' : `👋 ยังเหลือ <b>${c.of - c.done} คน</b> ที่รอก้าวแรก — ส่งผลครั้งแรกรับ Badge · นับเฉพาะผลที่<b>อนุมัติแล้ว</b>`}</div>`);
     if (c.type === 'single_run_goal') {
       const cta = !c.hasRuns ? '⏳ รอข้อมูลรายครั้งจากรอบอัปเดตถัดไป'
         : c.done >= c.goal ? `🎉 ถึงเป้าแล้ว! ${c.done} คนได้ Badge ${esc(c.badgeTitle)}`
-        : `🏃 เดิน/วิ่งครั้งเดียวให้ถึง ${c.km} km รับ Badge <b>${esc(c.badgeTitle)}</b>${c.moving ? ` · อีก <b>${c.moving} คน</b> เริ่มแล้วแต่ยังไม่ถึง` : ''}`;
+        : `🏃 เดิน/วิ่งครั้งเดียวให้ถึง ${c.km} km รับ Badge <b>${esc(c.badgeTitle)}</b>${c.moving ? ` · อีก <b>${c.moving} คน</b> เริ่มแล้วแต่ยังไม่ถึง` : ''} · นับเฉพาะผลที่<b>อนุมัติแล้ว</b>`;
       return card(c, `<div class="gc-nums"><span><b>${c.done}</b> / ${c.of} คน</span><span>เป้า ${c.goal} คน</span></div>${bar(c.done, c.goal)}<div class="gc-cta">${cta}</div>`);
     }
     if (c.type === 'time_window') {
@@ -362,7 +362,7 @@ function challenges(C) {
         <b>#${w.n} ${esc(w.label.split(' ')[0])}</b>${esc(w.label.split(' ')[1] || '')}${w.status !== 'soon' ? ` · 🏅${w.winners.length}` : ''}</div>`).join('');
       const got = W.reduce((n, w) => n + w.winners.length, 0);
       return card(c, `<div class="gc-nums"><span><b>${got}</b> Badge</span><span>${W.length} สุดสัปดาห์ · ${W.length} Badge</span></div>
-        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ เดิน/วิ่ง<b>ครั้งเดียว ≥ ${c.runKm} km</b> ในเสาร์–อาทิตย์ไหน รับ Badge ประจำสุดสัปดาห์นั้น · สะสมให้ครบ ${W.length} Badge!</div>`, chip);
+        <div class="gc-wk">${cells}</div><div class="gc-cta">🌪️ เดิน/วิ่ง<b>ครั้งเดียว ≥ ${c.runKm} km</b> ในเสาร์–อาทิตย์ไหน รับ Badge ประจำสุดสัปดาห์นั้น · สะสมให้ครบ ${W.length} Badge! · นับเฉพาะผลที่<b>อนุมัติแล้ว</b></div>`, chip);
     }
     if (c.type === 'single_run') {
       const L = c.levels || [];
