@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03 06:36",
+ "generated": "2026-12-03 08:15",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 06:35 น.",
+  "updated": "3 ธ.ค. 2026 08:14 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -10,32 +10,32 @@
     "members": 156,
     "strava": 156,
     "submitted": 90,
-    "pending": 333.71,
+    "pending": 360.36,
     "approved": 328.98,
     "finished": 51,
-    "total": 662.69
+    "total": 689.34
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 148,
     "strava": 138,
-    "submitted": 77,
-    "pending": 224.5,
+    "submitted": 78,
+    "pending": 264.2,
     "approved": 386.12,
     "finished": 53,
-    "total": 610.62
+    "total": 650.32
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 202,
     "strava": 178,
-    "submitted": 117,
-    "pending": 312.54,
+    "submitted": 118,
+    "pending": 353.49,
     "approved": 478.32,
     "finished": 75,
-    "total": 790.86
+    "total": 831.81
    },
    {
     "key": "fire",
@@ -43,10 +43,10 @@
     "members": 150,
     "strava": 138,
     "submitted": 90,
-    "pending": 331.37,
+    "pending": 346.08,
     "approved": 350.85,
     "finished": 62,
-    "total": 682.22
+    "total": 696.93
    }
   ],
   "noStrava": [],
@@ -59,6 +59,20 @@
     "pending": 21.9
    },
    {
+    "nick": "กิ่ง",
+    "name": "Tha* Mat*",
+    "km": 31.69,
+    "approved": 18.92,
+    "pending": 12.77
+   },
+   {
+    "nick": "โจ",
+    "name": "Sam* Uta*",
+    "km": 31.61,
+    "approved": 15.71,
+    "pending": 15.9
+   },
+   {
     "nick": "เฟิร์น",
     "name": "Kan* Kaj*",
     "km": 30.24,
@@ -66,11 +80,11 @@
     "pending": 23.21
    },
    {
-    "nick": "กิ่ง",
-    "name": "Tha* Mat*",
-    "km": 26.64,
-    "approved": 18.92,
-    "pending": 7.72
+    "nick": "ข้าวโพด",
+    "name": "Anu* Nea*",
+    "km": 27.81,
+    "approved": 13.56,
+    "pending": 14.25
    },
    {
     "nick": "โจ",
@@ -78,13 +92,6 @@
     "km": 22.31,
     "approved": 8.11,
     "pending": 14.2
-   },
-   {
-    "nick": "ข้าวโพด",
-    "name": "Anu* Nea*",
-    "km": 21.8,
-    "approved": 13.56,
-    "pending": 8.24
    },
    {
     "nick": "ตั๊ก",
@@ -113,13 +120,6 @@
     "km": 16.95,
     "approved": 5.22,
     "pending": 11.73
-   },
-   {
-    "nick": "โจ",
-    "name": "Sam* Uta*",
-    "km": 16.54,
-    "approved": 15.71,
-    "pending": 0.83
    }
   ]
  },
@@ -811,12 +811,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 06:35",
+  "asOf": "2026-12-03 08:14",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 06:35",
+   "asOf": "2026-12-03 08:14",
    "count": 1,
    "people": [
     {
@@ -848,9 +848,9 @@
    {
     "date": "2026-12-03",
     "approved": 0.0,
-    "pending": 0.48,
-    "people": 2,
-    "runs": 3
+    "pending": 27.13,
+    "people": 6,
+    "runs": 7
    }
   ],
   "items": [
@@ -1460,6 +1460,159 @@
        "b7565a2db69c"
       ],
       "km": 0.03
+     }
+    ]
+   },
+   {
+    "id": "lunch",
+    "icon": "🍚",
+    "title": "Lunch Walker",
+    "desc": "เดินไปกินข้าวกลางวัน ก็ได้ Badge! เดิน/วิ่งครั้งเดียว ≥ 500 m เริ่ม 12:00–12:59 น. วันจันทร์–ศุกร์",
+    "type": "time_window",
+    "start": "2026-12-01",
+    "end": "2027-01-12",
+    "badge": {
+     "id": "lunch-walker",
+     "icon": "🍚",
+     "label": "Lunch Walker",
+     "rule": "≥ 500 m · เริ่ม 12:00–12:59 น. · จ.–ศ."
+    },
+    "when": "1 ธ.ค. – 12 ม.ค.",
+    "status": "live",
+    "km": 0.5,
+    "from": "12:00",
+    "to": "13:00",
+    "of": 156,
+    "goal": null,
+    "done": 11,
+    "hasData": true,
+    "today": 0,
+    "times": 11,
+    "winners": [
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*",
+      "k": [
+       "0b1579751581",
+       "27093a3bf7f9",
+       "4335ebbf91fc"
+      ],
+      "km": 0.81,
+      "at": "2026-12-01 12:00",
+      "times": 1
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "k": [
+       "1105f7617a98",
+       "ecf751773696"
+      ],
+      "km": 0.72,
+      "at": "2026-12-01 12:01",
+      "times": 1
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*",
+      "k": [
+       "33692ec01e1f",
+       "34cb51eb2dbe"
+      ],
+      "km": 0.91,
+      "at": "2026-12-01 12:04",
+      "times": 1
+     },
+     {
+      "nick": "เกว",
+      "name": "Wak* Yee*",
+      "k": [
+       "368769e28ba1",
+       "ad42dec002ae"
+      ],
+      "km": 0.56,
+      "at": "2026-12-01 12:04",
+      "times": 1
+     },
+     {
+      "nick": "ปุย",
+      "name": "Nut* Sat*",
+      "k": [
+       "9e2bce0eade5",
+       "a7f3f0c61669",
+       "cd13e447734a"
+      ],
+      "km": 0.88,
+      "at": "2026-12-01 12:04",
+      "times": 1
+     },
+     {
+      "nick": "บีม",
+      "name": "Nat* Roo*",
+      "k": [
+       "194a5b7017dd",
+       "8981f0f7462e"
+      ],
+      "km": 0.71,
+      "at": "2026-12-01 12:04",
+      "times": 1
+     },
+     {
+      "nick": "ต้น",
+      "name": "Tha* Saw*",
+      "k": [
+       "1d822c41b74b",
+       "5cc1621d2b69"
+      ],
+      "km": 1.11,
+      "at": "2026-12-01 12:11",
+      "times": 1
+     },
+     {
+      "nick": "จ๊ะเอ๋ย",
+      "name": "Cha* Ati*",
+      "k": [
+       "5f2c41c5de6a",
+       "b290584e5b22"
+      ],
+      "km": 3.07,
+      "at": "2026-12-01 12:11",
+      "times": 1
+     },
+     {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "k": [
+       "1868581737a4",
+       "5ebe2d485cf3"
+      ],
+      "km": 0.72,
+      "at": "2026-12-01 12:18",
+      "times": 1
+     },
+     {
+      "nick": "ตุล",
+      "name": "Nic* Kar*",
+      "k": [
+       "56a6d9316d00",
+       "f9519e2b69c4"
+      ],
+      "km": 2.3,
+      "at": "2026-12-01 12:20",
+      "times": 1
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*",
+      "k": [
+       "11c75e0f5bc5",
+       "2d609cab77dc",
+       "9a825b9f7115",
+       "dc6353588b9b"
+      ],
+      "km": 2.02,
+      "at": "2026-12-01 12:22",
+      "times": 1
      }
     ]
    },
@@ -2337,7 +2490,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 06:35"
+    "runsAt": "2026-12-03 08:14"
    },
    {
     "id": "mission",
@@ -2355,7 +2508,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 333.71,
+    "pending": 360.36,
     "steps": [
      {
       "km": 100,
@@ -3534,6 +3687,7 @@
     "at": "2026-12-01 19:48",
     "icon": "🎯",
     "kind": "mission",
+    "badge": "mission-250",
     "text": "ทีมเขียวทะลุ 250 km! ปลดล็อก Trophy Mission 250"
    },
    {
@@ -3582,7 +3736,108 @@
     "at": "2026-12-01 18:17",
     "icon": "🎯",
     "kind": "mission",
+    "badge": "mission-100",
     "text": "ทีมเขียวทะลุ 100 km! ปลดล็อก Trophy Mission 100"
+   },
+   {
+    "at": "2026-12-01 12:22",
+    "icon": "🍚",
+    "kind": "lunch-walker",
+    "people": [
+     {
+      "nick": "นุ๊ก",
+      "name": "Pat* Tun*",
+      "k": [
+       "0b1579751581",
+       "27093a3bf7f9",
+       "4335ebbf91fc"
+      ]
+     },
+     {
+      "nick": "ตั๊ก",
+      "name": "Thi* Kit*",
+      "k": [
+       "1105f7617a98",
+       "ecf751773696"
+      ]
+     },
+     {
+      "nick": "ชุ",
+      "name": "Chu* Tan*",
+      "k": [
+       "33692ec01e1f",
+       "34cb51eb2dbe"
+      ]
+     },
+     {
+      "nick": "เกว",
+      "name": "Wak* Yee*",
+      "k": [
+       "368769e28ba1",
+       "ad42dec002ae"
+      ]
+     },
+     {
+      "nick": "ปุย",
+      "name": "Nut* Sat*",
+      "k": [
+       "9e2bce0eade5",
+       "a7f3f0c61669",
+       "cd13e447734a"
+      ]
+     },
+     {
+      "nick": "บีม",
+      "name": "Nat* Roo*",
+      "k": [
+       "194a5b7017dd",
+       "8981f0f7462e"
+      ]
+     },
+     {
+      "nick": "ต้น",
+      "name": "Tha* Saw*",
+      "k": [
+       "1d822c41b74b",
+       "5cc1621d2b69"
+      ]
+     },
+     {
+      "nick": "จ๊ะเอ๋ย",
+      "name": "Cha* Ati*",
+      "k": [
+       "5f2c41c5de6a",
+       "b290584e5b22"
+      ]
+     },
+     {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "k": [
+       "1868581737a4",
+       "5ebe2d485cf3"
+      ]
+     },
+     {
+      "nick": "ตุล",
+      "name": "Nic* Kar*",
+      "k": [
+       "56a6d9316d00",
+       "f9519e2b69c4"
+      ]
+     },
+     {
+      "nick": "",
+      "name": "Pho* Git*",
+      "k": [
+       "11c75e0f5bc5",
+       "2d609cab77dc",
+       "9a825b9f7115",
+       "dc6353588b9b"
+      ]
+     }
+    ],
+    "text": "เดินไปกินข้าวกลางวัน รับ Badge Lunch Walker! 🍚👟"
    }
   ]
  }
