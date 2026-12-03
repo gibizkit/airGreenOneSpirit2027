@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03 17:09",
+ "generated": "2026-12-03 17:25",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 17:07 น.",
+  "updated": "3 ธ.ค. 2026 17:23 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,33 +9,33 @@
     "label": "Air (เขียว)",
     "members": 161,
     "strava": 160,
-    "submitted": 95,
+    "submitted": 93,
     "pending": 0.0,
-    "approved": 726.69,
-    "finished": 79,
-    "total": 726.69
+    "approved": 723.78,
+    "finished": 78,
+    "total": 723.78
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 150,
-    "strava": 139,
+    "members": 151,
+    "strava": 140,
     "submitted": 78,
     "pending": 0.0,
-    "approved": 619.29,
+    "approved": 616.4,
     "finished": 70,
-    "total": 619.29
+    "total": 616.4
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
-    "members": 202,
-    "strava": 178,
-    "submitted": 119,
+    "members": 203,
+    "strava": 179,
+    "submitted": 118,
     "pending": 0.0,
-    "approved": 844.27,
+    "approved": 842.67,
     "finished": 105,
-    "total": 844.27
+    "total": 842.67
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 139,
     "submitted": 91,
     "pending": 0.0,
-    "approved": 742.29,
+    "approved": 741.7,
     "finished": 83,
-    "total": 742.29
+    "total": 741.7
    }
   ],
   "noStrava": [
@@ -816,13 +816,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 17:07",
+  "asOf": "2026-12-03 17:23",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 17:07",
-   "count": 9,
+   "asOf": "2026-12-03 17:23",
+   "count": 6,
    "people": [
     {
      "nick": "อ๊อฟ",
@@ -865,15 +865,6 @@
      "km": 1.65
     },
     {
-     "nick": "โอ",
-     "name": "Pis* Jai*",
-     "k": [
-      "1f5f782f54f8",
-      "a3137538d96e"
-     ],
-     "km": 1.44
-    },
-    {
      "nick": "เปียโน",
      "name": "Nis* Phi*",
      "k": [
@@ -881,24 +872,6 @@
       "f0315efd7e46"
      ],
      "km": 1.03
-    },
-    {
-     "nick": "ตาล",
-     "name": "Par* Von*",
-     "k": [
-      "07b265db61cf",
-      "25c6a289b465"
-     ],
-     "km": 0.7
-    },
-    {
-     "nick": "ซิน",
-     "name": "Sas* Lia*",
-     "k": [
-      "14e8b5519d57",
-      "e85324b638b0"
-     ],
-     "km": 0.43
     },
     {
      "nick": "พลอย",
@@ -929,10 +902,10 @@
    },
    {
     "date": "2026-12-03",
-    "approved": 76.63,
+    "approved": 73.72,
     "pending": 0.0,
-    "people": 27,
-    "runs": 39
+    "people": 23,
+    "runs": 35
    }
   ],
   "items": [
@@ -951,7 +924,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "done": 95,
+    "done": 93,
     "of": 161,
     "goal": 120,
     "winners": [
@@ -1176,7 +1149,7 @@
        "fcd41a9998b2",
        "fd938a51f3ce"
       ],
-      "km": 11.16
+      "km": 10.68
      },
      {
       "nick": "น้อย",
@@ -1651,15 +1624,6 @@
       "km": 1.59
      },
      {
-      "nick": "โอ",
-      "name": "Pis* Jai*",
-      "k": [
-       "1f5f782f54f8",
-       "a3137538d96e"
-      ],
-      "km": 1.44
-     },
-     {
       "nick": "ตาล",
       "name": "Mat* Anu*",
       "k": [
@@ -1786,15 +1750,6 @@
       "km": 0.71
      },
      {
-      "nick": "ตาล",
-      "name": "Par* Von*",
-      "k": [
-       "07b265db61cf",
-       "25c6a289b465"
-      ],
-      "km": 0.7
-     },
-     {
       "nick": "ไอซ์",
       "name": "Nar* Tan*",
       "k": [
@@ -1833,15 +1788,6 @@
       "km": 0.51
      },
      {
-      "nick": "ซิน",
-      "name": "Sas* Lia*",
-      "k": [
-       "14e8b5519d57",
-       "e85324b638b0"
-      ],
-      "km": 0.43
-     },
-     {
       "nick": "รุ้ง",
       "name": "Sup* Aga*",
       "k": [
@@ -1861,6 +1807,15 @@
        "bc41e97eec10"
       ],
       "km": 0.23
+     },
+     {
+      "nick": "นิหนี่",
+      "name": "Pim* Sae*",
+      "k": [
+       "53e759ed5a21",
+       "5f9527d0bfff"
+      ],
+      "km": 0.14
      },
      {
       "nick": "จอยน์ท",
@@ -2285,7 +2240,7 @@
     "of": 161,
     "goal": 100,
     "done": 63,
-    "moving": 33,
+    "moving": 30,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -3601,7 +3556,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 17:07"
+    "runsAt": "2026-12-03 17:23"
    },
    {
     "id": "mission",
@@ -3618,7 +3573,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 726.69,
+    "total": 723.78,
     "pending": 0.0,
     "steps": [
      {
@@ -3667,7 +3622,7 @@
   ],
   "feed": [
    {
-    "at": "2026-12-03 17:07",
+    "at": "2026-12-03 17:23",
     "icon": "💚",
     "kind": "first-step",
     "people": [
@@ -3861,22 +3816,6 @@
       ]
      },
      {
-      "nick": "ตาล",
-      "name": "Par* Von*",
-      "k": [
-       "07b265db61cf",
-       "25c6a289b465"
-      ]
-     },
-     {
-      "nick": "ซิน",
-      "name": "Sas* Lia*",
-      "k": [
-       "14e8b5519d57",
-       "e85324b638b0"
-      ]
-     },
-     {
       "nick": "รัน",
       "name": "Sar* Pol*",
       "k": [
@@ -3903,6 +3842,14 @@
       ]
      },
      {
+      "nick": "นิหนี่",
+      "name": "Pim* Sae*",
+      "k": [
+       "53e759ed5a21",
+       "5f9527d0bfff"
+      ]
+     },
+     {
       "nick": "ที",
       "name": "Tit* Kor*",
       "k": [
@@ -3918,14 +3865,6 @@
        "a3c7c5289fbd",
        "adb7f2dd3518",
        "d519e4121296"
-      ]
-     },
-     {
-      "nick": "โอ",
-      "name": "Pis* Jai*",
-      "k": [
-       "1f5f782f54f8",
-       "a3137538d96e"
       ]
      },
      {
