@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03 13:40",
+ "generated": "2026-12-03 15:08",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 13:38 น.",
+  "updated": "3 ธ.ค. 2026 15:07 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,11 +9,11 @@
     "label": "Air (เขียว)",
     "members": 159,
     "strava": 158,
-    "submitted": 94,
+    "submitted": 95,
     "pending": 351.27,
-    "approved": 375.44,
-    "finished": 60,
-    "total": 726.71
+    "approved": 378.4,
+    "finished": 61,
+    "total": 729.67
    },
    {
     "key": "aqua",
@@ -33,9 +33,9 @@
     "strava": 178,
     "submitted": 119,
     "pending": 323.13,
-    "approved": 518.9,
-    "finished": 82,
-    "total": 842.03
+    "approved": 520.21,
+    "finished": 83,
+    "total": 843.34
    },
    {
     "key": "fire",
@@ -43,10 +43,10 @@
     "members": 151,
     "strava": 139,
     "submitted": 91,
-    "pending": 357.7,
+    "pending": 349.18,
     "approved": 392.44,
     "finished": 64,
-    "total": 750.14
+    "total": 741.62
    }
   ],
   "noStrava": [
@@ -816,13 +816,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 13:38",
+  "asOf": "2026-12-03 15:07",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 13:38",
-   "count": 8,
+   "asOf": "2026-12-03 15:07",
+   "count": 9,
    "people": [
     {
      "nick": "อ๊อฟ",
@@ -832,6 +832,17 @@
       "d28d522f72e1"
      ],
      "km": 5.01
+    },
+    {
+     "nick": "เฟิร์น",
+     "name": "Sas* Ong*",
+     "k": [
+      "9f1410b8e36c",
+      "9ffe6e11f7d0",
+      "b52357223427",
+      "b87be084a2c4"
+     ],
+     "km": 2.96
     },
     {
      "nick": "บาส",
@@ -904,10 +915,10 @@
   "daily": [
    {
     "date": "2026-12-01",
-    "approved": 291.44,
+    "approved": 294.4,
     "pending": 0.0,
-    "people": 59,
-    "runs": 116
+    "people": 60,
+    "runs": 117
    },
    {
     "date": "2026-12-02",
@@ -920,8 +931,8 @@
     "date": "2026-12-03",
     "approved": 19.75,
     "pending": 56.88,
-    "people": 26,
-    "runs": 38
+    "people": 27,
+    "runs": 39
    }
   ],
   "items": [
@@ -940,7 +951,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "done": 76,
+    "done": 77,
     "of": 159,
     "goal": 120,
     "winners": [
@@ -1380,6 +1391,17 @@
        "c7ba1ef3b757"
       ],
       "km": 2.98
+     },
+     {
+      "nick": "เฟิร์น",
+      "name": "Sas* Ong*",
+      "k": [
+       "9f1410b8e36c",
+       "9ffe6e11f7d0",
+       "b52357223427",
+       "b87be084a2c4"
+      ],
+      "km": 2.96
      },
      {
       "nick": "ปุย",
@@ -2085,8 +2107,8 @@
     "km": 2,
     "of": 159,
     "goal": 100,
-    "done": 45,
-    "moving": 49,
+    "done": 46,
+    "moving": 50,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -2188,7 +2210,7 @@
       "label": "2K",
       "icon": "🌬️",
       "title": "My First 2K",
-      "done": 45,
+      "done": 46,
       "winners": [
        {
         "nick": "กิ๊บ",
@@ -2392,6 +2414,18 @@
         ],
         "km": 5.02,
         "at": "2026-12-01 18:23"
+       },
+       {
+        "nick": "เฟิร์น",
+        "name": "Sas* Ong*",
+        "k": [
+         "9f1410b8e36c",
+         "9ffe6e11f7d0",
+         "b52357223427",
+         "b87be084a2c4"
+        ],
+        "km": 2.96,
+        "at": "2026-12-01 18:26"
        },
        {
         "nick": "ตั๊ก",
@@ -2990,7 +3024,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 13:38"
+    "runsAt": "2026-12-03 15:07"
    },
    {
     "id": "mission",
@@ -3007,7 +3041,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 375.44,
+    "total": 378.4,
     "pending": 351.27,
     "steps": [
      {
@@ -3056,7 +3090,7 @@
   ],
   "feed": [
    {
-    "at": "2026-12-03 13:38",
+    "at": "2026-12-03 15:07",
     "icon": "💚",
     "kind": "first-step",
     "people": [
@@ -3187,6 +3221,16 @@
       ]
      },
      {
+      "nick": "เฟิร์น",
+      "name": "Sas* Ong*",
+      "k": [
+       "9f1410b8e36c",
+       "9ffe6e11f7d0",
+       "b52357223427",
+       "b87be084a2c4"
+      ]
+     },
+     {
       "nick": "",
       "name": "ชาน* วิโ*",
       "k": [
@@ -3196,6 +3240,52 @@
      }
     ],
     "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-03 15:07",
+    "icon": "🌬️",
+    "kind": "first-2k",
+    "people": [
+     {
+      "nick": "เฟิร์น",
+      "name": "Sas* Ong*",
+      "k": [
+       "9f1410b8e36c",
+       "9ffe6e11f7d0",
+       "b52357223427",
+       "b87be084a2c4"
+      ]
+     },
+     {
+      "nick": "บาส",
+      "name": "Pra* Rua*",
+      "k": [
+       "19cd2fa17706",
+       "28dfe9a0e596",
+       "734c5d15e969",
+       "ccfe57fc4958"
+      ]
+     },
+     {
+      "nick": "บลิ้ง",
+      "name": "Sut* Tha*",
+      "k": [
+       "16b8d18cdee3",
+       "4b860cccc2ec",
+       "836da3735e67",
+       "c7ba1ef3b757"
+      ]
+     },
+     {
+      "nick": "บัว",
+      "name": "Jit* Nga*",
+      "k": [
+       "0143f4978543",
+       "f7dcf07a4c8c"
+      ]
+     }
+    ],
+    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
    },
    {
     "at": "2026-12-03 13:38",
@@ -3380,42 +3470,6 @@
      }
     ],
     "text": "เดินไปกินข้าวกลางวัน รับ Badge Lunch Walker! 🍚👟"
-   },
-   {
-    "at": "2026-12-03 13:38",
-    "icon": "🌬️",
-    "kind": "first-2k",
-    "people": [
-     {
-      "nick": "บาส",
-      "name": "Pra* Rua*",
-      "k": [
-       "19cd2fa17706",
-       "28dfe9a0e596",
-       "734c5d15e969",
-       "ccfe57fc4958"
-      ]
-     },
-     {
-      "nick": "บลิ้ง",
-      "name": "Sut* Tha*",
-      "k": [
-       "16b8d18cdee3",
-       "4b860cccc2ec",
-       "836da3735e67",
-       "c7ba1ef3b757"
-      ]
-     },
-     {
-      "nick": "บัว",
-      "name": "Jit* Nga*",
-      "k": [
-       "0143f4978543",
-       "f7dcf07a4c8c"
-      ]
-     }
-    ],
-    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
    },
    {
     "at": "2026-12-03 12:48",
