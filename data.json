@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03 08:15",
+ "generated": "2026-12-03 08:53",
  "virtualRun": {
-  "updated": "3 ธ.ค. 2026 08:14 น.",
+  "updated": "3 ธ.ค. 2026 08:51 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -10,21 +10,21 @@
     "members": 156,
     "strava": 156,
     "submitted": 90,
-    "pending": 360.36,
+    "pending": 387.09,
     "approved": 328.98,
     "finished": 51,
-    "total": 689.34
+    "total": 716.07
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 148,
     "strava": 138,
-    "submitted": 78,
-    "pending": 264.2,
+    "submitted": 77,
+    "pending": 255.59,
     "approved": 386.12,
     "finished": 53,
-    "total": 650.32
+    "total": 641.71
    },
    {
     "key": "earth",
@@ -32,10 +32,10 @@
     "members": 202,
     "strava": 178,
     "submitted": 118,
-    "pending": 353.49,
+    "pending": 354.68,
     "approved": 478.32,
     "finished": 75,
-    "total": 831.81
+    "total": 833.0
    },
    {
     "key": "fire",
@@ -43,10 +43,10 @@
     "members": 150,
     "strava": 138,
     "submitted": 90,
-    "pending": 346.08,
+    "pending": 387.91,
     "approved": 350.85,
     "finished": 62,
-    "total": 696.93
+    "total": 738.76
    }
   ],
   "noStrava": [],
@@ -94,32 +94,32 @@
     "pending": 14.2
    },
    {
+    "nick": "นัท",
+    "name": "Piy* Sim*",
+    "km": 22.0,
+    "approved": 10.16,
+    "pending": 11.84
+   },
+   {
     "nick": "ตั๊ก",
     "name": "Thi* Kit*",
-    "km": 19.95,
+    "km": 21.68,
     "approved": 7.09,
-    "pending": 12.86
+    "pending": 14.59
    },
    {
     "nick": "อาร์ต",
     "name": "Tre* Won*",
-    "km": 18.29,
+    "km": 20.24,
     "approved": 7.62,
-    "pending": 10.67
+    "pending": 12.62
    },
    {
     "nick": "กิ๊บ",
     "name": "Pai* Kur*",
-    "km": 17.39,
+    "km": 17.64,
     "approved": 6.27,
-    "pending": 11.12
-   },
-   {
-    "nick": "นิก",
-    "name": "Tan* Jit*",
-    "km": 16.95,
-    "approved": 5.22,
-    "pending": 11.73
+    "pending": 11.37
    }
   ]
  },
@@ -811,12 +811,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-03 08:14",
+  "asOf": "2026-12-03 08:51",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-03",
    "since": "2026-12-02 23:02",
-   "asOf": "2026-12-03 08:14",
+   "asOf": "2026-12-03 08:51",
    "count": 1,
    "people": [
     {
@@ -848,9 +848,9 @@
    {
     "date": "2026-12-03",
     "approved": 0.0,
-    "pending": 27.13,
-    "people": 6,
-    "runs": 7
+    "pending": 53.86,
+    "people": 12,
+    "runs": 15
    }
   ],
   "items": [
@@ -2490,7 +2490,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-03 08:14"
+    "runsAt": "2026-12-03 08:51"
    },
    {
     "id": "mission",
@@ -2508,7 +2508,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "total": 328.98,
-    "pending": 360.36,
+    "pending": 387.09,
     "steps": [
      {
       "km": 100,
