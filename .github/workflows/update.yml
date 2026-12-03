@@ -1,4 +1,5 @@
-# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง 06:00–00:00 (เที่ยงคืน) เวลาไทย (ไม่ใช้ Claude / ไม่เสีย token)
+# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง นาทีที่ 30 (05:30–23:30 เวลาไทย) (ไม่ใช้ Claude / ไม่เสีย token)
+# หมายเหตุ: commit ที่แก้ cron ต้องใช้อีเมลที่ผูกกับบัญชี GitHub ไม่งั้น schedule จะไม่ทำงาน
 #
 # ต้องมี secret: AIR_STATIC_JSON = เนื้อหาไฟล์ private/air_static.json (จาก scripts/export_static.py)
 # ประวัติ snapshot เก็บที่ branch data-history
