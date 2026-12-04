@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-04 23:11",
+ "generated": "2026-12-04 23:21",
  "virtualRun": {
-  "updated": "4 ธ.ค. 2026 23:09 น.",
+  "updated": "4 ธ.ค. 2026 23:19 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,20 +11,20 @@
     "strava": 169,
     "submitted": 112,
     "pending": 0.0,
-    "approved": 1098.8,
+    "approved": 1099.47,
     "finished": 97,
-    "total": 1098.8
+    "total": 1099.47
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 155,
     "strava": 145,
-    "submitted": 101,
+    "submitted": 100,
     "pending": 0.0,
-    "approved": 1264.96,
+    "approved": 1264.93,
     "finished": 88,
-    "total": 1264.96
+    "total": 1264.93
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 183,
     "submitted": 132,
     "pending": 0.0,
-    "approved": 1465.11,
+    "approved": 1472.84,
     "finished": 123,
-    "total": 1465.11
+    "total": 1472.84
    },
    {
     "key": "fire",
@@ -69,9 +69,9 @@
     "fire": 888.23
    },
    "2026-12-04": {
-    "air": 1098.8,
-    "aqua": 1264.96,
-    "earth": 1465.11,
+    "air": 1099.47,
+    "aqua": 1264.93,
+    "earth": 1472.84,
     "fire": 1257.37
    }
   },
@@ -837,12 +837,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-04 23:09",
+  "asOf": "2026-12-04 23:19",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-04",
    "since": "2026-12-03 21:41",
-   "asOf": "2026-12-04 23:09",
+   "asOf": "2026-12-04 23:19",
    "count": 10,
    "people": [
     {
@@ -904,6 +904,15 @@
      "km": 1.24
     },
     {
+     "nick": "",
+     "name": "Ids* San*",
+     "k": [
+      "5de72d66d125",
+      "778415f2d8b9"
+     ],
+     "km": 1.22
+    },
+    {
      "nick": "ป่าน",
      "name": "Par* Kam*",
      "k": [
@@ -911,15 +920,6 @@
       "d251edb31d04"
      ],
      "km": 0.87
-    },
-    {
-     "nick": "",
-     "name": "Ids* San*",
-     "k": [
-      "5de72d66d125",
-      "778415f2d8b9"
-     ],
-     "km": 0.55
     },
     {
      "nick": "ซิน",
@@ -965,10 +965,10 @@
    },
    {
     "date": "2026-12-04",
-    "approved": 221.78,
+    "approved": 222.45,
     "pending": 0.0,
     "people": 60,
-    "runs": 103
+    "runs": 104
    }
   ],
   "items": [
@@ -1890,6 +1890,15 @@
       "km": 1.24
      },
      {
+      "nick": "",
+      "name": "Ids* San*",
+      "k": [
+       "5de72d66d125",
+       "778415f2d8b9"
+      ],
+      "km": 1.22
+     },
+     {
       "nick": "พาย",
       "name": "Par* Kae*",
       "k": [
@@ -2033,15 +2042,6 @@
        "a20557720a04"
       ],
       "km": 0.58
-     },
-     {
-      "nick": "",
-      "name": "Ids* San*",
-      "k": [
-       "5de72d66d125",
-       "778415f2d8b9"
-      ],
-      "km": 0.55
      },
      {
       "nick": "ซิน",
@@ -4103,7 +4103,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-04 23:09"
+    "runsAt": "2026-12-04 23:19"
    },
    {
     "id": "mission",
@@ -4120,7 +4120,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1098.8,
+    "total": 1099.47,
     "pending": 0.0,
     "steps": [
      {
