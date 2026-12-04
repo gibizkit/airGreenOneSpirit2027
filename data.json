@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-04 13:32",
+ "generated": "2026-12-04 13:54",
  "virtualRun": {
-  "updated": "4 ธ.ค. 2026 13:30 น.",
+  "updated": "4 ธ.ค. 2026 13:53 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,20 +11,20 @@
     "strava": 165,
     "submitted": 108,
     "pending": 0.0,
-    "approved": 1039.72,
+    "approved": 1040.96,
     "finished": 92,
-    "total": 1039.72
+    "total": 1040.96
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 153,
-    "strava": 143,
-    "submitted": 90,
+    "members": 154,
+    "strava": 144,
+    "submitted": 91,
     "pending": 0.0,
-    "approved": 1008.62,
+    "approved": 1008.65,
     "finished": 80,
-    "total": 1008.62
+    "total": 1008.65
    },
    {
     "key": "earth",
@@ -44,9 +44,9 @@
     "strava": 145,
     "submitted": 102,
     "pending": 0.0,
-    "approved": 1039.72,
+    "approved": 1037.43,
     "finished": 93,
-    "total": 1039.72
+    "total": 1037.43
    }
   ],
   "daily": {
@@ -69,10 +69,10 @@
     "fire": 888.23
    },
    "2026-12-04": {
-    "air": 1039.72,
-    "aqua": 1008.62,
+    "air": 1040.96,
+    "aqua": 1008.65,
     "earth": 1217.07,
-    "fire": 1039.72
+    "fire": 1037.43
    }
   },
   "noStrava": [
@@ -842,12 +842,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-04 13:30",
+  "asOf": "2026-12-04 13:53",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-04",
    "since": "2026-12-03 21:41",
-   "asOf": "2026-12-04 13:30",
+   "asOf": "2026-12-04 13:53",
    "count": 6,
    "people": [
     {
@@ -935,10 +935,10 @@
    },
    {
     "date": "2026-12-04",
-    "approved": 67.76,
+    "approved": 69.0,
     "pending": 0.0,
     "people": 25,
-    "runs": 43
+    "runs": 44
    }
   ],
   "items": [
@@ -1327,6 +1327,15 @@
       "km": 8.41
      },
      {
+      "nick": "หนูนา",
+      "name": "Nap* Ket*",
+      "k": [
+       "a66706b4bc94",
+       "c8cef1efc5c5"
+      ],
+      "km": 8.15
+     },
+     {
       "nick": "กิ๊ฟ",
       "name": "Kan* Sri*",
       "k": [
@@ -1375,15 +1384,6 @@
        "df2ebd13537e"
       ],
       "km": 6.97
-     },
-     {
-      "nick": "หนูนา",
-      "name": "Nap* Ket*",
-      "k": [
-       "a66706b4bc94",
-       "c8cef1efc5c5"
-      ],
-      "km": 6.91
      },
      {
       "nick": "",
@@ -2041,7 +2041,7 @@
     "done": 34,
     "hasData": true,
     "today": 7,
-    "times": 45,
+    "times": 46,
     "winners": [
      {
       "nick": "นุ๊ก",
@@ -2421,9 +2421,9 @@
        "a66706b4bc94",
        "c8cef1efc5c5"
       ],
-      "km": 0.57,
+      "km": 1.24,
       "at": "2026-12-04 12:05",
-      "times": 1
+      "times": 2
      },
      {
       "nick": "ปัน",
@@ -3942,7 +3942,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-04 13:30"
+    "runsAt": "2026-12-04 13:53"
    },
    {
     "id": "mission",
@@ -3959,7 +3959,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1039.72,
+    "total": 1040.96,
     "pending": 0.0,
     "steps": [
      {
