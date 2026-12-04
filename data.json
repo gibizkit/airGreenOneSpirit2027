@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-04 23:21",
+ "generated": "2026-12-05 06:28",
  "virtualRun": {
-  "updated": "4 ธ.ค. 2026 23:19 น.",
+  "updated": "5 ธ.ค. 2026 06:27 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -9,22 +9,22 @@
     "label": "Air (เขียว)",
     "members": 169,
     "strava": 169,
-    "submitted": 112,
+    "submitted": 113,
     "pending": 0.0,
-    "approved": 1099.47,
-    "finished": 97,
-    "total": 1099.47
+    "approved": 1129.38,
+    "finished": 99,
+    "total": 1129.38
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 155,
     "strava": 145,
-    "submitted": 100,
+    "submitted": 99,
     "pending": 0.0,
-    "approved": 1264.93,
+    "approved": 1222.51,
     "finished": 88,
-    "total": 1264.93
+    "total": 1222.51
    },
    {
     "key": "earth",
@@ -33,20 +33,20 @@
     "strava": 183,
     "submitted": 132,
     "pending": 0.0,
-    "approved": 1472.84,
-    "finished": 123,
-    "total": 1472.84
+    "approved": 1443.65,
+    "finished": 122,
+    "total": 1443.65
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 166,
     "strava": 153,
-    "submitted": 109,
+    "submitted": 107,
     "pending": 0.0,
-    "approved": 1257.37,
-    "finished": 100,
-    "total": 1257.37
+    "approved": 1231.57,
+    "finished": 97,
+    "total": 1231.57
    }
   ],
   "daily": {
@@ -73,6 +73,12 @@
     "aqua": 1264.93,
     "earth": 1472.84,
     "fire": 1257.37
+   },
+   "2026-12-05": {
+    "air": 1129.38,
+    "aqua": 1222.51,
+    "earth": 1443.65,
+    "fire": 1231.57
    }
   },
   "noStrava": [],
@@ -80,8 +86,8 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 72.69,
-    "approved": 72.69,
+    "km": 94.26,
+    "approved": 94.26,
     "pending": 0.0
    },
    {
@@ -837,107 +843,23 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-04 23:19",
+  "asOf": "2026-12-05 06:27",
   "trackingSince": "2026-12-01 09:55",
   "today": {
-   "date": "2026-12-04",
-   "since": "2026-12-03 21:41",
-   "asOf": "2026-12-04 23:19",
-   "count": 10,
+   "date": "2026-12-05",
+   "since": "2026-12-04 23:19",
+   "asOf": "2026-12-05 06:27",
+   "count": 1,
    "people": [
     {
-     "nick": "อิงฟ้า",
-     "name": "Tha* Sut*",
+     "nick": "จ๋า",
+     "name": "Phu* Thi*",
      "k": [
-      "8730b75364af",
-      "b1d98a0ee38a"
+      "5ad9f42e60d6",
+      "8ac819541558",
+      "d6fc675c8a60"
      ],
-     "km": 10.13
-    },
-    {
-     "nick": "",
-     "name": "Sir* Won*",
-     "k": [
-      "9e5b3570c0f2",
-      "daac724c25e2",
-      "fa869d0c4816",
-      "fd405abd8b62"
-     ],
-     "km": 10.07
-    },
-    {
-     "nick": "ทู",
-     "name": "Wai* Jan*",
-     "k": [
-      "0fb5a4ea3657",
-      "886c0f44cf35"
-     ],
-     "km": 5.25
-    },
-    {
-     "nick": "",
-     "name": "Tha* Soo*",
-     "k": [
-      "01f5e7fca2ca",
-      "bf1d64a5a034"
-     ],
-     "km": 3.86
-    },
-    {
-     "nick": "เดียร์",
-     "name": "Kit* Sri*",
-     "k": [
-      "2be92f942a16",
-      "8e74c52d88f8"
-     ],
-     "km": 1.46
-    },
-    {
-     "nick": "เซฟ",
-     "name": "Mat* Nak*",
-     "k": [
-      "4a4f62bc669f",
-      "68d466f0664e",
-      "710b3d09eb5e",
-      "d5f1b0234934"
-     ],
-     "km": 1.24
-    },
-    {
-     "nick": "",
-     "name": "Ids* San*",
-     "k": [
-      "5de72d66d125",
-      "778415f2d8b9"
-     ],
-     "km": 1.22
-    },
-    {
-     "nick": "ป่าน",
-     "name": "Par* Kam*",
-     "k": [
-      "496364c9e13c",
-      "d251edb31d04"
-     ],
-     "km": 0.87
-    },
-    {
-     "nick": "ซิน",
-     "name": "Sas* Lia*",
-     "k": [
-      "14e8b5519d57",
-      "e85324b638b0"
-     ],
-     "km": 0.54
-    },
-    {
-     "nick": "",
-     "name": "Suc* Nam*",
-     "k": [
-      "59bd7fd29b90",
-      "99cbfe48ec8d"
-     ],
-     "km": 0.12
+     "km": 6.79
     }
    ]
   },
@@ -965,10 +887,17 @@
    },
    {
     "date": "2026-12-04",
-    "approved": 222.45,
+    "approved": 245.57,
     "pending": 0.0,
     "people": 60,
-    "runs": 104
+    "runs": 108
+   },
+   {
+    "date": "2026-12-05",
+    "approved": 6.79,
+    "pending": 0.0,
+    "people": 1,
+    "runs": 2
    }
   ],
   "items": [
@@ -987,7 +916,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "done": 112,
+    "done": 113,
     "of": 169,
     "goal": 120,
     "winners": [
@@ -1000,7 +929,7 @@
        "d14c70c4d69d",
        "d4c073e738c8"
       ],
-      "km": 72.69
+      "km": 94.26
      },
      {
       "nick": "กิ่ง",
@@ -1135,15 +1064,6 @@
       "km": 21.26
      },
      {
-      "nick": "น้อย",
-      "name": "Jee* Jan*",
-      "k": [
-       "95ac8523cd4f",
-       "f0f1768c49f6"
-      ],
-      "km": 20.7
-     },
-     {
       "nick": "โอ๊ต",
       "name": "Pon* Sat*",
       "k": [
@@ -1152,7 +1072,16 @@
        "3cca84901fed",
        "7c91118520a9"
       ],
-      "km": 19.53
+      "km": 20.95
+     },
+     {
+      "nick": "น้อย",
+      "name": "Jee* Jan*",
+      "k": [
+       "95ac8523cd4f",
+       "f0f1768c49f6"
+      ],
+      "km": 20.7
      },
      {
       "nick": "ว่าน",
@@ -1506,6 +1435,16 @@
        "df2ebd13537e"
       ],
       "km": 6.97
+     },
+     {
+      "nick": "จ๋า",
+      "name": "Phu* Thi*",
+      "k": [
+       "5ad9f42e60d6",
+       "8ac819541558",
+       "d6fc675c8a60"
+      ],
+      "km": 6.79
      },
      {
       "nick": "นุ๊ก",
@@ -1899,6 +1838,15 @@
       "km": 1.22
      },
      {
+      "nick": "ฟ้า",
+      "name": "Jun* Kum*",
+      "k": [
+       "8798a0c88d6c",
+       "e7f72ddca9a6"
+      ],
+      "km": 1.14
+     },
+     {
       "nick": "พาย",
       "name": "Par* Kae*",
       "k": [
@@ -1926,15 +1874,6 @@
        "71c842eaf1cc"
       ],
       "km": 1.09
-     },
-     {
-      "nick": "ฟ้า",
-      "name": "Jun* Kum*",
-      "k": [
-       "8798a0c88d6c",
-       "e7f72ddca9a6"
-      ],
-      "km": 1.01
      },
      {
       "nick": "โก้",
@@ -2104,7 +2043,7 @@
     "goal": null,
     "done": 33,
     "hasData": true,
-    "today": 7,
+    "today": 0,
     "times": 44,
     "winners": [
      {
@@ -2504,7 +2443,7 @@
     "km": 2,
     "of": 169,
     "goal": 100,
-    "done": 79,
+    "done": 80,
     "moving": 34,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
@@ -2523,17 +2462,30 @@
      "rule": "เดิน/วิ่งครั้งเดียว ≥ 5 km ในเสาร์–อาทิตย์นั้น"
     },
     "when": "5 ธ.ค. – 10 ม.ค.",
-    "status": "soon",
+    "status": "live",
     "weekends": [
      {
       "n": 1,
       "id": "weekend-1",
       "label": "5–6 ธ.ค.",
       "start": "2026-12-05",
-      "status": "soon",
-      "km": 0.0,
+      "status": "live",
+      "km": 29.91,
       "star": false,
-      "winners": []
+      "winners": [
+       {
+        "nick": "จ๋า",
+        "name": "Phu* Thi*",
+        "k": [
+         "5ad9f42e60d6",
+         "8ac819541558",
+         "d6fc675c8a60"
+        ],
+        "km": 5.74,
+        "at": "2026-12-05 03:06"
+       }
+      ],
+      "partial": false
      },
      {
       "n": 2,
@@ -2588,7 +2540,53 @@
     ],
     "runKm": 5,
     "hasRuns": true,
-    "board": null
+    "board": {
+     "label": "5–6 ธ.ค.",
+     "status": "live",
+     "people": [
+      {
+       "nick": "แบงค์",
+       "name": "The* Naw*",
+       "k": [
+        "3a5a9abc07ff",
+        "c1325e09cda3",
+        "d14c70c4d69d",
+        "d4c073e738c8"
+       ],
+       "km": 21.57
+      },
+      {
+       "nick": "จ๋า",
+       "name": "Phu* Thi*",
+       "k": [
+        "5ad9f42e60d6",
+        "8ac819541558",
+        "d6fc675c8a60"
+       ],
+       "km": 6.79
+      },
+      {
+       "nick": "โอ๊ต",
+       "name": "Pon* Sat*",
+       "k": [
+        "12f40af1463c",
+        "29ed62ef9b24",
+        "3cca84901fed",
+        "7c91118520a9"
+       ],
+       "km": 1.42
+      },
+      {
+       "nick": "ฟ้า",
+       "name": "Jun* Kum*",
+       "k": [
+        "8798a0c88d6c",
+        "e7f72ddca9a6"
+       ],
+       "km": 0.13
+      }
+     ]
+    }
    },
    {
     "id": "first-distance",
@@ -2607,7 +2605,7 @@
       "label": "2K",
       "icon": "🌬️",
       "title": "My First 2K",
-      "done": 79,
+      "done": 80,
       "winners": [
        {
         "nick": "กิ๊บ",
@@ -3460,6 +3458,17 @@
         ],
         "km": 5.25,
         "at": "2026-12-04 20:36"
+       },
+       {
+        "nick": "จ๋า",
+        "name": "Phu* Thi*",
+        "k": [
+         "5ad9f42e60d6",
+         "8ac819541558",
+         "d6fc675c8a60"
+        ],
+        "km": 5.74,
+        "at": "2026-12-05 03:06"
        }
       ]
      },
@@ -3469,7 +3478,7 @@
       "label": "5K",
       "icon": "👟",
       "title": "My First 5K",
-      "done": 43,
+      "done": 44,
       "winners": [
        {
         "nick": "กิ๊บ",
@@ -3930,6 +3939,17 @@
         ],
         "km": 5.25,
         "at": "2026-12-04 20:36"
+       },
+       {
+        "nick": "จ๋า",
+        "name": "Phu* Thi*",
+        "k": [
+         "5ad9f42e60d6",
+         "8ac819541558",
+         "d6fc675c8a60"
+        ],
+        "km": 5.74,
+        "at": "2026-12-05 03:06"
        }
       ]
      },
@@ -4103,7 +4123,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-04 23:19"
+    "runsAt": "2026-12-05 06:27"
    },
    {
     "id": "mission",
@@ -4120,7 +4140,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1099.47,
+    "total": 1129.38,
     "pending": 0.0,
     "steps": [
      {
@@ -4168,6 +4188,74 @@
    }
   ],
   "feed": [
+   {
+    "at": "2026-12-05 06:27",
+    "icon": "💚",
+    "kind": "first-step",
+    "people": [
+     {
+      "nick": "จ๋า",
+      "name": "Phu* Thi*",
+      "k": [
+       "5ad9f42e60d6",
+       "8ac819541558",
+       "d6fc675c8a60"
+      ]
+     }
+    ],
+    "text": "ก้าวแรกสำเร็จ ยินดีต้อนรับสู่สนาม!"
+   },
+   {
+    "at": "2026-12-05 06:27",
+    "icon": "🌪️",
+    "kind": "weekend-1",
+    "people": [
+     {
+      "nick": "จ๋า",
+      "name": "Phu* Thi*",
+      "k": [
+       "5ad9f42e60d6",
+       "8ac819541558",
+       "d6fc675c8a60"
+      ]
+     }
+    ],
+    "text": "เดิน/วิ่งครบ 5 km ในสุดสัปดาห์ 5–6 ธ.ค. รับ Badge Cyclone Weekend #1!"
+   },
+   {
+    "at": "2026-12-05 06:27",
+    "icon": "🌬️",
+    "kind": "first-2k",
+    "people": [
+     {
+      "nick": "จ๋า",
+      "name": "Phu* Thi*",
+      "k": [
+       "5ad9f42e60d6",
+       "8ac819541558",
+       "d6fc675c8a60"
+      ]
+     }
+    ],
+    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
+   },
+   {
+    "at": "2026-12-05 06:27",
+    "icon": "👟",
+    "kind": "first-5k",
+    "people": [
+     {
+      "nick": "จ๋า",
+      "name": "Phu* Thi*",
+      "k": [
+       "5ad9f42e60d6",
+       "8ac819541558",
+       "d6fc675c8a60"
+      ]
+     }
+    ],
+    "text": "วิ่งรวดเดียวครบ 5K เป็นครั้งแรก!"
+   },
    {
     "at": "2026-12-04 23:09",
     "icon": "💚",
