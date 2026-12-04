@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-04 10:27",
+ "generated": "2026-12-04 12:06",
  "virtualRun": {
-  "updated": "4 ธ.ค. 2026 10:25 น.",
+  "updated": "4 ธ.ค. 2026 12:04 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 162,
-    "strava": 161,
+    "members": 164,
+    "strava": 163,
     "submitted": 107,
     "pending": 0.0,
     "approved": 1035.87,
@@ -33,20 +33,20 @@
     "strava": 182,
     "submitted": 126,
     "pending": 0.0,
-    "approved": 1208.95,
+    "approved": 1209.0,
     "finished": 116,
-    "total": 1208.95
+    "total": 1209.0
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
-    "members": 158,
-    "strava": 144,
+    "members": 159,
+    "strava": 145,
     "submitted": 101,
     "pending": 0.0,
-    "approved": 1011.67,
+    "approved": 1010.39,
     "finished": 93,
-    "total": 1011.67
+    "total": 1010.39
    }
   ],
   "daily": {
@@ -71,8 +71,8 @@
    "2026-12-04": {
     "air": 1035.87,
     "aqua": 999.75,
-    "earth": 1208.95,
-    "fire": 1011.67
+    "earth": 1209.0,
+    "fire": 1010.39
    }
   },
   "noStrava": [
@@ -842,12 +842,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-04 10:25",
+  "asOf": "2026-12-04 12:04",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-04",
    "since": "2026-12-03 21:41",
-   "asOf": "2026-12-04 10:25",
+   "asOf": "2026-12-04 12:04",
    "count": 5,
    "people": [
     {
@@ -949,7 +949,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "done": 107,
-    "of": 162,
+    "of": 164,
     "goal": 120,
     "winners": [
      {
@@ -2019,7 +2019,7 @@
     "km": 0.5,
     "from": "12:00",
     "to": "13:00",
-    "of": 162,
+    "of": 164,
     "goal": null,
     "done": 31,
     "hasData": true,
@@ -2400,7 +2400,7 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
-    "of": 162,
+    "of": 164,
     "goal": 100,
     "done": 73,
     "moving": 34,
@@ -3907,7 +3907,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-04 10:25"
+    "runsAt": "2026-12-04 12:04"
    },
    {
     "id": "mission",
