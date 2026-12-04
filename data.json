@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-04 09:28",
+ "generated": "2026-12-04 10:27",
  "virtualRun": {
-  "updated": "4 ธ.ค. 2026 09:25 น.",
+  "updated": "4 ธ.ค. 2026 10:25 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -20,11 +20,11 @@
     "label": "Aqua (น้ำเงิน)",
     "members": 152,
     "strava": 142,
-    "submitted": 89,
+    "submitted": 90,
     "pending": 0.0,
-    "approved": 945.2,
-    "finished": 79,
-    "total": 945.2
+    "approved": 999.75,
+    "finished": 80,
+    "total": 999.75
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 182,
     "submitted": 126,
     "pending": 0.0,
-    "approved": 1188.46,
+    "approved": 1208.95,
     "finished": 116,
-    "total": 1188.46
+    "total": 1208.95
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 144,
     "submitted": 101,
     "pending": 0.0,
-    "approved": 1005.82,
+    "approved": 1011.67,
     "finished": 93,
-    "total": 1005.82
+    "total": 1011.67
    }
   ],
   "daily": {
@@ -70,9 +70,9 @@
    },
    "2026-12-04": {
     "air": 1035.87,
-    "aqua": 945.2,
-    "earth": 1188.46,
-    "fire": 1005.82
+    "aqua": 999.75,
+    "earth": 1208.95,
+    "fire": 1011.67
    }
   },
   "noStrava": [
@@ -842,12 +842,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-04 09:25",
+  "asOf": "2026-12-04 10:25",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-04",
    "since": "2026-12-03 21:41",
-   "asOf": "2026-12-04 09:25",
+   "asOf": "2026-12-04 10:25",
    "count": 5,
    "people": [
     {
@@ -3907,7 +3907,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-04 09:25"
+    "runsAt": "2026-12-04 10:25"
    },
    {
     "id": "mission",
