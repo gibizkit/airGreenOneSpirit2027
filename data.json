@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-05 10:14",
+ "generated": "2026-12-05 11:42",
  "virtualRun": {
-  "updated": "5 ธ.ค. 2026 10:13 น.",
+  "updated": "5 ธ.ค. 2026 11:41 น.",
   "airTotal": 360,
   "teams": [
    {
     "key": "air",
     "label": "Air (เขียว)",
-    "members": 169,
+    "members": 170,
     "strava": 169,
-    "submitted": 115,
+    "submitted": 117,
     "pending": 0.0,
-    "approved": 1200.59,
-    "finished": 102,
-    "total": 1200.59
+    "approved": 1206.3,
+    "finished": 103,
+    "total": 1206.3
    },
    {
     "key": "aqua",
@@ -22,31 +22,31 @@
     "strava": 145,
     "submitted": 100,
     "pending": 0.0,
-    "approved": 1323.7,
+    "approved": 1331.62,
     "finished": 89,
-    "total": 1323.7
+    "total": 1331.62
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 205,
     "strava": 183,
-    "submitted": 132,
+    "submitted": 133,
     "pending": 0.0,
-    "approved": 1602.61,
-    "finished": 123,
-    "total": 1602.61
+    "approved": 1650.47,
+    "finished": 124,
+    "total": 1650.47
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 167,
     "strava": 154,
-    "submitted": 109,
+    "submitted": 111,
     "pending": 0.0,
-    "approved": 1290.09,
-    "finished": 99,
-    "total": 1290.09
+    "approved": 1342.82,
+    "finished": 102,
+    "total": 1342.82
    }
   ],
   "daily": {
@@ -75,13 +75,18 @@
     "fire": 1257.37
    },
    "2026-12-05": {
-    "air": 1200.59,
-    "aqua": 1323.7,
-    "earth": 1602.61,
-    "fire": 1290.09
+    "air": 1206.3,
+    "aqua": 1331.62,
+    "earth": 1650.47,
+    "fire": 1342.82
    }
   },
-  "noStrava": [],
+  "noStrava": [
+   {
+    "nick": "",
+    "name": "Kri* Lee*"
+   }
+  ],
   "top": [
    {
     "nick": "แบงค์",
@@ -843,13 +848,13 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-05 10:13",
+  "asOf": "2026-12-05 11:41",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-05",
    "since": "2026-12-04 23:19",
-   "asOf": "2026-12-05 10:13",
-   "count": 3,
+   "asOf": "2026-12-05 11:41",
+   "count": 5,
    "people": [
     {
      "nick": "จ๋า",
@@ -869,6 +874,24 @@
       "fc0cf908541c"
      ],
      "km": 3.72
+    },
+    {
+     "nick": "ต้น",
+     "name": "Pak* Min*",
+     "k": [
+      "bd57491eebd6",
+      "de9bf18d7f84"
+     ],
+     "km": 1.36
+    },
+    {
+     "nick": "แอน",
+     "name": "Sup* Ins*",
+     "k": [
+      "538f72d65bc7",
+      "9fbec13cca6e"
+     ],
+     "km": 0.2
     },
     {
      "nick": "เต้ย",
@@ -912,10 +935,10 @@
    },
    {
     "date": "2026-12-05",
-    "approved": 78.0,
+    "approved": 83.71,
     "pending": 0.0,
-    "people": 17,
-    "runs": 19
+    "people": 21,
+    "runs": 26
    }
   ],
   "items": [
@@ -934,8 +957,8 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "done": 115,
-    "of": 169,
+    "done": 117,
+    "of": 170,
     "goal": 120,
     "winners": [
      {
@@ -1062,6 +1085,16 @@
       "km": 23.52
      },
      {
+      "nick": "เอก",
+      "name": "Aka* Tan*",
+      "k": [
+       "a39ac00cf3af",
+       "c9b02ac00571",
+       "e808f5a0e064"
+      ],
+      "km": 22.94
+     },
+     {
       "nick": "เบียร์",
       "name": "Kor* Ron*",
       "k": [
@@ -1071,16 +1104,6 @@
        "92d51782f65e"
       ],
       "km": 22.52
-     },
-     {
-      "nick": "เอก",
-      "name": "Aka* Tan*",
-      "k": [
-       "a39ac00cf3af",
-       "c9b02ac00571",
-       "e808f5a0e064"
-      ],
-      "km": 22.31
      },
      {
       "nick": "ป๋อม",
@@ -1112,6 +1135,15 @@
       "km": 20.7
      },
      {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "k": [
+       "1868581737a4",
+       "5ebe2d485cf3"
+      ],
+      "km": 20.01
+     },
+     {
       "nick": "ว่าน",
       "name": "Pee* Sri*",
       "k": [
@@ -1128,15 +1160,6 @@
        "d28d522f72e1"
       ],
       "km": 19.27
-     },
-     {
-      "nick": "กิ๊บ",
-      "name": "Pai* Kur*",
-      "k": [
-       "1868581737a4",
-       "5ebe2d485cf3"
-      ],
-      "km": 18.66
      },
      {
       "nick": "เก่ง",
@@ -1464,6 +1487,17 @@
       "km": 6.97
      },
      {
+      "nick": "เมฆ",
+      "name": "Rat* Som*",
+      "k": [
+       "27001b0d5d80",
+       "402c4eee11ca",
+       "7347b6f94d5d",
+       "960420d2ae0a"
+      ],
+      "km": 6.94
+     },
+     {
       "nick": "จ๋า",
       "name": "Phu* Thi*",
       "k": [
@@ -1588,17 +1622,6 @@
        "b7a29fffd73d"
       ],
       "km": 5.01
-     },
-     {
-      "nick": "เมฆ",
-      "name": "Rat* Som*",
-      "k": [
-       "27001b0d5d80",
-       "402c4eee11ca",
-       "7347b6f94d5d",
-       "960420d2ae0a"
-      ],
-      "km": 4.77
      },
      {
       "nick": "คีม",
@@ -1856,6 +1879,15 @@
       "km": 1.39
      },
      {
+      "nick": "ต้น",
+      "name": "Pak* Min*",
+      "k": [
+       "bd57491eebd6",
+       "de9bf18d7f84"
+      ],
+      "km": 1.36
+     },
+     {
       "nick": "เปียโน",
       "name": "Nis* Phi*",
       "k": [
@@ -2028,6 +2060,15 @@
       "km": 0.54
      },
      {
+      "nick": "แอน",
+      "name": "Sup* Ins*",
+      "k": [
+       "538f72d65bc7",
+       "9fbec13cca6e"
+      ],
+      "km": 0.2
+     },
+     {
       "nick": "",
       "name": "Suc* Nam*",
       "k": [
@@ -2075,7 +2116,7 @@
     "km": 0.5,
     "from": "12:00",
     "to": "13:00",
-    "of": 169,
+    "of": 170,
     "goal": null,
     "done": 33,
     "hasData": true,
@@ -2477,10 +2518,10 @@
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
     "km": 2,
-    "of": 169,
+    "of": 170,
     "goal": 100,
     "done": 82,
-    "moving": 34,
+    "moving": 36,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
    },
@@ -2506,7 +2547,7 @@
       "label": "5–6 ธ.ค.",
       "start": "2026-12-05",
       "status": "live",
-      "km": 101.12,
+      "km": 106.83,
       "star": false,
       "winners": [
        {
@@ -4249,7 +4290,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-05 10:13"
+    "runsAt": "2026-12-05 11:41"
    },
    {
     "id": "mission",
@@ -4266,7 +4307,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1200.59,
+    "total": 1206.3,
     "pending": 0.0,
     "steps": [
      {
@@ -4315,10 +4356,18 @@
   ],
   "feed": [
    {
-    "at": "2026-12-05 10:13",
+    "at": "2026-12-05 11:41",
     "icon": "💚",
     "kind": "first-step",
     "people": [
+     {
+      "nick": "ต้น",
+      "name": "Pak* Min*",
+      "k": [
+       "bd57491eebd6",
+       "de9bf18d7f84"
+      ]
+     },
      {
       "nick": "นุ่ม",
       "name": "Pha* Phu*",
@@ -4333,6 +4382,14 @@
       "k": [
        "5c8baad06a8a",
        "f22b94b2801d"
+      ]
+     },
+     {
+      "nick": "แอน",
+      "name": "Sup* Ins*",
+      "k": [
+       "538f72d65bc7",
+       "9fbec13cca6e"
       ]
      },
      {
