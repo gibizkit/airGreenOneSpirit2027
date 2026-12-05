@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06 05:28",
+ "generated": "2026-12-06 06:51",
  "virtualRun": {
-  "updated": "6 ธ.ค. 2026 05:27 น.",
+  "updated": "6 ธ.ค. 2026 06:50 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -20,33 +20,33 @@
     "label": "Aqua (น้ำเงิน)",
     "members": 157,
     "strava": 149,
-    "submitted": 110,
+    "submitted": 111,
     "pending": 0.0,
-    "approved": 1617.99,
-    "finished": 99,
-    "total": 1617.99
+    "approved": 1624.33,
+    "finished": 100,
+    "total": 1624.33
    },
    {
     "key": "earth",
     "label": "Earth (เหลือง)",
     "members": 205,
     "strava": 183,
-    "submitted": 137,
+    "submitted": 139,
     "pending": 0.0,
-    "approved": 1975.53,
-    "finished": 133,
-    "total": 1975.53
+    "approved": 2010.72,
+    "finished": 134,
+    "total": 2010.72
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 171,
     "strava": 158,
-    "submitted": 123,
+    "submitted": 125,
     "pending": 0.0,
-    "approved": 1626.94,
-    "finished": 113,
-    "total": 1626.94
+    "approved": 1667.74,
+    "finished": 116,
+    "total": 1667.74
    }
   ],
   "daily": {
@@ -82,9 +82,9 @@
    },
    "2026-12-06": {
     "air": 1474.51,
-    "aqua": 1617.99,
-    "earth": 1975.53,
-    "fire": 1626.94
+    "aqua": 1624.33,
+    "earth": 2010.72,
+    "fire": 1667.74
    }
   },
   "noStrava": [],
@@ -849,12 +849,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-06 05:27",
+  "asOf": "2026-12-06 06:50",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-06",
    "since": "2026-12-05 21:38",
-   "asOf": "2026-12-06 05:27",
+   "asOf": "2026-12-06 06:50",
    "count": 1,
    "people": [
     {
@@ -908,8 +908,8 @@
     "date": "2026-12-06",
     "approved": 1.84,
     "pending": 0.0,
-    "people": 1,
-    "runs": 1
+    "people": 2,
+    "runs": 2
    }
   ],
   "items": [
@@ -4798,7 +4798,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-06 05:27"
+    "runsAt": "2026-12-06 06:50"
    },
    {
     "id": "mission",
