@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06 19:24",
+ "generated": "2026-12-06 19:30",
  "virtualRun": {
-  "updated": "6 ธ.ค. 2026 19:22 น.",
+  "updated": "6 ธ.ค. 2026 19:29 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -22,9 +22,9 @@
     "strava": 152,
     "submitted": 115,
     "pending": 0.0,
-    "approved": 2028.63,
+    "approved": 2032.02,
     "finished": 105,
-    "total": 2028.63
+    "total": 2032.02
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 184,
     "submitted": 146,
     "pending": 0.0,
-    "approved": 2380.75,
+    "approved": 2396.13,
     "finished": 141,
-    "total": 2380.75
+    "total": 2396.13
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 159,
     "submitted": 128,
     "pending": 0.0,
-    "approved": 1864.3,
+    "approved": 1885.8,
     "finished": 124,
-    "total": 1864.3
+    "total": 1885.8
    }
   ],
   "daily": {
@@ -82,9 +82,9 @@
    },
    "2026-12-06": {
     "air": 1783.43,
-    "aqua": 2028.63,
-    "earth": 2380.75,
-    "fire": 1864.3
+    "aqua": 2032.02,
+    "earth": 2396.13,
+    "fire": 1885.8
    }
   },
   "noStrava": [],
@@ -849,12 +849,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-06 19:22",
+  "asOf": "2026-12-06 19:29",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-06",
    "since": "2026-12-05 21:38",
-   "asOf": "2026-12-06 19:22",
+   "asOf": "2026-12-06 19:29",
    "count": 6,
    "people": [
     {
@@ -5278,7 +5278,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-06 19:22"
+    "runsAt": "2026-12-06 19:29"
    },
    {
     "id": "mission",
