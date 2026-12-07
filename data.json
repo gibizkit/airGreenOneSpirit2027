@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 09:21",
+ "generated": "2026-12-07 10:46",
  "virtualRun": {
-  "updated": "7 ธ.ค. 2026 09:19 น.",
+  "updated": "7 ธ.ค. 2026 10:45 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,9 +11,9 @@
     "strava": 171,
     "submitted": 136,
     "pending": 0.0,
-    "approved": 1944.39,
+    "approved": 1950.56,
     "finished": 125,
-    "total": 1944.39
+    "total": 1950.56
    },
    {
     "key": "aqua",
@@ -22,9 +22,9 @@
     "strava": 152,
     "submitted": 119,
     "pending": 0.0,
-    "approved": 2134.25,
+    "approved": 2162.46,
     "finished": 111,
-    "total": 2134.25
+    "total": 2162.46
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 184,
     "submitted": 146,
     "pending": 0.0,
-    "approved": 2584.3,
+    "approved": 2609.15,
     "finished": 141,
-    "total": 2584.3
+    "total": 2609.15
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 164,
     "submitted": 134,
     "pending": 0.0,
-    "approved": 2076.95,
+    "approved": 2063.59,
     "finished": 129,
-    "total": 2076.95
+    "total": 2063.59
    }
   ],
   "daily": {
@@ -87,10 +87,10 @@
     "fire": 1941.37
    },
    "2026-12-07": {
-    "air": 1944.39,
-    "aqua": 2134.25,
-    "earth": 2584.3,
-    "fire": 2076.95
+    "air": 1950.56,
+    "aqua": 2162.46,
+    "earth": 2609.15,
+    "fire": 2063.59
    }
   },
   "noStrava": [],
@@ -98,8 +98,8 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 136.22,
-    "approved": 136.22,
+    "km": 141.46,
+    "approved": 141.46,
     "pending": 0.0
    },
    {
@@ -126,8 +126,8 @@
    {
     "nick": "",
     "name": "Pho* Git*",
-    "km": 46.39,
-    "approved": 46.39,
+    "km": 47.32,
+    "approved": 47.32,
     "pending": 0.0
    },
    {
@@ -855,12 +855,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-07 09:19",
+  "asOf": "2026-12-07 10:45",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-07",
    "since": "2026-12-06 21:06",
-   "asOf": "2026-12-07 09:19",
+   "asOf": "2026-12-07 10:45",
    "count": 2,
    "people": [
     {
@@ -931,10 +931,10 @@
    },
    {
     "date": "2026-12-07",
-    "approved": 61.36,
+    "approved": 67.53,
     "pending": 0.0,
-    "people": 14,
-    "runs": 20
+    "people": 16,
+    "runs": 23
    }
   ],
   "items": [
@@ -966,7 +966,7 @@
        "d14c70c4d69d",
        "d4c073e738c8"
       ],
-      "km": 136.22
+      "km": 141.46
      },
      {
       "nick": "โจ",
@@ -1004,7 +1004,7 @@
        "9a825b9f7115",
        "dc6353588b9b"
       ],
-      "km": 46.39
+      "km": 47.32
      },
      {
       "nick": "จุ๊บ",
@@ -2725,7 +2725,7 @@
       "label": "5–6 ธ.ค.",
       "start": "2026-12-05",
       "status": "live",
-      "km": 880.48,
+      "km": 886.65,
       "star": false,
       "winners": [
        {
@@ -3219,7 +3219,7 @@
         "d14c70c4d69d",
         "d4c073e738c8"
        ],
-       "km": 63.53
+       "km": 68.77
       },
       {
        "nick": "โจ",
@@ -3239,7 +3239,7 @@
         "9a825b9f7115",
         "dc6353588b9b"
        ],
-       "km": 38.96
+       "km": 39.89
       },
       {
        "nick": "กิ่ง",
@@ -5421,7 +5421,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-07 09:19"
+    "runsAt": "2026-12-07 10:45"
    },
    {
     "id": "mission",
@@ -5438,7 +5438,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1944.39,
+    "total": 1950.56,
     "pending": 0.0,
     "steps": [
      {
