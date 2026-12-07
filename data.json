@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 03:54",
+ "generated": "2026-12-07 07:08",
  "virtualRun": {
-  "updated": "7 ธ.ค. 2026 03:52 น.",
+  "updated": "7 ธ.ค. 2026 07:07 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,9 +11,9 @@
     "strava": 171,
     "submitted": 135,
     "pending": 0.0,
-    "approved": 1888.35,
+    "approved": 1893.2,
     "finished": 124,
-    "total": 1888.35
+    "total": 1893.2
    },
    {
     "key": "aqua",
@@ -22,9 +22,9 @@
     "strava": 152,
     "submitted": 119,
     "pending": 0.0,
-    "approved": 2180.78,
+    "approved": 2075.66,
     "finished": 110,
-    "total": 2180.78
+    "total": 2075.66
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 184,
     "submitted": 146,
     "pending": 0.0,
-    "approved": 2490.27,
+    "approved": 2523.5,
     "finished": 141,
-    "total": 2490.27
+    "total": 2523.5
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 164,
     "submitted": 133,
     "pending": 0.0,
-    "approved": 2019.11,
+    "approved": 2059.01,
     "finished": 128,
-    "total": 2019.11
+    "total": 2059.01
    }
   ],
   "daily": {
@@ -87,10 +87,10 @@
     "fire": 1941.37
    },
    "2026-12-07": {
-    "air": 1888.35,
-    "aqua": 2180.78,
-    "earth": 2490.27,
-    "fire": 2019.11
+    "air": 1893.2,
+    "aqua": 2075.66,
+    "earth": 2523.5,
+    "fire": 2059.01
    }
   },
   "noStrava": [],
@@ -98,8 +98,8 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 136.38,
-    "approved": 136.38,
+    "km": 136.22,
+    "approved": 136.22,
     "pending": 0.0
    },
    {
@@ -152,17 +152,17 @@
     "pending": 0.0
    },
    {
+    "nick": "กิ๊บ",
+    "name": "Pai* Kur*",
+    "km": 40.61,
+    "approved": 40.61,
+    "pending": 0.0
+   },
+   {
     "nick": "โจ",
     "name": "Wor* Kit*",
     "km": 39.94,
     "approved": 39.94,
-    "pending": 0.0
-   },
-   {
-    "nick": "อิ๋ม",
-    "name": "Pra* Pru*",
-    "km": 39.28,
-    "approved": 39.28,
     "pending": 0.0
    }
   ]
@@ -855,12 +855,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-07 03:52",
+  "asOf": "2026-12-07 07:07",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-07",
    "since": "2026-12-06 21:06",
-   "asOf": "2026-12-07 03:52",
+   "asOf": "2026-12-07 07:07",
    "count": 1,
    "people": [
     {
@@ -913,17 +913,17 @@
    },
    {
     "date": "2026-12-06",
-    "approved": 408.5,
+    "approved": 408.34,
     "pending": 0.0,
     "people": 69,
     "runs": 148
    },
    {
     "date": "2026-12-07",
-    "approved": 5.16,
+    "approved": 10.17,
     "pending": 0.0,
-    "people": 1,
-    "runs": 1
+    "people": 2,
+    "runs": 2
    }
   ],
   "items": [
@@ -955,7 +955,7 @@
        "d14c70c4d69d",
        "d4c073e738c8"
       ],
-      "km": 136.38
+      "km": 136.22
      },
      {
       "nick": "โจ",
@@ -1025,6 +1025,15 @@
       "km": 41.38
      },
      {
+      "nick": "กิ๊บ",
+      "name": "Pai* Kur*",
+      "k": [
+       "1868581737a4",
+       "5ebe2d485cf3"
+      ],
+      "km": 40.61
+     },
+     {
       "nick": "โจ",
       "name": "Wor* Kit*",
       "k": [
@@ -1043,15 +1052,6 @@
        "ca677c00fc31"
       ],
       "km": 39.28
-     },
-     {
-      "nick": "กิ๊บ",
-      "name": "Pai* Kur*",
-      "k": [
-       "1868581737a4",
-       "5ebe2d485cf3"
-      ],
-      "km": 35.6
      },
      {
       "nick": "เบียร์",
@@ -2703,7 +2703,7 @@
       "label": "5–6 ธ.ค.",
       "start": "2026-12-05",
       "status": "live",
-      "km": 824.44,
+      "km": 829.29,
       "star": false,
       "winners": [
        {
@@ -3197,7 +3197,7 @@
         "d14c70c4d69d",
         "d4c073e738c8"
        ],
-       "km": 63.69
+       "km": 63.53
       },
       {
        "nick": "โจ",
@@ -5355,7 +5355,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-07 03:52"
+    "runsAt": "2026-12-07 07:07"
    },
    {
     "id": "mission",
@@ -5372,7 +5372,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1888.35,
+    "total": 1893.2,
     "pending": 0.0,
     "steps": [
      {
