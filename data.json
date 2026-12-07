@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 08:26",
+ "generated": "2026-12-07 09:21",
  "virtualRun": {
-  "updated": "7 ธ.ค. 2026 08:24 น.",
+  "updated": "7 ธ.ค. 2026 09:19 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,9 +11,9 @@
     "strava": 171,
     "submitted": 136,
     "pending": 0.0,
-    "approved": 1939.07,
+    "approved": 1944.39,
     "finished": 125,
-    "total": 1939.07
+    "total": 1944.39
    },
    {
     "key": "aqua",
@@ -22,9 +22,9 @@
     "strava": 152,
     "submitted": 119,
     "pending": 0.0,
-    "approved": 2116.21,
-    "finished": 110,
-    "total": 2116.21
+    "approved": 2134.25,
+    "finished": 111,
+    "total": 2134.25
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 184,
     "submitted": 146,
     "pending": 0.0,
-    "approved": 2555.93,
+    "approved": 2584.3,
     "finished": 141,
-    "total": 2555.93
+    "total": 2584.3
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 164,
     "submitted": 134,
     "pending": 0.0,
-    "approved": 2064.41,
+    "approved": 2076.95,
     "finished": 129,
-    "total": 2064.41
+    "total": 2076.95
    }
   ],
   "daily": {
@@ -87,10 +87,10 @@
     "fire": 1941.37
    },
    "2026-12-07": {
-    "air": 1939.07,
-    "aqua": 2116.21,
-    "earth": 2555.93,
-    "fire": 2064.41
+    "air": 1944.39,
+    "aqua": 2134.25,
+    "earth": 2584.3,
+    "fire": 2076.95
    }
   },
   "noStrava": [],
@@ -855,12 +855,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-07 08:24",
+  "asOf": "2026-12-07 09:19",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-07",
    "since": "2026-12-06 21:06",
-   "asOf": "2026-12-07 08:24",
+   "asOf": "2026-12-07 09:19",
    "count": 2,
    "people": [
     {
@@ -931,10 +931,10 @@
    },
    {
     "date": "2026-12-07",
-    "approved": 56.04,
+    "approved": 61.36,
     "pending": 0.0,
-    "people": 13,
-    "runs": 17
+    "people": 14,
+    "runs": 20
    }
   ],
   "items": [
@@ -1291,6 +1291,17 @@
       "km": 17.19
      },
      {
+      "nick": "อิฐ",
+      "name": "Ark* Sat*",
+      "k": [
+       "6a6383aca4b9",
+       "9a54c402a4ec",
+       "aed688252b57",
+       "eaf4987b4801"
+      ],
+      "km": 16.86
+     },
+     {
       "nick": "",
       "name": "Pon* Kea*",
       "k": [
@@ -1389,17 +1400,6 @@
       "km": 13.66
      },
      {
-      "nick": "อิฐ",
-      "name": "Ark* Sat*",
-      "k": [
-       "6a6383aca4b9",
-       "9a54c402a4ec",
-       "aed688252b57",
-       "eaf4987b4801"
-      ],
-      "km": 13.6
-     },
-     {
       "nick": "ดล",
       "name": "Tha* Tho*",
       "k": [
@@ -1446,6 +1446,17 @@
        "c8cef1efc5c5"
       ],
       "km": 12.2
+     },
+     {
+      "nick": "ปอม",
+      "name": "Sar* Jan*",
+      "k": [
+       "0bcbf90e17bf",
+       "1442e6d40150",
+       "9063ca9b52ff",
+       "f559eedec1c0"
+      ],
+      "km": 12.12
      },
      {
       "nick": "หาร",
@@ -1522,17 +1533,6 @@
        "b1d98a0ee38a"
       ],
       "km": 10.13
-     },
-     {
-      "nick": "ปอม",
-      "name": "Sar* Jan*",
-      "k": [
-       "0bcbf90e17bf",
-       "1442e6d40150",
-       "9063ca9b52ff",
-       "f559eedec1c0"
-      ],
-      "km": 10.06
      },
      {
       "nick": "",
@@ -2725,7 +2725,7 @@
       "label": "5–6 ธ.ค.",
       "start": "2026-12-05",
       "status": "live",
-      "km": 875.16,
+      "km": 880.48,
       "star": false,
       "winners": [
        {
@@ -5421,7 +5421,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-07 08:24"
+    "runsAt": "2026-12-07 09:19"
    },
    {
     "id": "mission",
@@ -5438,7 +5438,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 1939.07,
+    "total": 1944.39,
     "pending": 0.0,
     "steps": [
      {
