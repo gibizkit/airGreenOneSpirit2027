@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 20:14",
+ "generated": "2026-12-07 23:01",
  "virtualRun": {
-  "updated": "7 ธ.ค. 2026 20:13 น.",
+  "updated": "7 ธ.ค. 2026 23:00 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,20 +11,20 @@
     "strava": 171,
     "submitted": 138,
     "pending": 0.0,
-    "approved": 2223.51,
+    "approved": 2257.96,
     "finished": 127,
-    "total": 2223.51
+    "total": 2257.96
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
     "members": 159,
     "strava": 152,
-    "submitted": 123,
+    "submitted": 124,
     "pending": 0.0,
-    "approved": 2498.21,
-    "finished": 118,
-    "total": 2498.21
+    "approved": 2543.2,
+    "finished": 120,
+    "total": 2543.2
    },
    {
     "key": "earth",
@@ -33,20 +33,20 @@
     "strava": 185,
     "submitted": 152,
     "pending": 0.0,
-    "approved": 2852.93,
-    "finished": 144,
-    "total": 2852.93
+    "approved": 2852.32,
+    "finished": 143,
+    "total": 2852.32
    },
    {
     "key": "fire",
     "label": "Fire (แดง)",
     "members": 176,
     "strava": 164,
-    "submitted": 138,
+    "submitted": 137,
     "pending": 0.0,
-    "approved": 2236.22,
-    "finished": 133,
-    "total": 2236.22
+    "approved": 2316.4,
+    "finished": 132,
+    "total": 2316.4
    }
   ],
   "daily": {
@@ -87,10 +87,10 @@
     "fire": 1941.37
    },
    "2026-12-07": {
-    "air": 2223.51,
-    "aqua": 2498.21,
-    "earth": 2852.93,
-    "fire": 2236.22
+    "air": 2257.96,
+    "aqua": 2543.2,
+    "earth": 2852.32,
+    "fire": 2316.4
    }
   },
   "noStrava": [],
@@ -98,8 +98,8 @@
    {
     "nick": "แบงค์",
     "name": "The* Naw*",
-    "km": 159.72,
-    "approved": 159.72,
+    "km": 170.88,
+    "approved": 170.88,
     "pending": 0.0
    },
    {
@@ -119,8 +119,8 @@
    {
     "nick": "กิ่ง",
     "name": "Tha* Mat*",
-    "km": 93.1,
-    "approved": 93.1,
+    "km": 105.16,
+    "approved": 105.16,
     "pending": 0.0
    },
    {
@@ -145,6 +145,13 @@
     "pending": 0.0
    },
    {
+    "nick": "อิ๋ม",
+    "name": "Pra* Pru*",
+    "km": 44.34,
+    "approved": 44.34,
+    "pending": 0.0
+   },
+   {
     "nick": "กิ๊บ",
     "name": "Pai* Kur*",
     "km": 43.98,
@@ -156,13 +163,6 @@
     "name": "Wak* Yee*",
     "km": 43.02,
     "approved": 43.02,
-    "pending": 0.0
-   },
-   {
-    "nick": "นัท",
-    "name": "Piy* Sim*",
-    "km": 42.01,
-    "approved": 42.01,
     "pending": 0.0
    }
   ]
@@ -855,12 +855,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-07 20:13",
+  "asOf": "2026-12-07 23:00",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-07",
    "since": "2026-12-06 21:06",
-   "asOf": "2026-12-07 20:13",
+   "asOf": "2026-12-07 23:00",
    "count": 4,
    "people": [
     {
@@ -951,10 +951,10 @@
    },
    {
     "date": "2026-12-07",
-    "approved": 339.17,
+    "approved": 373.62,
     "pending": 0.0,
-    "people": 64,
-    "runs": 114
+    "people": 66,
+    "runs": 120
    }
   ],
   "items": [
@@ -986,7 +986,7 @@
        "d14c70c4d69d",
        "d4c073e738c8"
       ],
-      "km": 159.72
+      "km": 170.88
      },
      {
       "nick": "โจ",
@@ -1015,7 +1015,7 @@
        "61c89af1c2f4",
        "ffde386f0b94"
       ],
-      "km": 93.1
+      "km": 105.16
      },
      {
       "nick": "บัว",
@@ -1049,6 +1049,15 @@
       "km": 47.29
      },
      {
+      "nick": "อิ๋ม",
+      "name": "Pra* Pru*",
+      "k": [
+       "bf9c2d29be4c",
+       "ca677c00fc31"
+      ],
+      "km": 44.34
+     },
+     {
       "nick": "กิ๊บ",
       "name": "Pai* Kur*",
       "k": [
@@ -1076,13 +1085,15 @@
       "km": 42.01
      },
      {
-      "nick": "อิ๋ม",
-      "name": "Pra* Pru*",
+      "nick": "โอ๊ต",
+      "name": "Pon* Sat*",
       "k": [
-       "bf9c2d29be4c",
-       "ca677c00fc31"
+       "12f40af1463c",
+       "29ed62ef9b24",
+       "3cca84901fed",
+       "7c91118520a9"
       ],
-      "km": 39.28
+      "km": 37.17
      },
      {
       "nick": "เอก",
@@ -1131,17 +1142,6 @@
        "f9519e2b69c4"
       ],
       "km": 32.64
-     },
-     {
-      "nick": "โอ๊ต",
-      "name": "Pon* Sat*",
-      "k": [
-       "12f40af1463c",
-       "29ed62ef9b24",
-       "3cca84901fed",
-       "7c91118520a9"
-      ],
-      "km": 31.0
      },
      {
       "nick": "ป๋อม",
@@ -5554,7 +5554,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-07 20:13"
+    "runsAt": "2026-12-07 23:00"
    },
    {
     "id": "mission",
@@ -5571,7 +5571,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 2223.51,
+    "total": 2257.96,
     "pending": 0.0,
     "steps": [
      {
