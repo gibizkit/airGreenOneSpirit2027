@@ -220,6 +220,37 @@ def green_challenges(src):
     return ch.build(config, people, snaps, now_bkk(), src["runs"], seen)
 
 
+ROLE_SKIP = {"line check", "remark", "เข้ากรุ๊ป line", "gender", "total", "ขาด", "to team", "email", "ส่วนสูง"}
+
+
+def sheet_people(ws):
+    """อ่านรายชื่อจากชีตกีฬา: หาแถวหัวตารางที่มี "ชื่อ-สกุล" แล้วจับคอลัมน์ตามชื่อหัว (ทนต่อการแทรกคอลัมน์/แถว)
+    คืน [{name, nick, g, mail, role?}] · ข้ามแถวว่าง, แถวหัวซ้ำ, แถวคั่นอย่าง "ชุดที่ 2" """
+    rows = list(ws.iter_rows(values_only=True))
+    hi = next((i for i, r in enumerate(rows) if any(str(v or "").strip() == "ชื่อ-สกุล" for v in r)), None)
+    if hi is None:
+        return []
+    head = [str(v or "").strip() for v in rows[hi]]
+    low = [h.lower() for h in head]
+    ci = lambda *ns: next((low.index(n) for n in ns if n in low), None)
+    i_name, i_nick, i_mail, i_g = ci("ชื่อ-สกุล"), ci("ชื่อเล่น"), ci("email"), ci("เพศ")
+    roles = [i for i, h in enumerate(low) if h and i not in (i_name, i_nick, i_mail, i_g)
+             and i > i_name and h not in ROLE_SKIP]
+    cell = lambda r, i: str(r[i]).strip() if i is not None and i < len(r) and r[i] not in (None, 0) else ""
+    out = []
+    for r in rows[hi + 1:]:
+        name = cell(r, i_name)
+        if not name or name == "ชื่อ-สกุล" or name.startswith("ชุดที่") or name.isdigit():
+            continue
+        g = cell(r, i_g).upper()
+        p = {"name": name, "nick": cell(r, i_nick), "g": g if g in ("M", "F") else "", "mail": cell(r, i_mail).lower()}
+        rl = [head[i] for i in roles if i < len(r) and r[i] is True]
+        if rl:
+            p["role"] = rl[0]
+        out.append(p)
+    return out
+
+
 def people_lookup(wb):
     """email -> (ชื่อเล่น, เพศ, ชื่ออังกฤษ) จากชีตกีฬาอื่น + ชีต ThaiFit ใช้เติมข้อมูลให้ Parade"""
     look = {}
@@ -234,12 +265,12 @@ def people_lookup(wb):
     for key, (sheet, hdr) in SPORTS.items():
         if hdr is None or sheet not in wb.sheetnames:
             continue
-        for r in list(wb[sheet].iter_rows(values_only=True))[hdr:]:
-            if r and len(r) > 3 and r[2] and "@" in str(r[2]):
-                e = look.setdefault(str(r[2]).strip().lower(), ["", "", ""])
-                e[0] = e[0] or str(r[1] or "").strip()
-                e[1] = e[1] or str(r[3] or "").strip().upper()
-                e[2] = e[2] or str(r[0] or "").strip()
+        for p in sheet_people(wb[sheet]):
+            if "@" in p["mail"]:
+                e = look.setdefault(p["mail"], ["", "", ""])
+                e[0] = e[0] or p["nick"]
+                e[1] = e[1] or p["g"]
+                e[2] = e[2] or p["name"]
     return look
 
 
@@ -277,19 +308,7 @@ def athletes():
         if hdr is None:
             out[key] = parade(wb, sheet, look)
             continue
-        rows = list(wb[sheet].iter_rows(values_only=True))
-        head = rows[hdr - 1]
-        people = []
-        for r in rows[hdr:]:
-            if not r or not r[0] or not str(r[0]).strip():
-                continue
-            p = {"name": str(r[0]).strip(), "nick": (str(r[1]).strip() if r[1] else ""),
-                 "g": (str(r[3]).strip().upper() if len(r) > 3 and r[3] else "")}
-            roles = [str(head[i]).strip() for i in range(4, min(len(head), len(r)))
-                     if head[i] and r[i] is True]
-            if roles:
-                p["role"] = roles[0]
-            people.append(p)
+        people = [{k: v for k, v in p.items() if k != "mail"} for p in sheet_people(wb[sheet])]
         out[key] = people
     return out
 
