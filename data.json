@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-09 11:32",
+ "generated": "2026-12-09 14:03",
  "virtualRun": {
-  "updated": "9 ธ.ค. 2026 11:31 น.",
+  "updated": "9 ธ.ค. 2026 14:00 น.",
   "airTotal": 360,
   "teams": [
    {
@@ -11,20 +11,20 @@
     "strava": 176,
     "submitted": 138,
     "pending": 0.0,
-    "approved": 2422.26,
+    "approved": 2428.31,
     "finished": 129,
-    "total": 2422.26
+    "total": 2428.31
    },
    {
     "key": "aqua",
     "label": "Aqua (น้ำเงิน)",
-    "members": 196,
-    "strava": 184,
-    "submitted": 144,
+    "members": 197,
+    "strava": 185,
+    "submitted": 145,
     "pending": 0.0,
-    "approved": 2686.83,
+    "approved": 2709.96,
     "finished": 130,
-    "total": 2686.83
+    "total": 2709.96
    },
    {
     "key": "earth",
@@ -33,9 +33,9 @@
     "strava": 191,
     "submitted": 154,
     "pending": 0.0,
-    "approved": 3021.8,
+    "approved": 3060.71,
     "finished": 142,
-    "total": 3021.8
+    "total": 3060.71
    },
    {
     "key": "fire",
@@ -44,9 +44,9 @@
     "strava": 168,
     "submitted": 143,
     "pending": 0.0,
-    "approved": 2558.59,
+    "approved": 2576.79,
     "finished": 134,
-    "total": 2558.59
+    "total": 2576.79
    }
   ],
   "daily": {
@@ -99,10 +99,10 @@
     "fire": 2467.26
    },
    "2026-12-09": {
-    "air": 2422.26,
-    "aqua": 2686.83,
-    "earth": 3021.8,
-    "fire": 2558.59
+    "air": 2428.31,
+    "aqua": 2709.96,
+    "earth": 3060.71,
+    "fire": 2576.79
    }
   },
   "noStrava": [],
@@ -867,12 +867,12 @@
   ]
  },
  "challenges": {
-  "asOf": "2026-12-09 11:31",
+  "asOf": "2026-12-09 14:00",
   "trackingSince": "2026-12-01 09:55",
   "today": {
    "date": "2026-12-09",
    "since": "2026-12-08 20:17",
-   "asOf": "2026-12-09 11:31",
+   "asOf": "2026-12-09 14:00",
    "count": 1,
    "people": [
     {
@@ -945,10 +945,10 @@
    },
    {
     "date": "2026-12-09",
-    "approved": 17.45,
+    "approved": 23.5,
     "pending": 0.0,
-    "people": 6,
-    "runs": 7
+    "people": 10,
+    "runs": 12
    }
   ],
   "items": [
@@ -1079,6 +1079,15 @@
       "km": 37.17
      },
      {
+      "nick": "ตุล",
+      "name": "Nic* Kar*",
+      "k": [
+       "56a6d9316d00",
+       "f9519e2b69c4"
+      ],
+      "km": 37.09
+     },
+     {
       "nick": "เอก",
       "name": "Aka* Tan*",
       "k": [
@@ -1096,15 +1105,6 @@
        "d6a97e06cc89"
       ],
       "km": 35.99
-     },
-     {
-      "nick": "ตุล",
-      "name": "Nic* Kar*",
-      "k": [
-       "56a6d9316d00",
-       "f9519e2b69c4"
-      ],
-      "km": 35.91
      },
      {
       "nick": "เก่ง",
@@ -1127,15 +1127,6 @@
       "km": 34.77
      },
      {
-      "nick": "ชาคริต",
-      "name": "Cha* Noi*",
-      "k": [
-       "aedf6555f8f6",
-       "e5851cba10d5"
-      ],
-      "km": 33.66
-     },
-     {
       "nick": "อาร์ต",
       "name": "Tre* Won*",
       "k": [
@@ -1144,7 +1135,16 @@
        "c354babf7c03",
        "cbbc75f454e3"
       ],
-      "km": 33.1
+      "km": 34.49
+     },
+     {
+      "nick": "ชาคริต",
+      "name": "Cha* Noi*",
+      "k": [
+       "aedf6555f8f6",
+       "e5851cba10d5"
+      ],
+      "km": 33.66
      },
      {
       "nick": "แม็ค",
@@ -1905,6 +1905,15 @@
       "km": 5.6
      },
      {
+      "nick": "ตาล",
+      "name": "Par* Von*",
+      "k": [
+       "07b265db61cf",
+       "25c6a289b465"
+      ],
+      "km": 5.33
+     },
+     {
       "nick": "มาเรีย",
       "name": "Mar* Man*",
       "k": [
@@ -2142,15 +2151,6 @@
       "km": 2.03
      },
      {
-      "nick": "ตาล",
-      "name": "Par* Von*",
-      "k": [
-       "07b265db61cf",
-       "25c6a289b465"
-      ],
-      "km": 1.85
-     },
-     {
       "nick": "ต้น",
       "name": "Pak* Min*",
       "k": [
@@ -2327,10 +2327,10 @@
     "to": "13:00",
     "of": 176,
     "goal": null,
-    "done": 38,
+    "done": 39,
     "hasData": true,
-    "today": 0,
-    "times": 53,
+    "today": 3,
+    "times": 56,
     "winners": [
      {
       "nick": "นุ๊ก",
@@ -2442,7 +2442,7 @@
       ],
       "km": 2.3,
       "at": "2026-12-01 12:20",
-      "times": 2
+      "times": 3
      },
      {
       "nick": "",
@@ -2550,9 +2550,9 @@
        "c354babf7c03",
        "cbbc75f454e3"
       ],
-      "km": 0.6,
+      "km": 1.39,
       "at": "2026-12-02 12:20",
-      "times": 1
+      "times": 2
      },
      {
       "nick": "นิก",
@@ -2771,6 +2771,17 @@
       "km": 0.5,
       "at": "2026-12-08 12:31",
       "times": 1
+     },
+     {
+      "nick": "ตาล",
+      "name": "Par* Von*",
+      "k": [
+       "07b265db61cf",
+       "25c6a289b465"
+      ],
+      "km": 3.48,
+      "at": "2026-12-09 12:20",
+      "times": 1
      }
     ]
    },
@@ -2787,7 +2798,7 @@
     "km": 2,
     "of": 176,
     "goal": 100,
-    "done": 109,
+    "done": 110,
     "moving": 29,
     "hasRuns": true,
     "badgeTitle": "My First 2K"
@@ -3356,7 +3367,7 @@
       "label": "2K",
       "icon": "🌬️",
       "title": "My First 2K",
-      "done": 109,
+      "done": 110,
       "winners": [
        {
         "nick": "กิ๊บ",
@@ -4522,6 +4533,16 @@
         ],
         "km": 6.2,
         "at": "2026-12-08 18:47"
+       },
+       {
+        "nick": "ตาล",
+        "name": "Par* Von*",
+        "k": [
+         "07b265db61cf",
+         "25c6a289b465"
+        ],
+        "km": 3.48,
+        "at": "2026-12-09 12:20"
        }
       ]
      },
@@ -5496,7 +5517,7 @@
      }
     ],
     "hasData": true,
-    "runsAt": "2026-12-09 11:31"
+    "runsAt": "2026-12-09 14:00"
    },
    {
     "id": "mission",
@@ -5513,7 +5534,7 @@
     },
     "when": "1 ธ.ค. – 12 ม.ค.",
     "status": "live",
-    "total": 2422.26,
+    "total": 2428.31,
     "pending": 0.0,
     "steps": [
      {
@@ -5561,6 +5582,38 @@
    }
   ],
   "feed": [
+   {
+    "at": "2026-12-09 14:00",
+    "icon": "🍚",
+    "kind": "lunch-walker",
+    "people": [
+     {
+      "nick": "ตาล",
+      "name": "Par* Von*",
+      "k": [
+       "07b265db61cf",
+       "25c6a289b465"
+      ]
+     }
+    ],
+    "text": "เดินไปกินข้าวกลางวัน รับ Badge Lunch Walker! 🍚👟"
+   },
+   {
+    "at": "2026-12-09 14:00",
+    "icon": "🌬️",
+    "kind": "first-2k",
+    "people": [
+     {
+      "nick": "ตาล",
+      "name": "Par* Von*",
+      "k": [
+       "07b265db61cf",
+       "25c6a289b465"
+      ]
+     }
+    ],
+    "text": "วิ่งรวดเดียวครบ 2K เป็นครั้งแรก!"
+   },
    {
     "at": "2026-12-09 00:02",
     "icon": "💚",
