@@ -3,6 +3,8 @@ const JOIN_URL = 'https://linktr.ee/GreenCyclone26';
 const EVENT_START = new Date('2027-01-16T12:00:00+07:00');
 const VR_START = new Date('2026-12-01T00:00:00+07:00');
 const VR_END = new Date('2027-01-12T23:59:59+07:00');
+// ซ่อนหน้า VIRTUAL RUN ทั้งหมด (เหลือแค่ ONE SPIRIT GAMES DAY) · เปิดคืน = false
+const HIDE_VR = true;
 
 // นัดวิ่ง Upcoming · ซ่อนเองอัตโนมัติเมื่อเลยเวลา end
 const UPCOMING = [
@@ -62,6 +64,22 @@ function fridayEvents() {
   return out;
 }
 
+// Lunch Walker ทุกวันทำงาน (จ.–ศ. ยกเว้นวันหยุดราชการ) · โชว์ตั้งแต่ 00:00 ของวันนั้น ซ่อนเองหลัง 13:00 น.
+const LUNCH_HOLIDAYS = new Set(['2026-12-07', '2026-12-10', '2026-12-31', '2027-01-01']);
+function lunchEvents() {
+  const out = [];
+  for (let d = new Date(VR_START); d <= VR_END; d = new Date(d.getTime() + 864e5)) {
+    const ymd = d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+    const wd = new Date(ymd + 'T12:00:00+07:00').getUTCDay();
+    if (wd === 0 || wd === 6 || LUNCH_HOLIDAYS.has(ymd)) continue;
+    out.push({ start: `${ymd}T12:00:00+07:00`, end: `${ymd}T13:00:00+07:00`, show: `${ymd}T00:00:00+07:00`,
+      icon: '🍚', title: 'Lunch Walker', img: 'lunch-walker', when: 'วันทำงาน · เริ่มเดิน 12:00–12:59 น.',
+      detail: 'เดินไปกินข้าวเที่ยงครั้งเดียว ≥ 500 m ก็ได้ Badge Lunch Walker แล้ว ชวนเพื่อนโต๊ะข้างๆ ไปด้วยกันนะ 🍚👟',
+      link: '#badge', linkText: 'ดู Badge Lunch Walker' });
+  }
+  return out;
+}
+
 const TEAM_COLOR = { air: 'var(--air)', aqua: 'var(--aqua)', earth: 'var(--earth)', fire: 'var(--fire)' };
 
 // ตารางวันแข่ง · key ตรงกับ athletes ใน data.json
@@ -96,7 +114,7 @@ const initial = s => (String(s || '?').replace(/^[เแโใไ]/, '')[0] || '
 
 function upcoming() {
   const now = new Date(), bkk = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  const L = [...UPCOMING, ...weekendEvents(), ...fridayEvents()]
+  const L = [...UPCOMING, ...weekendEvents(), ...fridayEvents(), ...lunchEvents()]
     .filter(e => new Date(e.end) > now && (!e.show || new Date(e.show) <= now))
     .sort((a, b) => new Date(a.start) - new Date(b.start));
   $('upEmpty').hidden = !!L.length;
@@ -585,12 +603,13 @@ const TOPS = { ov: 1, games: 1 };                               // section แ�
 let curView = 'vr', first = true;
 function route() {
   const raw = decodeURIComponent(location.hash.slice(1));
-  const id = ALIAS[raw] || raw || 'ov';
+  let id = ALIAS[raw] || raw || (HIDE_VR ? 'games' : 'ov');
+  if (HIDE_VR && document.getElementById(id)?.closest('#view-vr')) id = 'games';   // ลิงก์เก่าที่ชี้หน้า VR → ตารางแข่ง
   const el = document.getElementById(id);
-  const view = el && el.closest('#view-gd') ? 'gd' : el && el.closest('#view-vr') ? 'vr' : curView;
+  const view = HIDE_VR ? 'gd' : el && el.closest('#view-gd') ? 'gd' : el && el.closest('#view-vr') ? 'vr' : curView;
   const changed = view !== curView;
   curView = view;
-  $('view-vr').hidden = view !== 'vr';
+  if ($('view-vr')) $('view-vr').hidden = view !== 'vr';
   $('view-gd').hidden = view !== 'gd';
   document.querySelectorAll('.subnav').forEach(n => { n.hidden = n.dataset.for !== view; });
   document.querySelectorAll('.events button').forEach(b => {
@@ -638,21 +657,30 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => { spyQueued = false; spy(); });
 }, { passive: true });
 
+if (HIDE_VR) {
+  curView = 'gd';
+  document.querySelector('.events button[data-view="vr"]').remove();
+  $('view-vr').remove();
+  document.querySelector('.subnav[data-for="vr"]').remove();
+  $('siteUpdated').remove();
+  $('gen').remove();
+  document.querySelector('.brand').setAttribute('href', '#games');
+}
 // เปิดเว็บทุกครั้ง = เริ่มที่ VIRTUAL RUN บนสุดเสมอ (ไม่จำตำแหน่ง/แท็บเดิม)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 route();
 window.addEventListener('load', () => { if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' }); }, { once: true });
-upcoming();
-setInterval(upcoming, 60000);
+if (!HIDE_VR) { upcoming(); setInterval(upcoming, 60000); }
 countdown();
 setInterval(countdown, 30000);
 join();
 fetch('data.json', { cache: 'no-cache' })
   .then(r => r.json())
   .then(d => {
-    virtualRun(d.virtualRun);
     games(d.athletes);
+    if (HIDE_VR) return;
+    virtualRun(d.virtualRun);
     if (d.challenges) challenges(d.challenges);
     // ใช้เวลาที่ดึงข้อมูลจาก thai.fit จริง (virtualRun.updated) ถ้าไม่มีค่อยใช้เวลาที่สร้างไฟล์
     const m = /(\d{1,2}) (\S+) (\d{4}) (\d{1,2}):(\d{2})/.exec(d.virtualRun.updated || '');

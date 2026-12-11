@@ -1,4 +1,4 @@
-# อัปเดตข้อมูล Virtual Run จาก thai.fit ทุกชั่วโมง นาทีที่ 30 (05:30–23:30 เวลาไทย) (ไม่ใช้ Claude / ไม่เสีย token)
+# อัปเดตข้อมูล Virtual Run จาก thai.fit — ตอนนี้รันเองด้วยปุ่ม Run workflow เท่านั้น (ไม่ใช้ Claude / ไม่เสีย token)
 # หมายเหตุ: commit ที่แก้ cron ต้องใช้อีเมลที่ผูกกับบัญชี GitHub ไม่งั้น schedule จะไม่ทำงาน
 #
 # ต้องมี secret: AIR_STATIC_JSON = เนื้อหาไฟล์ private/air_static.json (จาก scripts/export_static.py)
@@ -7,9 +7,10 @@
 name: Update virtual run data
 
 on:
-  schedule:
-    # นาทีที่ 30 (ครึ่งชั่วโมง): เลี่ยงช่วงต้นชั่วโมงที่คิว GitHub แน่น รอบมักช้าหรือโดนข้าม
-    - cron: "30 0-16,22,23 * * *"   # UTC 22–23 = ไทย 05:30–06:30 · UTC 00–16 = ไทย 07:30–23:30 (GitHub อาจเริ่มช้ากว่ากำหนดอีก 5–30 นาที)
+  # ปิดรอบอัตโนมัติแล้ว (11 ธ.ค. 2569) · เหลือแค่กด Run workflow เอง
+  # เปิดคืน: ใส่บล็อกนี้กลับใต้ on:
+  #   schedule:
+  #     - cron: "30 0-16,22,23 * * *"   # ไทย 05:30–23:30 นาทีที่ 30
   workflow_dispatch: {}       # ปุ่ม "Run workflow" สำหรับสั่งรันเอง
 
 permissions:
